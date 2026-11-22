@@ -129,6 +129,31 @@ Atualizar `image_url = '/raquetes/{slug}.webp'` na tabela `rackets`.
 - Editar/aprovar textos rascunhados (BlocoC)
 - `publicada = true`: sempre decisão do usuário
 
+### Depois de publicada: pedir indexação no Google Search Console
+
+Etapa final do processo de alta. Só roda **depois** que a raquete estiver publicada
+(`publicada = true`) e a ficha responder 200 em produção; não pedir indexação de
+raquete não publicada (a URL dá 404).
+
+- **O que pedir:** a URL da raquete (`https://www.turaquete.com.br/raquetes/{slug}`) e,
+  se a marca for nova no catálogo, também a página da marca
+  (`https://www.turaquete.com.br/marcas/{slug-da-marca}`).
+- **Como:** Claude in Chrome, na propriedade de domínio `turaquete.com.br`, com a conta
+  **madp.rodrigo2@gmail.com**. A conta padrão do Chrome (`rodrigo.madp@gmail.com`) NÃO
+  tem acesso à propriedade. Trocar pelo seletor de contas do Google; ele abre o Search
+  Console em `https://search.google.com/u/2/search-console?resource_id=sc-domain%3Aturaquete.com.br`
+  (`/u/2/` = essa conta).
+- **Passo a passo:** barra "Inspeção de URLs" no topo → colar a URL completa → Enter →
+  esperar o resultado (~8 s) → **Solicitar indexação** → esperar o diálogo "Se ha
+  solicitado la indexación" (até ~20 s) → fechar. Repetir por URL. O botão só aparece
+  na inspeção da URL ao vivo; use `get_page_text`/screenshot para confirmar a mensagem.
+- **Se a conta não tiver acesso** (tela de boas-vindas, "no puedes acceder a esta
+  propiedad"): **avisar o usuário e parar.** Não adicionar nem verificar propriedade, não
+  tentar outra conta por conta própria.
+- **Reportar** o resultado URL por URL (solicitada / falhou). O pedido só coloca a URL na
+  fila de rastreio; não garante indexação nem prazo.
+- Fechar as abas que o Claude abriu ao terminar.
+
 ---
 
 ## Scripts de manutenção
