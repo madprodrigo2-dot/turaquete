@@ -109,7 +109,7 @@ export default function PdpComportamento({
         <div className="mt-3 flex flex-col gap-3 rounded-xl bg-[#FBF6EF] border border-[rgba(14,58,64,0.06)] px-4 py-3">
           <p className="leading-relaxed">
             Cada ponta é uma característica de 0 a 10; quanto mais afastado do centro, maior a nota.
-            Notas 9 ou mais ganham ★ dourada. Toque numa ponta para ver o que ela mede.
+            Notas 9 ou mais ganham ★ dourada.
           </p>
           <dl className="flex flex-col gap-2">
             {stats.map(d => (

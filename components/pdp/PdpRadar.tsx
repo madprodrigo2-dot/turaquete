@@ -59,6 +59,7 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
   return (
     <div className="rounded-2xl border border-tinta/10 bg-aqua-light/45 overflow-hidden -mx-3 sm:mx-0">
       <div className="p-2 sm:p-4">
+      <p className="text-center text-[11px] text-[#0E3A40]/55 mb-1">Toque nos pontos para explorar</p>
       <svg
         viewBox="3 0 344 305"
         className="w-full max-w-[380px] mx-auto select-none overflow-visible"
@@ -88,6 +89,11 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
           )
         })}
 
+        {(() => {
+          const o = getPoint(activeIdx, 10)
+          return <line x1={CX} y1={CY} x2={o.x} y2={o.y} stroke="#0CC0BE" strokeWidth="1.5" />
+        })()}
+
         <polygon
           points={dataPolygon}
           fill={`url(#${gradId})`}
@@ -99,20 +105,20 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
         {stats.map((s, i) => {
           const v = s.value ?? 0
           const pt = getPoint(i, v)
-          const labelPos = getPoint(i, 12.3)
+          const labelPos = getPoint(i, 11.6)
           const isTopStat = s.value != null && v === maxVal
           const isActive = i === activeIdx
           const isGold = v >= 9
 
-          const cos = Math.cos(pt.angle)
           const sin = Math.sin(pt.angle)
-          const textAnchor = Math.abs(cos) < 0.2 ? 'middle' : cos > 0 ? 'start' : 'end'
-          // Etiqueta em 2 linhas: nome (11px) em cima, nota (16px) embaixo. O bloco fica acima do
-          // vértice no topo, abaixo nos vértices de baixo e centrado na vertical nas laterais.
-          const NOME_Y = 11
-          const NOTA_Y = 17
-          const lyNome = labelPos.y + (sin < -0.7 ? -NOTA_Y - 2 : sin > 0.7 ? NOME_Y : -3)
-          const lyNota = lyNome + NOTA_Y
+          const cos = Math.cos(pt.angle)
+          // Pill 68x34 (~37px de toque a 375px). Fica acima do vértice no topo, abaixo embaixo e
+          // centrado nas laterais, encostando no lado de fora do hexágono.
+          const PW = 68
+          const PH = 34
+          const px = Math.abs(cos) < 0.2 ? labelPos.x - PW / 2 : cos > 0 ? labelPos.x : labelPos.x - PW
+          const py = sin < -0.7 ? labelPos.y - PH : sin > 0.7 ? labelPos.y : labelPos.y - PH / 2
+          const tx = px + PW / 2
 
           return (
             <g
@@ -145,29 +151,35 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
                 strokeWidth={isActive ? 2.8 : 2.2}
               />
 
-              {/* Duas linhas: o opacity do nome fica no próprio fill (a nota usa a cor do semáforo, sem
-                  opacidade extra, para as notas baixas não escurecerem duas vezes). */}
-              <text x={labelPos.x} y={lyNome} textAnchor={textAnchor} className="select-none">
-                <tspan
-                  x={labelPos.x}
-                  className={isActive ? 'fill-tinta' : 'fill-tinta/80'}
-                  fontSize="11"
-                  fontWeight={isActive || isTopStat ? 600 : 500}
-                >
-                  {s.label}
-                </tspan>
-                <tspan
-                  x={labelPos.x}
-                  y={lyNota}
-                  className={semaforo(s.value).cls}
-                  fontSize="16"
-                  fontWeight={700}
-                  style={{ fontVariantNumeric: 'tabular-nums' }}
-                >
-                  {s.value ?? '–'}
-                  {isGold && <tspan className="fill-[#D99B00]" fontSize="14" fontWeight={700}>★</tspan>}
-                </tspan>
-              </text>
+              <g className="origin-center [transform-box:fill-box] transition-transform active:scale-95">
+                <rect
+                  x={px} y={py} width={PW} height={PH} rx={PH / 2}
+                  fill={isActive ? '#FFFFFF' : 'rgba(255,255,255,0.75)'}
+                  stroke={isActive ? '#0CC0BE' : 'rgba(14,58,64,0.10)'}
+                  strokeWidth={isActive ? 1.5 : 1}
+                  style={isActive ? { filter: 'drop-shadow(0 1px 3px rgba(14,58,64,0.22))' } : undefined}
+                />
+                <text textAnchor="middle" className="select-none pointer-events-none">
+                  <tspan
+                    x={tx} y={py + 14}
+                    className={isActive ? 'fill-tinta' : 'fill-tinta/80'}
+                    fontSize="10.5"
+                    fontWeight={isActive || isTopStat ? 600 : 500}
+                  >
+                    {s.label}
+                  </tspan>
+                  <tspan
+                    x={tx} y={py + 29}
+                    className={semaforo(s.value).cls}
+                    fontSize="15"
+                    fontWeight={700}
+                    style={{ fontVariantNumeric: 'tabular-nums' }}
+                  >
+                    {s.value ?? '–'}
+                    {isGold && <tspan className="fill-[#D99B00]" fontSize="13" fontWeight={700}>★</tspan>}
+                  </tspan>
+                </text>
+              </g>
             </g>
           )
         })}
@@ -176,11 +188,26 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
 
       {/* Visor da dimensão ativa: faixa escura (alto contraste), rodapé próprio da tarjeta do gráfico */}
       <div className="bg-tinta px-4 py-3 text-white" aria-live="polite">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-aqua">{activeStat.label}</span>
-          <span className="rounded bg-aqua/20 px-1.5 py-0.5 text-[11px] font-bold text-aqua">{activeStat.value ?? '–'}/10</span>
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-aqua">{activeStat.label}</span>
+              <span className="rounded bg-aqua/20 px-1.5 py-0.5 text-[11px] font-bold text-aqua">{activeStat.value ?? '–'}/10</span>
+            </div>
+            <p className="mt-0.5 text-xs text-white/85 leading-snug">{activeStat.desc}</p>
+          </div>
+          <div className="flex shrink-0 gap-1.5">
+            {([['‹', -1, 'Característica anterior'], ['›', 1, 'Próxima característica']] as const).map(([ch, d, lab]) => (
+              <button
+                key={ch}
+                type="button"
+                aria-label={lab}
+                onClick={() => setActiveIdx((activeIdx + d + total) % total)}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition text-lg leading-none text-white"
+              >{ch}</button>
+            ))}
+          </div>
         </div>
-        <p className="mt-0.5 text-xs text-white/85 leading-snug">{activeStat.desc}</p>
       </div>
     </div>
   )
