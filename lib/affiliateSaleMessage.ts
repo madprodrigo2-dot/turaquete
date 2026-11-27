@@ -2,7 +2,8 @@
 
 export interface VendaAfiliado {
   id: string
-  produto: string | null
+  // string simples (um produto) ou array (pedido com vários produtos: um por linha, com bullet)
+  produto: string | string[] | null
   loja: string | null
   venda: string | null
   comissao: string | null
@@ -60,9 +61,14 @@ export function montarMensagemVenda(v: VendaAfiliado): string {
   const data = dataBr(v.data)
 
   const linhas: string[] = ['💰 <b>Nova venda de afiliado</b>', '<i>Mercado Livre</i>', '']
-  if (v.produto) linhas.push(`🛍 ${esc(v.produto)}`)
+  const produtos = (Array.isArray(v.produto) ? v.produto : v.produto ? [v.produto] : []).filter(p => p.trim())
+  if (produtos.length === 1) linhas.push(`🛍 ${esc(produtos[0])}`)
+  else if (produtos.length > 1) {
+    linhas.push(`🛍 <b>${produtos.length} produtos no pedido:</b>`)
+    for (const p of produtos) linhas.push(`  • ${esc(p)}`)
+  }
   if (v.loja) linhas.push(`🏪 ${esc(v.loja)}`)
-  if (v.produto || v.loja) linhas.push('')
+  if (produtos.length > 0 || v.loja) linhas.push('')
   if (venda) linhas.push(`<b>Venda:</b> ${esc(venda.texto)}`)
   if (com) linhas.push(`<b>Comissão:</b> ${esc(com.texto)}${pct}`)
   if (data) linhas.push(`<b>Data:</b> ${esc(data)}`)

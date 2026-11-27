@@ -27,6 +27,21 @@ function campo(body: Record<string, unknown>, ...chaves: string[]): string | nul
   return null
 }
 
+// `produto` aceita string (um produto) ou array de strings (um por produto do pedido; até 20 itens, 200 caracteres cada).
+function produtos(b: Record<string, unknown>): string | string[] | null {
+  for (const k of ['produto', 'product']) {
+    const v = b[k]
+    if (Array.isArray(v)) {
+      const itens = v
+        .map(x => (typeof x === 'string' ? x.trim().slice(0, 200) : ''))
+        .filter(Boolean)
+        .slice(0, 20)
+      if (itens.length > 0) return itens
+    }
+  }
+  return campo(b, 'produto', 'product')
+}
+
 export async function POST(req: Request) {
   if (!autorizadoAfiliado(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -54,7 +69,7 @@ export async function POST(req: Request) {
 
   const texto = montarMensagemVenda({
     id,
-    produto: campo(b, 'produto', 'product'),
+    produto: produtos(b),
     loja: campo(b, 'tienda', 'loja'),
     venda: campo(b, 'venta', 'venda'),
     comissao: campo(b, 'comision', 'comissao', 'comisión', 'comissão'),
