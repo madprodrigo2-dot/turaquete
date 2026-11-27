@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { autorizadoAfiliado } from '@/lib/affiliateAuth'
 import { sendTelegram } from '@/lib/telegram'
-import { montarMensagemVenda } from '@/lib/affiliateSaleMessage'
+import { montarMensagemVenda, type ProdutoItem } from '@/lib/affiliateSaleMessage'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,17 +27,25 @@ function campo(body: Record<string, unknown>, ...chaves: string[]): string | nul
   return null
 }
 
-// `produto` aceita string (um produto) ou array de strings (um por produto do pedido; até 20 itens, 200 caracteres cada).
-function produtos(b: Record<string, unknown>): string | string[] | null {
+// `produto` aceita: string (um produto); array de strings (um por produto); ou array de objetos
+// { nombre, venta, comision } (um por produto, com venda e comissão PRÓPRIAS). Até 20 itens, 200 caracteres cada.
+function produtos(b: Record<string, unknown>): string | ProdutoItem[] | null {
   for (const k of ['produto', 'product']) {
     const v = b[k]
-    if (Array.isArray(v)) {
-      const itens = v
-        .map(x => (typeof x === 'string' ? x.trim().slice(0, 200) : ''))
-        .filter(Boolean)
-        .slice(0, 20)
-      if (itens.length > 0) return itens
+    if (!Array.isArray(v)) continue
+    const itens: ProdutoItem[] = []
+    for (const x of v) {
+      if (typeof x === 'string') {
+        const t = x.trim().slice(0, 200)
+        if (t) itens.push(t)
+      } else if (x && typeof x === 'object' && !Array.isArray(x)) {
+        const o = x as Record<string, unknown>
+        const nome = campo(o, 'nombre', 'nome', 'produto', 'name')
+        if (nome) itens.push({ nome, venda: campo(o, 'venta', 'venda'), comissao: campo(o, 'comision', 'comissao', 'comisión', 'comissão') })
+      }
+      if (itens.length >= 20) break
     }
+    if (itens.length > 0) return itens
   }
   return campo(b, 'produto', 'product')
 }
