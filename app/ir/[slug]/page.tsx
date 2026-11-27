@@ -97,7 +97,7 @@ async function sendTelegramNotification(opts: {
     : 'sem preço'
   const nivelMap: Record<string, string> = { iniciante: 'iniciante', intermediario: 'intermediário', avancado: 'avançado' }
   const nivel  = opts.nivel ? (nivelMap[opts.nivel] ?? opts.nivel) : '—'
-  const tipoLabel = opts.tipo === 'busca' ? 'busca ML (fallback)' : opts.tipo
+  const tipoLabel = opts.tipo === 'busca' ? 'busca ML' : opts.tipo
 
   const origem = opts.hasSession ? 'conversa' : 'direto'
   let via = origem
