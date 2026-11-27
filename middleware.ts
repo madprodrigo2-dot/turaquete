@@ -7,6 +7,35 @@ const HOTLINK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height=
   <text x="110" y="44" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">turaquete.com.br</text>
 </svg>`
 
+// Bots de IA cujas visitas são registradas em bot_visits (fire-and-forget). Manter em sincronia com o
+// matcher do config abaixo: fora de /admin e /raquetes o middleware só roda para esses UAs.
+const BOT_NAMES = [
+  'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended',
+  'Claude-SearchBot', 'Claude-User', 'GPTBot', 'ClaudeBot', 'Bytespider',
+]
+
+function detectBot(ua: string | null): string | null {
+  if (!ua) return null
+  const low = ua.toLowerCase()
+  return BOT_NAMES.find(b => low.includes(b.toLowerCase())) ?? null
+}
+
+// Escreve direto na REST do Supabase (sem supabase-js, mais leve no edge). Nunca lança: falha só vira log.
+async function logBotVisit(bot: string, ua: string, path: string): Promise<void> {
+  const url = process.env.SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !key) return
+  try {
+    await fetch(`${url}/rest/v1/bot_visits`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ bot, user_agent: ua.slice(0, 300), path: path.slice(0, 300) }),
+    })
+  } catch {
+    console.error('[bot_visits] insert falhou')
+  }
+}
+
 function isAllowedReferer(referer: string | null): boolean {
   if (!referer) return true
   try {
@@ -40,6 +69,9 @@ const authMiddleware = auth((req) => {
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl
+  const ua = req.headers.get('user-agent')
+  const bot = detectBot(ua)
+  if (bot) event.waitUntil(logBotVisit(bot, ua ?? '', pathname))
   // Decisão de rota sempre em lowercase. Bug real 2026-11-04: '/RAQUETES/...'
   // ou '/Raquetes/...' não casava com a comparação case-sensitive abaixo,
   // caía no fallback de admin e redirecionava pra /admin/login. O lookup do
@@ -67,10 +99,21 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
     return NextResponse.next()
   }
 
-  return authMiddleware(req, event)
+  // Gate de admin só para o que o matcher original cobria (/admin/* exceto login e reset). O matcher de bots
+  // também faz o middleware rodar em outros paths, que seguem direto.
+  if (/^\/admin\/(?!login|reset).+/.test(pathLower)) return authMiddleware(req, event)
+  return NextResponse.next()
 }
 
 // Login e reset excluídos do matcher — middleware não roda para essas rotas
 export const config = {
-  matcher: ['/admin/((?!login|reset).+)', '/raquetes/:path*'],
+  matcher: [
+    '/admin/((?!login|reset).+)',
+    '/raquetes/:path*',
+    // Qualquer outro path, mas só quando o UA é um dos bots de IA ('has' evita rodar o middleware no tráfego normal).
+    {
+      source: '/((?!_next/static|_next/image|favicon.ico).*)',
+      has: [{ type: 'header', key: 'user-agent', value: '.*(OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|Claude-SearchBot|Claude-User|GPTBot|ClaudeBot|Bytespider).*' }],
+    },
+  ],
 }
