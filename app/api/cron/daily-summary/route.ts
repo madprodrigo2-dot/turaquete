@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { sendTelegram } from '@/lib/telegram'
+import { buildBotsBlock } from '@/lib/botVisitsBlock'
 
 export const dynamic = 'force-dynamic'
 
@@ -119,6 +120,12 @@ export async function GET(req: NextRequest) {
     ? `🔍 <b>${semMatchCount}</b> conversa(s) sem raquete encontrada${topSemMatchMotivo ? ` (motivo mais comum: ${topSemMatchMotivo})` : ''}`
     : ''
 
+  // Visitas de bots de IA nas últimas 24h (janela móvel, independente do dia BRT do resto do resumo).
+  const botsRes = await sb.from('bot_visits').select('bot')
+    .gte('created_at', new Date(Date.now() - 24 * 3600_000).toISOString()).limit(20000)
+  if (botsRes.error) console.error('[daily-summary] bot_visits falhou:', botsRes.error.message)
+  const botsBlock = buildBotsBlock((botsRes.data ?? []).map(r => r.bot as string), !!botsRes.error)
+
   const text = [
     `🎾 <b>Turaquete — ${label}</b>`,
     '',
@@ -136,6 +143,7 @@ export async function GET(req: NextRequest) {
     externalCount > 0 ? `🤖 Acessos externos: <b>${externalCount}</b>${topExternalPais ? ` (top: ${topExternalPais})` : ''}` : '',
     topIds.length > 0 ? `\n🏆 Mais recomendadas:\n${topLines}` : '',
     topOrigin ? `\n⚠️ ${suspiciousOrigins.length} origem(ns) com +10 clics/dia (top: ${topOrigin.count} clics, país ${topOrigin.pais ?? '?'})` : '',
+    botsBlock,
   ].filter(Boolean).join('\n')
 
   await sendTelegram(text)
