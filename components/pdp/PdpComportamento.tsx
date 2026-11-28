@@ -72,10 +72,11 @@ export default function PdpComportamento({
       <p className="text-tinta font-semibold text-sm">Como ela joga</p>
 
       {/* Bloco 1: hexágono (com visor escuro) + scorecard de 2 colunas */}
-      <div className="flex flex-col gap-3">
+      {/* Desktop (md+): duas colunas (hexágono mais largo, para as etiquetas não ficarem pequenas) com o hexágono à esquerda; "Onde brilha" e "Abre mão de" empilhados à direita. Mobile: tudo em coluna. */}
+      <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-start md:gap-4">
         <PdpRadar stats={stats} />
         {(dest.brilha.length > 0 || dest.abreMao.length > 0) && (
-          <div className={`grid grid-cols-1 gap-2.5 ${dest.brilha.length > 0 && dest.abreMao.length > 0 ? 'sm:grid-cols-2' : ''}`}>
+          <div className={`grid grid-cols-1 gap-2.5 md:grid-cols-1 ${dest.brilha.length > 0 && dest.abreMao.length > 0 ? 'sm:grid-cols-2' : ''}`}>
             {dest.brilha.length > 0 && <Scorecard tom="brilha" titulo="Onde brilha" itens={dest.brilha} />}
             {dest.abreMao.length > 0 && <Scorecard tom="abre" titulo="Abre mão de" itens={dest.abreMao} />}
           </div>

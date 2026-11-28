@@ -58,8 +58,7 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
   // cartão pai); com 3 camadas de padding as letras ficavam em ~7px a 375px.
   return (
     <div className="rounded-2xl border border-tinta/10 bg-aqua-light/45 overflow-hidden -mx-3 sm:mx-0">
-      <div className="p-2 sm:p-4">
-      <p className="text-center text-[11px] text-[#0E3A40]/55 mb-1">Toque nos pontos para explorar</p>
+      <div className="p-2 sm:p-4 md:p-2">
       <svg
         viewBox="3 0 344 305"
         className="w-full max-w-[380px] mx-auto select-none overflow-visible"
@@ -90,7 +89,8 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
         })}
 
         {(() => {
-          const o = getPoint(activeIdx, 10)
+          // Termina exatamente no ponto do dado (não no anel externo de 10).
+          const o = getPoint(activeIdx, stats[activeIdx].value ?? 0)
           return <line x1={CX} y1={CY} x2={o.x} y2={o.y} stroke="#0CC0BE" strokeWidth="1.5" />
         })()}
 
@@ -112,9 +112,12 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
 
           const sin = Math.sin(pt.angle)
           const cos = Math.cos(pt.angle)
-          // Pill 68x34 (~37px de toque a 375px). Fica acima do vértice no topo, abaixo embaixo e
-          // centrado nas laterais, encostando no lado de fora do hexágono.
-          const PW = 68
+          // Etiqueta: texto limpo; só a ativa ganha caixa (borda aqua). A largura acompanha o conteúdo
+          // (nome 10,5px ≈ 5,6 por letra; nota 15px) + px-3. Altura 34 (~37px de toque a 375px). Fica acima
+          // do vértice no topo, abaixo embaixo e centrada nas laterais, encostando no lado de fora do hexágono.
+          const nomeW = s.label.length * 5.6
+          const notaW = String(s.value ?? '–').length * 9 + (isGold ? 10 : 0)
+          const PW = Math.max(44, Math.max(nomeW, notaW) + 20)
           const PH = 34
           const px = Math.abs(cos) < 0.2 ? labelPos.x - PW / 2 : cos > 0 ? labelPos.x : labelPos.x - PW
           const py = sin < -0.7 ? labelPos.y - PH : sin > 0.7 ? labelPos.y : labelPos.y - PH / 2
@@ -151,18 +154,19 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
                 strokeWidth={isActive ? 2.8 : 2.2}
               />
 
-              <g className="origin-center [transform-box:fill-box] transition-transform active:scale-95">
+              <g className={`origin-center [transform-box:fill-box] transition-[transform,opacity] active:scale-95 ${isActive ? '' : 'opacity-80 hover:opacity-100'}`}>
+                {/* inativa: caixa invisível (só área de toque); ativa: fundo branco suave + borda aqua */}
                 <rect
-                  x={px} y={py} width={PW} height={PH} rx={PH / 2}
-                  fill={isActive ? '#FFFFFF' : 'rgba(255,255,255,0.75)'}
-                  stroke={isActive ? '#0CC0BE' : 'rgba(14,58,64,0.10)'}
-                  strokeWidth={isActive ? 1.5 : 1}
-                  style={isActive ? { filter: 'drop-shadow(0 1px 3px rgba(14,58,64,0.22))' } : undefined}
+                  x={px} y={py} width={PW} height={PH} rx={10}
+                  fill={isActive ? 'rgba(255,255,255,0.92)' : 'transparent'}
+                  stroke={isActive ? '#0CC0BE' : 'none'}
+                  strokeWidth={isActive ? 1.5 : 0}
+                  style={isActive ? { filter: 'drop-shadow(0 1px 3px rgba(14,58,64,0.18))' } : undefined}
                 />
                 <text textAnchor="middle" className="select-none pointer-events-none">
                   <tspan
                     x={tx} y={py + 14}
-                    className={isActive ? 'fill-tinta' : 'fill-tinta/80'}
+                    className="fill-tinta"
                     fontSize="10.5"
                     fontWeight={isActive || isTopStat ? 600 : 500}
                   >
