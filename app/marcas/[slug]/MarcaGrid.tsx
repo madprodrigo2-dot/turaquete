@@ -1,6 +1,7 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { RacketWithInsights } from '@/lib/recommend'
 import { getDisplayName } from '@/lib/displayName'
@@ -11,6 +12,7 @@ import { PRECO_BUCKETS } from '@/lib/agent/preco-buckets'
 import type { SortKey } from '@/components/DiscoveryFilters'
 import CatalogFilterControls from '@/components/CatalogFilterControls'
 import { applyCatalogFilters, hasCatalogFilter, EMPTY_CATALOG_FILTERS, type CatalogFilterState } from '@/lib/catalogFilters'
+import { parseCatalogParams, parseFaixa, parseOrdem, catalogToParams, replaceUrlParams, type ParamsLike } from '@/lib/urlFilters'
 
 // Specs duras — núcleo · espessura · material da face. Mesma lógica de
 // DiscoveryFilters.tsx / SpecsGrid, só o que já existe no banco.
@@ -70,11 +72,43 @@ function RacketGridCard({ racket, topPickIds }: { racket: RacketWithInsights; to
   )
 }
 
-export default function MarcaGrid({ rackets, topPickIds }: { rackets: RacketWithInsights[]; topPickIds?: number[] }) {
-  const [precoKey, setPrecoKey] = useState<string>('todas')
-  const [nivelKey, setNivelKey] = useState<NivelKey>('todos')
-  const [sort, setSort] = useState<SortKey>('lancamentos')
-  const [catalog, setCatalog] = useState<CatalogFilterState>(EMPTY_CATALOG_FILTERS)
+type GridProps = { rackets: RacketWithInsights[]; topPickIds?: number[] }
+const MARCA_SORTS = ['lancamentos', 'menor-preco', 'maior-preco'] as const
+
+// Filtros espelhados na URL (?faixa=&nivel=&ordem=&cor=...), ver lib/urlFilters.ts. Fallback do Suspense = grade
+// sem filtros, para o HTML estático manter todas as raquetes.
+export default function MarcaGrid(props: GridProps) {
+  return (
+    <Suspense fallback={<MarcaGridInner {...props} sp={null} />}>
+      <MarcaGridWithParams {...props} />
+    </Suspense>
+  )
+}
+
+function MarcaGridWithParams(props: GridProps) {
+  return <MarcaGridInner {...props} sp={useSearchParams()} />
+}
+
+function MarcaGridInner({ rackets, topPickIds, sp }: GridProps & { sp: ParamsLike | null }) {
+  const [precoKey, setPrecoKey] = useState<string>(() => parseFaixa(sp))
+  const [nivelKey, setNivelKey] = useState<NivelKey>(() => {
+    const n = sp?.get('nivel')
+    return NIVEL_FILTROS.some(f => f.key === n) ? (n as NivelKey) : 'todos'
+  })
+  const [sort, setSort] = useState<SortKey>(() => parseOrdem(sp, MARCA_SORTS, 'lancamentos') as SortKey)
+  const [catalog, setCatalog] = useState<CatalogFilterState>(() => ({ ...parseCatalogParams(sp), nivel: null })) // nivel tem select próprio (param nivel)
+
+  const primeiraRender = useRef(true)
+  useEffect(() => {
+    if (primeiraRender.current) { primeiraRender.current = false; return }
+    if (sp === null) return
+    replaceUrlParams({
+      faixa: precoKey !== 'todas' ? precoKey : null,
+      nivel: nivelKey !== 'todos' ? nivelKey : null,
+      ordem: sort !== 'lancamentos' ? sort : null,
+      ...catalogToParams(catalog, ['nivel']),
+    })
+  }, [precoKey, nivelKey, sort, catalog, sp])
 
   const filtered = useMemo(() => {
     let out = [...rackets]

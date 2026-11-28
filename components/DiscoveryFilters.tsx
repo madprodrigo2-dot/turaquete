@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useMemo, useRef } from 'react'
+import { useState, useMemo, useRef, useEffect, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { MagnifyingGlass, X } from '@phosphor-icons/react'
 import type { RacketWithInsights } from '@/lib/recommend'
 import DiscoveryRacketCard from './DiscoveryRacketCard'
@@ -8,6 +9,7 @@ import NaoAcheiWidget from './NaoAcheiWidget'
 import { PRECO_BUCKETS } from '@/lib/agent/preco-buckets'
 import CatalogFilterControls from './CatalogFilterControls'
 import { applyCatalogFilters, hasCatalogFilter, EMPTY_CATALOG_FILTERS, type CatalogFilterState } from '@/lib/catalogFilters'
+import { parseCatalogParams, parseFaixa, parseOrdem, catalogToParams, replaceUrlParams, SORT_KEYS, type ParamsLike } from '@/lib/urlFilters'
 
 function normalize(s: string) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -40,13 +42,46 @@ interface Props {
   topPickIds?: number[]
 }
 
-export default function DiscoveryFilters({ rackets, defaultSort, showPrecoFilter, showTextSearch, initialQuery, autoFocusSearch, topPickIds }: Props) {
-  const [precoKey, setPrecoKey] = useState<string>('todas')
-  const [marca, setMarca] = useState<string>('todas')
-  const [sort, setSort] = useState<SortKey>(defaultSort)
-  const [query, setQuery] = useState<string>(initialQuery ?? '')
-  const [catalog, setCatalog] = useState<CatalogFilterState>(EMPTY_CATALOG_FILTERS)
+// Os filtros espelham a URL (?faixa=&marca=&ordem=&q=&cor=&nivel=...): "Voltar" da ficha restaura a lista
+// filtrada e o link filtrado é compartilhável (lib/urlFilters.ts). useSearchParams exige Suspense; o fallback
+// é a própria grade sem filtros (sp=null), então o HTML estático (SEO) continua trazendo todas as raquetes.
+export default function DiscoveryFilters(props: Props) {
+  return (
+    <Suspense fallback={<DiscoveryFiltersInner {...props} sp={null} />}>
+      <DiscoveryFiltersWithParams {...props} />
+    </Suspense>
+  )
+}
+
+function DiscoveryFiltersWithParams(props: Props) {
+  return <DiscoveryFiltersInner {...props} sp={useSearchParams()} />
+}
+
+function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showTextSearch, initialQuery, autoFocusSearch, topPickIds, sp }: Props & { sp: ParamsLike | null }) {
+  const [precoKey, setPrecoKey] = useState<string>(() => (showPrecoFilter ? parseFaixa(sp) : 'todas'))
+  const [marca, setMarca] = useState<string>(() => {
+    const m = sp?.get('marca')
+    return m && rackets.some(r => r.brands?.name === m) ? m : 'todas'
+  })
+  const [sort, setSort] = useState<SortKey>(() => parseOrdem(sp, SORT_KEYS, defaultSort))
+  const [query, setQuery] = useState<string>(() => (showTextSearch ? (sp?.get('q') ?? initialQuery ?? '') : (initialQuery ?? '')))
+  const [catalog, setCatalog] = useState<CatalogFilterState>(() => parseCatalogParams(sp))
   const searchRef = useRef<HTMLInputElement>(null)
+
+  // Estado -> URL (replaceState: sem nova entrada de histórico, sem refetch, sem scroll). Não roda no fallback
+  // (sp=null), senão apagaria os params antes de eles serem lidos, nem na 1ª montagem (estado já veio da URL).
+  const primeiraRender = useRef(true)
+  useEffect(() => {
+    if (primeiraRender.current) { primeiraRender.current = false; return }
+    if (sp === null) return
+    replaceUrlParams({
+      faixa: showPrecoFilter && precoKey !== 'todas' ? precoKey : null,
+      marca: marca !== 'todas' ? marca : null,
+      ordem: sort !== defaultSort ? sort : null,
+      ...(showTextSearch ? { q: query.trim() ? query : null } : {}),
+      ...catalogToParams(catalog),
+    })
+  }, [precoKey, marca, sort, query, catalog, sp, showPrecoFilter, showTextSearch, defaultSort])
 
   const brands = useMemo(() => {
     const seen = new Set<string>()
