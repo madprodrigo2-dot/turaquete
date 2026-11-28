@@ -26,6 +26,13 @@ function computeNivelFormula(r: RacketWithInsights): 'iniciante' | 'intermediari
   return ins.nivel_override ?? formula
 }
 
+// true se pelo menos um dos 7 scores está preenchido. Raquete sem nenhum (ficha recém-criada sem specs
+// técnicos, scores em null) não tem como ser ranqueada por perfil — ver buscarRaquetas.
+export function temAlgumScore(ins: RacketWithInsights['racket_insights'] | null | undefined): boolean {
+  if (!ins) return false
+  return [ins.power, ins.control, ins.comfort, ins.maneuverability, ins.stability, ins.spin, ins.forgiveness].some(v => v != null)
+}
+
 export interface RacketFilters {
   nome?: string
   atleta?: string
@@ -237,6 +244,17 @@ export async function buscarRaquetas(filtros: RacketFilters): Promise<BuscarResu
     results = results.filter(r => wordRe.test(r.name))
     if (before !== results.length) {
       filterTrace.push({ filtro: `word-boundary "${nomeBase}"`, antes: before, depois: results.length, relaxado: false })
+    }
+  }
+
+  // Busca por PERFIL (sem nome/atleta): raquete com todos os scores em null não entra no ranking — sem dados
+  // não há como saber se serve ao perfil, e score 0 + filtros que tratam null como "desconhecido, não nocivo"
+  // deixariam ela passar em pools pequenos. Busca por nome/atleta mantém (aparece no fim, sem compatibilidade).
+  if (!filtros.nome && !filtros.atleta) {
+    const antes = results.length
+    results = results.filter(r => temAlgumScore(r.racket_insights))
+    if (antes !== results.length) {
+      filterTrace.push({ filtro: 'sem scores (todos null)', antes, depois: results.length, relaxado: false, note: `${antes - results.length} raquete(s) sem dados técnicos fora do ranking por perfil` })
     }
   }
 

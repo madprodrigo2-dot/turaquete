@@ -2,7 +2,7 @@
 
 import { auth } from '@/auth'
 import { getSupabaseAdmin } from '@/lib/supabase'
-import { calcularMotor } from '@/lib/motor'
+import { calcularMotor, temSpecsParaMotor } from '@/lib/motor'
 import { revalidatePath } from 'next/cache'
 
 async function assertAdmin(): Promise<string> {
@@ -85,6 +85,14 @@ export async function salvarFisicos(slug: string, data: FisicosData) {
     model_year: data.model_year,
     specs_extra: newExtra,
   }).eq('slug', slug)
+
+  // Sem NENHUMA spec de material/núcleo/formato/balance o motor devolveria o perfil plano 5/5/5 (dado
+  // inventado): salva os dados físicos mas não recalcula nem sobrescreve os scores (null = desconhecido).
+  if (!temSpecsParaMotor({ face_material: data.face_material, core: data.core, format: racket.format, balance: data.balance })) {
+    revalidatePath(`/admin/rackets/${slug}`)
+    revalidatePath(`/raquetes/${slug}`)
+    return { ok: true, motor: null }
+  }
 
   // Run motor calculation (all 7 dims)
   const motorResult = calcularMotor({

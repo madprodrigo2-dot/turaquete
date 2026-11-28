@@ -4,7 +4,7 @@
  */
 import { createClient } from '@supabase/supabase-js'
 import { readFileSync } from 'fs'
-import { calcularMotor, MOTOR_DIMS } from '../lib/motor'
+import { calcularMotor, MOTOR_DIMS, temSpecsParaMotor } from '../lib/motor'
 
 const raw = readFileSync('.env.local', 'utf8')
 const env: Record<string, string> = {}
@@ -34,6 +34,26 @@ async function main() {
       .maybeSingle()
 
     if (existing) { console.log(`[SKIP] ${r.name} — já tem racket_insights`); skipped++; continue }
+
+    // Sem NENHUMA spec de material/núcleo/formato/balance o motor devolveria o perfil plano 5/5/5 (dado
+    // inventado). Cria a row com scores em null (desconhecido); rodar o motor de novo quando houver specs.
+    if (!temSpecsParaMotor(r)) {
+      const { error: e0 } = await sb.from('racket_insights').insert({
+        racket_id: r.id,
+        ...Object.fromEntries(MOTOR_DIMS.map(d => [d, null])),
+        motor_cache: {},
+        elbow_friendly: null,
+        review_status: 'draft',
+        ai_drafted: true,
+      })
+      if (e0) { console.error(`[ERR] ${r.name}: ${e0.message}`); errors++ }
+      else {
+        console.log(`[OK-NULL] ${r.name} — sem specs de material/núcleo/formato/balance: scores deixados em null (motor NÃO calculado)`)
+        inserted++
+        insertedSlugs.push({ name: r.name, slug: r.slug })
+      }
+      continue
+    }
 
     const sx = r.specs_extra ?? {}
     const nv = calcularMotor({

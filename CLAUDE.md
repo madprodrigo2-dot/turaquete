@@ -96,6 +96,12 @@ npx tsx scripts/seed-insights.ts <id>
 **Raquete sem `racket_insights` é bug.** O seed deve rodar no mesmo turno do
 INSERT, nunca depois.
 
+**Raquete sem specs técnicos (anúncio/pré-venda, sem material/núcleo/formato/balance):** o seed
+e `motor:recalc` NÃO calculam o motor (ele devolveria o perfil plano 5/5/5, dado inventado): a row
+de `racket_insights` fica com os 7 scores em `null`, a ficha esconde "Como ela joga" e o chat não a
+recomenda por perfil (só aparece em busca por nome/atleta, no fim). O mesmo vale ao salvar o Bloco A
+no admin. Quando houver specs, rodar o seed/recalc ou salvar o Bloco A para calcular os scores.
+
 ### Preço
 
 Não preencher `price` à mão. O cron busca o valor do `affiliate_url` (MLB) no

@@ -114,6 +114,16 @@ export function bonusPerdaoFormato(format: string | null | undefined): number {
   return f.includes('redond') || f.includes('oval') ? 1 : 0
 }
 
+// ── Raquete sem dados técnicos ────────────────────────────────────────────────
+// calcularMotor() nunca recusa: sem material/núcleo/formato/balance ele cai nos defaults e devolve um perfil
+// plano (5/5/5/5/5/7/5) que PARECE dado real. Quem grava scores (seed-insights, motor:recalc) deve checar
+// isto antes e, sem nenhuma spec, deixar os scores em null ("desconhecido") em vez de inventar o perfil.
+export function temSpecsParaMotor(r: {
+  face_material?: string | null; core?: string | null; format?: string | null; balance?: string | null
+}): boolean {
+  return [r.face_material, r.core, r.format, r.balance].some(v => typeof v === 'string' && v.trim() !== '')
+}
+
 // ── Motor principal ───────────────────────────────────────────────────────────
 
 export function calcularMotor(input: MotorInput): MotorResult {

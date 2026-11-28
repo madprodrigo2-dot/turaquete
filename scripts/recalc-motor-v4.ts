@@ -6,7 +6,7 @@
  */
 import { createClient } from '@supabase/supabase-js'
 import { readFileSync } from 'fs'
-import { calcularMotor, MOTOR_DIMS } from '../lib/motor'
+import { calcularMotor, MOTOR_DIMS, temSpecsParaMotor } from '../lib/motor'
 
 const raw = readFileSync('.env.local', 'utf8')
 const env: Record<string, string> = {}
@@ -30,6 +30,10 @@ async function main() {
   for (const r of rackets as any[]) {
     const ins = Array.isArray(r.racket_insights) ? r.racket_insights[0] : r.racket_insights
     if (!ins) { console.log(`[SKIP] ${r.name} — sem racket_insights`); continue }
+
+    // Sem NENHUMA spec de material/núcleo/formato/balance o motor devolveria o perfil plano 5/5/5 (dado
+    // inventado): não recalcula nem sobrescreve — os scores ficam como estão (null = desconhecido).
+    if (!temSpecsParaMotor(r)) { console.log(`[SKIP] ${r.name} — sem specs de material/núcleo/formato/balance: scores mantidos`); continue }
 
     const sx = r.specs_extra ?? {}
     const nv = calcularMotor({
