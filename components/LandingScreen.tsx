@@ -108,7 +108,9 @@ function useCountUp(target: number, duration = 1200) {
         if (reduced) { setCount(target); observer.disconnect(); return }
         const t0 = performance.now()
         const tick = (now: number) => {
-          const p = Math.min((now - t0) / duration, 1)
+          // O timestamp do rAF pode ser um pouco anterior ao t0 (performance.now() tirado antes do 1º frame):
+          // sem o piso em 0, p fica negativo no 1º quadro e o contador mostra valores negativos (ex.: -289).
+          const p = Math.min(Math.max((now - t0) / duration, 0), 1)
           setCount(Math.round((1 - Math.pow(1 - p, 3)) * target))
           if (p < 1) requestAnimationFrame(tick)
         }
@@ -149,10 +151,10 @@ function SocialProof({ recsCount }: { recsCount: number }) {
   )
 }
 
-// Desktop-only 3-metric row (jogadores / raquetes com specs / marcas). Mobile
-// usa a linha única SocialProof logo abaixo do CTA do hero.
-function HeroMetrics({ recsCount, racketCount, brandsCount }: { recsCount: number; racketCount?: number; brandsCount: number }) {
-  const { count, visible, ref } = useCountUp(recsCount)
+// md+: linha de métricas (raquetes com specs / marcas). O contador de jogadores só aparece no mobile
+// (SocialProof, logo abaixo do CTA do hero). recsCount segue sendo o gatilho (RECS_THRESHOLD) da linha.
+function HeroMetrics({ racketCount, brandsCount }: { racketCount?: number; brandsCount: number }) {
+  const { visible, ref } = useCountUp(0)
   return (
     <div
       ref={ref}
@@ -163,15 +165,8 @@ function HeroMetrics({ recsCount, racketCount, brandsCount }: { recsCount: numbe
         transition: 'opacity 0.5s ease, transform 0.5s ease',
       }}
     >
-      <div className="flex items-baseline gap-2">
-        <span className="font-heading font-extrabold text-tinta text-3xl tabular-nums" style={{ letterSpacing: '-0.02em' }}>
-          {count.toLocaleString('pt-BR')}
-        </span>
-        <span className="text-tinta/55 text-xs leading-tight">jogadores<br />atendidos</span>
-      </div>
       {racketCount != null && racketCount > 0 && (
         <>
-          <div className="w-px h-8 bg-tinta/12 shrink-0" />
           <div className="flex items-baseline gap-2">
             <span className="font-heading font-extrabold text-tinta text-3xl tabular-nums" style={{ letterSpacing: '-0.02em' }}>
               {racketCount.toLocaleString('pt-BR')}
@@ -182,7 +177,7 @@ function HeroMetrics({ recsCount, racketCount, brandsCount }: { recsCount: numbe
       )}
       {brandsCount > 0 && (
         <>
-          <div className="w-px h-8 bg-tinta/12 shrink-0" />
+          {racketCount != null && racketCount > 0 && <div className="w-px h-8 bg-tinta/12 shrink-0" />}
           <div className="flex items-baseline gap-2">
             <span className="font-heading font-extrabold text-tinta text-3xl tabular-nums" style={{ letterSpacing: '-0.02em' }}>
               {brandsCount}
@@ -1249,7 +1244,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
 
             {/* Prova social — desktop only; vai depois do CTA (delta 18), separada por border-top própria */}
             {recsCount >= RECS_THRESHOLD && (
-              <HeroMetrics recsCount={recsCount} racketCount={racketCount} brandsCount={brands.length} />
+              <HeroMetrics racketCount={racketCount} brandsCount={brands.length} />
             )}
 
           </div>{/* end coluna texto */}
