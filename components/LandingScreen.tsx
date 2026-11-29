@@ -396,9 +396,9 @@ function FeaturedCard({ racket }: { racket: RacketWithInsights }) {
         <Link href={`/raquetes/${racket.slug}`} className="block">
           <RacketImageTile src={racket.image_url} alt={racket.name} athlete={athlete} brandLogo={racket.brands?.logo_url} brandName={racket.brands?.name} topBadges={getTopAttributeBadges(racket.racket_insights)} />
         </Link>
-        <div className="p-4 flex flex-col gap-2.5 flex-1">
+        <div className="p-4 lg:p-5 flex flex-col gap-2.5 lg:gap-3 flex-1">
           <Link href={`/raquetes/${racket.slug}`}>
-            <p className="font-heading text-tinta text-xs font-semibold leading-snug line-clamp-2 hover:text-aqua transition-colors min-h-[33px]">
+            <p className="font-heading text-tinta text-xs lg:text-lg font-semibold leading-snug line-clamp-2 hover:text-aqua transition-colors min-h-[33px] lg:min-h-[3.25rem]">
               {getDisplayName(racket)}
             </p>
           </Link>
@@ -413,10 +413,10 @@ function FeaturedCard({ racket }: { racket: RacketWithInsights }) {
             )
           })()}
           {perfil && (
-            <p className="text-tinta/55 text-[10px] leading-snug line-clamp-2 lg:line-clamp-3">{perfil}</p>
+            <p className="text-tinta/55 text-[10px] lg:text-sm leading-snug line-clamp-2 lg:line-clamp-3">{perfil}</p>
           )}
           {/* lg+: preço + botões descem juntos (mt-auto) para todas as cards da fila terminarem alinhadas */}
-          {price && <p className="font-heading text-coral font-bold text-sm lg:mt-auto">{price}</p>}
+          {price && <p className="font-heading text-coral font-bold text-sm lg:text-xl lg:mt-auto">{price}</p>}
           {ctaHref ? (
             <a
               href={ctaHref}
@@ -1057,7 +1057,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 onClick={handleHeaderCta}
                 aria-hidden={!showHeaderCta}
                 tabIndex={showHeaderCta ? 0 : -1}
-                className={`font-heading font-bold bg-coral text-white text-sm px-4 py-2 rounded-full shadow-sm transition-all duration-200 ${
+                className={`font-heading font-bold bg-coral text-white text-sm px-4 py-2 lg:px-5 lg:py-2.5 rounded-full shadow-sm transition-all duration-200 ${
                   showHeaderCta
                     ? 'opacity-100 translate-y-0 pointer-events-auto'
                     : 'opacity-0 -translate-y-1 pointer-events-none'
@@ -1071,7 +1071,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
       </div>
 
       {/* ── Seção menta: hero ── */}
-      <div className="w-full max-w-sm md:max-w-4xl lg:max-w-7xl px-5 md:px-8 pt-6 md:pt-10 md:pb-10">
+      <div className="w-full max-w-sm md:max-w-4xl lg:max-w-7xl px-5 md:px-8 pt-6 md:pt-10 md:pb-10 lg:pb-14">
 
         {/* Headline full-width — desktop only (Delta 26): antes vivia dentro da coluna
             esquerda do grid (Delta 25); agora ocupa a largura inteira da seção numa fila
@@ -1372,7 +1372,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             só cobria a textura com uma cor chapada, virando o "corte" que o delta 17
             queria eliminar. O pt-14/py-16 abaixo mantém o mesmo respiro, agora com
             arena-grain visível nele em vez da curva. */}
-        <div className="relative max-w-sm md:max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 pt-9 pb-4 md:pt-16 md:pb-6 flex flex-col gap-8 md:gap-12" style={{ zIndex: 2 }}>
+        <div className="relative max-w-sm md:max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 pt-9 pb-4 md:pt-16 md:pb-6 lg:pb-14 flex flex-col gap-8 md:gap-12 lg:gap-16" style={{ zIndex: 2 }}>
 
           {/* Explorar por perfil — sem RevealDiv: fica logo abaixo do fold desde que o hero
               mobile ficou compacto (v0.4.299+), então o fade-on-scroll criava um frame onde
@@ -1380,8 +1380,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
               como "hueco vazio" por Rodrigo. Demais seções abaixo mantêm o RevealDiv normal. */}
           <div id="explorar" className="flex flex-col gap-3 scroll-mt-20 md:scroll-mt-28">
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading font-bold text-tinta text-base md:text-lg">Explorar por perfil</p>
-              <p className="text-tinta/50 text-xs">encontre pelo que você precisa</p>
+              <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Explorar por perfil</p>
+              <p className="text-tinta/50 text-xs lg:text-base">encontre pelo que você precisa</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               <DiscoveryTile
@@ -1437,8 +1437,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           {novidades.length > 0 && (
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-0.5">
-                <p className="font-heading font-bold text-tinta text-base md:text-lg">Novidades 2026</p>
-                <p className="text-tinta/50 text-xs">As raquetes recém-chegadas ao catálogo</p>
+                <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Novidades 2026</p>
+                <p className="text-tinta/50 text-xs lg:text-base">As raquetes recém-chegadas ao catálogo</p>
               </div>
               <FeaturedCarousel rackets={novidades} />
             </div>
@@ -1451,8 +1451,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             <div className="bg-white rounded-2xl p-6 shadow-card border border-[rgba(14,58,64,0.06)]">
               <div className="mb-5">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-tinta/40">Como funciona</p>
-                <p className="font-heading font-bold text-tinta text-lg mt-1">Perguntas rápidas, sem enrolação</p>
-                <p className="text-tinta/50 text-sm mt-1">Você toca nas opções que combinam com você. A Tury traduz isso em peso, balance e material.</p>
+                <p className="font-heading font-bold text-tinta text-lg lg:text-3xl mt-1">Perguntas rápidas, sem enrolação</p>
+                <p className="text-tinta/50 text-sm lg:text-base mt-1">Você toca nas opções que combinam com você. A Tury traduz isso em peso, balance e material.</p>
               </div>
               <div className="grid grid-cols-3 gap-3.5">
                 {STEPS.map((step, i) => (
@@ -1563,10 +1563,10 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           {featuredRackets.length > 0 && (
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-0.5">
-                <p className="font-heading font-bold text-tinta text-base md:text-lg">
+                <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">
                   As mais recomendadas pela Tury
                 </p>
-                <p className="text-tinta/70 text-xs">com base nas indicações recentes</p>
+                <p className="text-tinta/70 text-xs lg:text-base">com base nas indicações recentes</p>
               </div>
               <FeaturedCarousel rackets={featuredRackets} />
             </div>
@@ -1575,8 +1575,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           {/* Compare lado a lado — antes da pesquisa científica (pedido do Rodrigo) */}
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading font-bold text-tinta text-base md:text-lg">Compare lado a lado</p>
-              <p className="text-tinta/50 text-xs">veja qual raquete ganha em cada quesito</p>
+              <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Compare lado a lado</p>
+              <p className="text-tinta/50 text-xs lg:text-base">veja qual raquete ganha em cada quesito</p>
             </div>
             <Link
               href={compareRacket ? `/comparar?a=${compareRacket.slug}` : '/comparar'}
@@ -1680,15 +1680,15 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
         {/* Marcas + Atletas + FAQ + CTA — segue na mesma superfície arena-grain de cima (delta 17).
             A partir da linha de confiança em diante, o fundo passa a ser claro (delta 20): texto
             de rodapé em cinza tem pouco contraste sobre a arena. */}
-        <div className="w-full max-w-sm md:max-w-4xl lg:max-w-7xl mx-auto flex flex-col gap-6 md:gap-8 px-5 md:px-8 pt-4 pb-6 md:pt-6 md:pb-10">
+        <div className="w-full max-w-sm md:max-w-4xl lg:max-w-7xl mx-auto flex flex-col gap-6 md:gap-8 lg:gap-12 px-5 md:px-8 pt-4 pb-6 md:pt-6 md:pb-10 lg:pb-14">
 
         {/* Marcas disponíveis */}
         {brands.length > 0 && (
           <div id="marcas" className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-tinta/40">Marcas disponíveis</p>
-              <p className="font-heading font-bold text-tinta text-base md:text-lg">O catálogo inteiro, sem patrocínio</p>
-              <p className="text-tinta/50 text-xs">Toque numa marca para ver só as raquetes dela</p>
+              <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">O catálogo inteiro, sem patrocínio</p>
+              <p className="text-tinta/50 text-xs lg:text-base">Toque numa marca para ver só as raquetes dela</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {brands.map(brand => (
@@ -1702,8 +1702,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
         {SHOW_ATHLETE_SECTION && shuffledAthleteRackets.length > 0 && (
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading font-bold text-tinta text-base md:text-lg">As raquetes dos atletas que jogam de verdade</p>
-              <p className="text-tinta/50 text-xs">modelos assinados por atletas do circuito</p>
+              <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">As raquetes dos atletas que jogam de verdade</p>
+              <p className="text-tinta/50 text-xs lg:text-base">modelos assinados por atletas do circuito</p>
             </div>
             <AthleteCarousel rackets={shuffledAthleteRackets} />
           </div>
@@ -1713,7 +1713,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             acima), o observer que controla o CTA flutuante do mobile passa a mirar o fim do FAQ */}
         <RevealDiv delay={50}>
         <div ref={mainCtaRef} className="flex flex-col gap-3">
-          <p className="font-heading font-bold text-tinta text-base md:text-lg">Perguntas frequentes</p>
+          <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Perguntas frequentes</p>
           <div className="bg-white rounded-2xl overflow-hidden shadow-card border border-[rgba(14,58,64,0.06)] divide-y divide-tinta/5">
             {FAQS.map(({ q, a }, i) => (
               <details key={i} className="group" open={i === 0}>
