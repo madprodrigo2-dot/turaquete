@@ -10,7 +10,8 @@ import { CARD } from './tom'
 // Bloco A: ficha técnica "em quadra" — cada linha com uma micro-explicação do
 // que o dado significa na prática; a MegaSpin fica dentro da linha Superfície.
 // Bloco B: dados de catálogo (marca, atleta) numa linha discreta no rodapé. Balance e Ano têm
-// linha própria (rótulos "Balance" e "Ano"), só quando o dado existe.
+// linha própria (rótulo "Balance"), só quando o dado existe. O ano de lançamento não é linha da tabela: vai no
+// rodapé junto com marca e atleta ("Heroe's · Giulia Gasparri · 2027").
 
 interface Props {
   racket: RacketWithInsights
@@ -44,11 +45,10 @@ export function PdpSpecs({ racket, athlete, tratamentoFabrica }: Props) {
   const furos = get('Furos')
   const superficie = get('Superfície')
   const balance = get('Balance')
-  const ano = get('Ano')
 
-  const catalogo = [racket.brands?.name, athlete].filter(Boolean) as string[]
+  const catalogo = [racket.brands?.name, athlete, racket.model_year ? String(racket.model_year) : null].filter(Boolean) as string[]
 
-  if (!face && !nucleo && !espessura && !furos && !superficie && !balance && !ano) return null
+  if (!face && !nucleo && !espessura && !furos && !superficie && !balance) return null
 
   return (
     <section aria-label="Especificações" className={`${CARD} p-5 flex flex-col gap-3`}>
@@ -67,7 +67,6 @@ export function PdpSpecs({ racket, athlete, tratamentoFabrica }: Props) {
             extra={<MegaSpinLink inline racketId={racket.id} racketSlug={racket.slug} racketName={racket.name} />}
           />
         )}
-        {ano && <Linha label="Ano" value={ano} />}
       </div>
       {catalogo.length > 0 && (
         <p className="text-[11px] text-tinta/40 pt-2 border-t border-tinta/[0.06]">
@@ -87,7 +86,7 @@ export function PdpTecnologias({ tecnologias }: { tecnologias: { nome: string; t
         {tecnologias.map((t, i) => (
           <div key={i} className={`rounded-xl bg-aqua/[0.06] border border-aqua/15 px-4 py-3 flex flex-col gap-0.5 ${tecnologias.length > 2 && tecnologias.length % 2 === 1 && i === tecnologias.length - 1 ? 'sm:col-span-2' : ''}`}>
             <span className="text-sm font-semibold text-tinta">{t.nome}</span>
-            <span className="text-xs text-tinta/65 leading-relaxed">{descTecnologia(t.tipo)}</span>
+            <span className="text-xs text-tinta/65 leading-relaxed">{descTecnologia(t.tipo, t.nome)}</span>
           </div>
         ))}
       </div>

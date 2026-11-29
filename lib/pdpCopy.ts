@@ -139,7 +139,14 @@ const TECH_DESC: Record<string, string> = {
   declarativa: 'Acabamento ou detalhe da edição.',
 }
 
-export function descTecnologia(tipo: string): string {
+// Descrições específicas por nome (têm prioridade sobre o texto genérico do tipo).
+const TECH_DESC_POR_NOME: Array<{ re: RegExp; desc: string }> = [
+  { re: /swarovski|cristai?s?/i, desc: 'Detalhe estético com cristais aplicados no aro da raquete.' },
+]
+
+export function descTecnologia(tipo: string, nome?: string): string {
+  const porNome = nome ? TECH_DESC_POR_NOME.find(t => t.re.test(nome)) : undefined
+  if (porNome) return porNome.desc
   return TECH_DESC[tipo] ?? 'Característica de construção desta raquete.'
 }
 
