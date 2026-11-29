@@ -658,7 +658,7 @@ export default async function AnaliseAdmin({
                 </div>
                 {ctx && (
                   <p className="pl-[3.25rem] pr-5 pb-2.5 -mt-1 text-[11px] text-gray-400">
-                    ↳ {ctx.label}:{' '}
+                    {ctx.label}:{' '}
                     <span className={i === 2 ? 'font-semibold text-teal-700' : 'font-semibold text-gray-600'}>
                       {ctx.rate != null ? `${Math.round(ctx.rate * 100)}%` : '—'}
                     </span>
