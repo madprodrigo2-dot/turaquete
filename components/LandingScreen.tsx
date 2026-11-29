@@ -267,7 +267,7 @@ function DiscoveryTile({
   )
 }
 
-function StatusIndicator({ status }: { status: Brand['status'] }) {
+function StatusIndicator({ status, count }: { status: Brand['status']; count?: number }) {
   if (status === 'disponivel') {
     return (
       <div className="flex items-center gap-1.5">
@@ -275,7 +275,9 @@ function StatusIndicator({ status }: { status: Brand['status'] }) {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
         </span>
-        <span className="text-emerald-600 text-xs font-medium">Disponível</span>
+        <span className="text-emerald-600 text-xs font-medium">
+          {count != null && count > 0 ? `${count} ${count === 1 ? 'raquete' : 'raquetes'}` : 'Disponível'}
+        </span>
       </div>
     )
   }
@@ -361,7 +363,7 @@ function BrandCard({ brand }: { brand: Brand }) {
       >
         {logoOrName}
         <div className="flex items-center gap-2 shrink-0">
-          <StatusIndicator status={brand.status} />
+          <StatusIndicator status={brand.status} count={brand.racket_count} />
           <CaretRight size={14} weight="regular" className="hidden md:inline text-aqua shrink-0" aria-hidden="true" />
         </div>
       </Link>
@@ -416,16 +418,17 @@ function FeaturedCard({ racket }: { racket: RacketWithInsights }) {
             )
           })()}
           {perfil && (
-            <p className="text-tinta/55 text-[10px] leading-snug line-clamp-2">{perfil}</p>
+            <p className="text-tinta/55 text-[10px] leading-snug line-clamp-2 lg:line-clamp-3">{perfil}</p>
           )}
-          {price && <p className="font-heading text-coral font-bold text-sm">{price}</p>}
+          {/* lg+: preço + botões descem juntos (mt-auto) para todas as cards da fila terminarem alinhadas */}
+          {price && <p className="font-heading text-coral font-bold text-sm lg:mt-auto">{price}</p>}
           {ctaHref ? (
             <a
               href={ctaHref}
               target="_blank"
               rel={`noopener noreferrer${linkTipo === 'afiliado' ? ' sponsored' : ''}`}
               onClick={() => sendGAEvent('event', linkTipo === 'afiliado' ? 'clique_afiliado' : 'clique_loja_oficial', { racket: racket.slug })}
-              className="mt-auto w-full text-center border border-coral/50 text-coral text-xs font-semibold py-2 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight"
+              className={`mt-auto ${price ? 'lg:mt-0' : ''} w-full text-center border border-coral/50 text-coral text-xs font-semibold py-2 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight`}
             >
               Ver na loja →
             </a>
@@ -460,6 +463,16 @@ function FeaturedCarousel({ rackets }: { rackets: RacketWithInsights[] }) {
   const [shuffled, setShuffled] = useState(rackets)
   const [paused, setPaused] = useState(false)
   const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // lg+ (>=1024px): as setas e o auto-avanço andam por grupo visível (4 cards) em vez de 1 em 1.
+  // Abaixo disso (mobile/tablet) o passo continua sendo 1 card.
+  const [isLg, setIsLg] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const sync = () => setIsLg(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   useEffect(() => {
     // arr[0] é o top da classificação — mantém fixo na primeira posição.
@@ -523,6 +536,15 @@ function FeaturedCarousel({ rackets }: { rackets: RacketWithInsights[] }) {
     el.scrollTo({ left: card.offsetLeft - scrollPadding, behavior: 'smooth' })
   }
 
+  // Quantos cards cabem na janela agora (só usado em lg+).
+  const visibleCount = () => {
+    const el = trackRef.current
+    const first = el?.children[0] as HTMLElement | undefined
+    if (!el || !first) return 1
+    return Math.max(1, Math.floor((el.clientWidth + 12) / (first.offsetWidth + 12)))
+  }
+  const stepSize = () => (isLg ? visibleCount() : 1)
+
   // Pausa o auto-avanço ao interagir; no touch reanuda com uma folga (o
   // usuário pode ainda estar decidindo o que olhar), no hover reanuda na hora
   // (sair do hover já é um sinal claro de "terminei").
@@ -537,10 +559,10 @@ function FeaturedCarousel({ rackets }: { rackets: RacketWithInsights[] }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => {
       if (paused || document.hidden) return
-      scrollToIdx(activeIdx >= maxIdx ? 0 : activeIdx + 1)
+      scrollToIdx(activeIdx >= maxIdx ? 0 : Math.min(maxIdx, activeIdx + stepSize()))
     }, 5000)
     return () => clearInterval(id)
-  }, [paused, activeIdx, maxIdx])
+  }, [paused, activeIdx, maxIdx, isLg]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     return () => { if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current) }
@@ -557,7 +579,7 @@ function FeaturedCarousel({ rackets }: { rackets: RacketWithInsights[] }) {
     <div className="relative">
       {/* Prev arrow */}
       <button
-        onClick={() => scrollToIdx(Math.max(0, activeIdx - 1))}
+        onClick={() => scrollToIdx(Math.max(0, activeIdx - stepSize()))}
         disabled={atStart}
         aria-label="Raquetes anteriores"
         className={`${arrowCls(atStart)} left-0 -translate-x-full -ml-2`}
@@ -590,7 +612,7 @@ function FeaturedCarousel({ rackets }: { rackets: RacketWithInsights[] }) {
 
       {/* Next arrow — clamped to maxIdx so it never tries an unreachable position */}
       <button
-        onClick={() => scrollToIdx(Math.min(maxIdx, activeIdx + 1))}
+        onClick={() => scrollToIdx(Math.min(maxIdx, activeIdx + stepSize()))}
         disabled={atEnd}
         aria-label="Próximas raquetes"
         className={`${arrowCls(atEnd)} right-0 translate-x-full ml-2`}
@@ -605,21 +627,29 @@ function FeaturedCarousel({ rackets }: { rackets: RacketWithInsights[] }) {
           {Math.min(activeIdx, dotCount - 1) + 1} / {dotCount}
         </p>
       )}
-      {dotCount > 1 && (
-        <div className="hidden md:flex justify-center gap-1.5 mt-3" role="group" aria-label="Navegação do carrossel">
-          {Array.from({ length: dotCount }, (_, idx) => (
-            <button
-              key={idx}
-              onClick={() => scrollToIdx(idx)}
-              aria-label={`Ir para raquete ${idx + 1}`}
-              aria-current={idx === activeIdx ? 'true' : undefined}
-              className={`h-1.5 rounded-full transition-all duration-200 ${
-                idx === activeIdx ? 'w-4 bg-aqua' : 'w-1.5 bg-tinta/20 hover:bg-tinta/40'
-              }`}
-            />
-          ))}
-        </div>
-      )}
+      {dotCount > 1 && (() => {
+        // lg+: um ponto por grupo visível (posições 0, v, 2v... e a última alcançável); abaixo: um por card (como antes).
+        const v = isLg ? visibleCount() : 1
+        const positions: number[] = []
+        for (let i = 0; i < maxIdx; i += v) positions.push(i)
+        positions.push(maxIdx)
+        const activePos = positions.reduce((acc, p, k) => (p <= activeIdx ? k : acc), 0)
+        return (
+          <div className="hidden md:flex justify-center gap-1.5 mt-3" role="group" aria-label="Navegação do carrossel">
+            {positions.map((pos, k) => (
+              <button
+                key={pos}
+                onClick={() => scrollToIdx(pos)}
+                aria-label={v > 1 ? `Ir para o grupo ${k + 1}` : `Ir para raquete ${pos + 1}`}
+                aria-current={k === activePos ? 'true' : undefined}
+                className={`h-1.5 rounded-full transition-all duration-200 ${
+                  k === activePos ? 'w-4 bg-aqua' : 'w-1.5 bg-tinta/20 hover:bg-tinta/40'
+                }`}
+              />
+            ))}
+          </div>
+        )
+      })()}
     </div>
   )
 }
@@ -1194,7 +1224,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 >
                   Começar agora
                 </button>
-                <span className="shrink-0 text-xs text-tinta/50">
+                <span className="shrink-0 text-xs text-tinta/50 lg:hidden">
                   grátis, sem cadastro e sem e-mail
                 </span>
               </div>

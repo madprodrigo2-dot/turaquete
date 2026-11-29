@@ -491,6 +491,8 @@ export interface Brand {
   website: string | null
   status: 'disponivel' | 'em_breve'
   logo_url: string | null
+  // Raquetes publicadas da marca (preenchido por listarMarcas); a home mostra "12 raquetes" no card da marca.
+  racket_count?: number
 }
 
 export async function getRaquetaPorSlug(slug: string): Promise<RacketWithInsights | null> {
@@ -742,10 +744,15 @@ export async function listarMarcas(): Promise<Brand[]> {
   if (error) throw new Error(`Supabase: ${error.message}`)
 
   const byId = new Map<number, Brand>()
+  const counts = new Map<number, number>()
   for (const r of (data ?? []) as unknown as Array<{ brands: Brand | Brand[] | null }>) {
     const b = Array.isArray(r.brands) ? r.brands[0] : r.brands
-    if (b) byId.set(b.id, b)
+    if (b) {
+      byId.set(b.id, b)
+      counts.set(b.id, (counts.get(b.id) ?? 0) + 1)
+    }
   }
+  for (const [id, b] of byId) byId.set(id, { ...b, racket_count: counts.get(id) ?? 0 })
 
   return [...byId.values()].sort((a, b) =>
     a.status !== b.status ? (a.status === 'disponivel' ? -1 : 1) : a.name.localeCompare(b.name)
