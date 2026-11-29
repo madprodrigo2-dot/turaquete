@@ -187,13 +187,23 @@ export default async function AnaliseAdmin({
         .select('id', { count: 'exact', head: true })
         .eq('publicada', true)
         .is('affiliate_url', null),
+      // Ativas sem link: publicada + affiliate_url NULL + não desativada + não fora de linha.
+      // (.or com is.null porque neq/eq descartariam as linhas com is_active/fora_de_linha NULL)
+      sb.from('rackets')
+        .select('name')
+        .eq('publicada', true)
+        .is('affiliate_url', null)
+        .or('is_active.is.null,is_active.eq.true')
+        .or('fora_de_linha.is.null,fora_de_linha.eq.false')
+        .order('name'),
       sb.from('rackets')
         .select('price_updated_at')
         .not('affiliate_url', 'is', null)
         .order('price_updated_at', { ascending: false })
         .limit(1),
-    ]).then(([semRes, syncRes]) => ({
+    ]).then(([semRes, semAtivasRes, syncRes]) => ({
       sem_cobertura: semRes.count ?? 0,
+      sem_link_ativas: ((semAtivasRes.data ?? []) as { name: string }[]).map(r => r.name),
       ultima_sync: (syncRes.data?.[0]?.price_updated_at as string | null) ?? null,
     })),
 
@@ -885,6 +895,21 @@ export default async function AnaliseAdmin({
               <span className={`font-semibold ${opsStats.sem_cobertura > 0 ? 'text-gray-600' : 'text-emerald-600'}`}>
                 {opsStats.sem_cobertura > 0 ? `${opsStats.sem_cobertura} sem affiliate_url configurada` : '✓ Nenhuma sem affiliate_url'}
               </span>
+              <div className="flex flex-col gap-1 py-1">
+                <span className={`text-[11px] font-semibold ${opsStats.sem_link_ativas.length > 0 ? 'text-coral' : 'text-emerald-600'}`}>
+                  {opsStats.sem_link_ativas.length > 0
+                    ? `${opsStats.sem_link_ativas.length} ativa${opsStats.sem_link_ativas.length !== 1 ? 's' : ''} sem link (precisam de anúncio ML)`
+                    : '✓ Nenhuma ativa sem link'}
+                </span>
+                {opsStats.sem_link_ativas.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {opsStats.sem_link_ativas.map(n => (
+                      <span key={n} className="bg-red-50 text-red-700 border border-red-200 rounded px-2 py-0.5 text-[11px]">{n}</span>
+                    ))}
+                  </div>
+                )}
+                <span className="text-[10px] text-gray-400">publicada + sem affiliate_url + ativa (is_active ≠ false) + não fora de linha</span>
+              </div>
               <span className={`text-[11px] font-medium ${fallbackRows.length > 0 ? 'text-amber-600' : 'text-gray-400'}`}>
                 Inativos (busca fallback): {fallbackRows.length > 0 ? `${fallbackRows.length}` : '0 — nenhum'}
               </span>
