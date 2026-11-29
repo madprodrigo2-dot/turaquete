@@ -7,6 +7,7 @@ import { InfoTooltip } from '../InfoTooltip'
 import { CostSection } from './CostSection'
 import { EvolucaoSection, type EvolucaoPoint } from './EvolucaoSection'
 import { Suspense } from 'react'
+import { Tabs } from './Tabs'
 import { brtCutoff } from '@/lib/brt'
 import { SEARCH_FALLBACK_UNCOVERED } from '@/lib/ml-search'
 import { PRECO_BUCKETS } from '@/lib/agent/preco-buckets'
@@ -470,9 +471,6 @@ export default async function AnaliseAdmin({
         insights.push({ level: diff > 0 ? 'warn' : 'ok', text: `Custo médio nos últimos 7 dias (${fmtBrl(avg7Brl, 4)}) está ${diff > 0 ? '+' : ''}${Math.round((diff / avgBrl) * 100)}% vs o período.${diff > 0 ? ' Verificar mudança no fluxo.' : ' Tendência de redução.'}` })
       }
     }
-    if (fallbackRows.length > 0) {
-      insights.push({ level: 'warn', text: `${fallbackRows.length} raquete${fallbackRows.length !== 1 ? 's' : ''} publicada${fallbackRows.length !== 1 ? 's' : ''} em fallback de busca ML (anúncio inativo). Ver Seção 4.` })
-    }
   }
 
   const insightIcon: Record<Insight['level'], string> = { ok: '✅', warn: '⚠️', info: '💡', neutral: '📊' }
@@ -522,6 +520,11 @@ export default async function AnaliseAdmin({
         </div>
       )}
 
+      <Tabs
+        variant="main"
+        hashKey="vista"
+        tabs={[
+          { key: 'desempenho', label: 'Desempenho', content: (<>
       {/* ── Insights ── */}
       {insights.length > 0 && (
         <section>
@@ -620,8 +623,15 @@ export default async function AnaliseAdmin({
               const retencao = refN != null && refN > 0 ? Math.round((step.n / refN) * 100) : null
               const barPct   = funnelSteps[0].n > 0 ? Math.round((step.n / funnelSteps[0].n) * 100) : 0
               const isVsRec  = step.vsStep === 1
+              // Contexto extra dos passos 3 e 4: taxa Ver na loja de quem abriu / não abriu a análise.
+              const ctx = (i === 2 && sessionsRecComAnalise.length > 0)
+                ? { rate: lojaRateComAnalise, label: 'Abriu a análise → Ver na loja', n: sessionsRecComAnalise.filter(r => lojaSessionIds.has(r.session_id)).length, total: sessionsRecComAnalise.length }
+                : (i === 3 && sessionsRecSemAnalise.length > 0)
+                ? { rate: lojaRateSemAnalise, label: 'Não abriu a análise → Ver na loja', n: sessionsRecSemAnalise.filter(r => lojaSessionIds.has(r.session_id)).length, total: sessionsRecSemAnalise.length }
+                : null
               return (
-                <div key={step.label} className={`flex items-center gap-4 px-5 py-3 ${i > 0 ? 'border-t border-gray-50' : ''}`}>
+                <div key={step.label}>
+                <div className={`flex items-center gap-4 px-5 py-3 ${i > 0 ? 'border-t border-gray-50' : ''}`}>
                   <span className="text-[11px] text-gray-400 w-5 shrink-0 text-right">{i + 1}</span>
                   <div className="w-48 shrink-0">
                     <span className="text-xs text-gray-700">{step.label}</span>
@@ -646,6 +656,16 @@ export default async function AnaliseAdmin({
                     )}
                   </span>
                 </div>
+                {ctx && (
+                  <p className="pl-[3.25rem] pr-5 pb-2.5 -mt-1 text-[11px] text-gray-400">
+                    ↳ {ctx.label}:{' '}
+                    <span className={i === 2 ? 'font-semibold text-teal-700' : 'font-semibold text-gray-600'}>
+                      {ctx.rate != null ? `${Math.round(ctx.rate * 100)}%` : '—'}
+                    </span>
+                    {' '}({ctx.n} de {ctx.total} sessões{ctx.total < MIN_DATA ? ', amostra pequena' : ''})
+                  </p>
+                )}
+                </div>
               )
             })}
             <div className="px-5 py-3 border-t border-gray-100 bg-gray-50 flex flex-col gap-1">
@@ -662,41 +682,17 @@ export default async function AnaliseAdmin({
             </div>
           </div>
         )}
-
-        {/* Abriu análise vs não abriu — correlação com clique em loja (ponto 2) */}
-        {(sessionsRecComAnalise.length > 0 || sessionsRecSemAnalise.length > 0) && (
-          <div className="grid grid-cols-2 gap-3 mt-3">
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-              <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Abriu análise → Ver na loja</p>
-              <p className="text-lg font-bold text-teal-700">
-                {lojaRateComAnalise != null ? `${Math.round(lojaRateComAnalise * 100)}%` : '—'}
-              </p>
-              <p className="text-[10px] text-gray-300">
-                {sessionsRecComAnalise.filter(r => lojaSessionIds.has(r.session_id)).length} de {sessionsRecComAnalise.length} sessões
-                {sessionsRecComAnalise.length < MIN_DATA && sessionsRecComAnalise.length > 0 && ' (amostra pequena)'}
-              </p>
-            </div>
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-              <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-1">Não abriu análise → Ver na loja</p>
-              <p className="text-lg font-bold text-gray-700">
-                {lojaRateSemAnalise != null ? `${Math.round(lojaRateSemAnalise * 100)}%` : '—'}
-              </p>
-              <p className="text-[10px] text-gray-300">
-                {sessionsRecSemAnalise.filter(r => lojaSessionIds.has(r.session_id)).length} de {sessionsRecSemAnalise.length} sessões
-                {sessionsRecSemAnalise.length < MIN_DATA && sessionsRecSemAnalise.length > 0 && ' (amostra pequena)'}
-              </p>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* ══ SEÇÃO 3 — Produto ════════════════════════════════════════════════ */}
       <section className="flex flex-col gap-8">
         <div>
           <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3">
-            Produto <span className="text-gray-400 font-normal normal-case tracking-normal text-[11px]">— {daysLabel}</span>
+            Segmentação <span className="text-gray-400 font-normal normal-case tracking-normal text-[11px]">— {daysLabel}</span>
           </h2>
-
+          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+          <Tabs tabs={[
+            { key: 'raquete', label: 'Por raquete', content: (<div className="px-3 pb-3">
           {topRaquetes.length === 0 ? (
             <p className="text-gray-400 italic text-xs">Nenhuma recomendação no período.</p>
           ) : (
@@ -755,14 +751,8 @@ export default async function AnaliseAdmin({
               <p className="text-[10px] text-gray-300 px-4 py-2">{recEventRows.length} recomendações totais no período</p>
             </div>
           )}
-        </div>
-
-        {/* Ver na loja — por faixa de preço e por intenção (link_clicks) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3">
-              Ver na loja por faixa de preço <span className="text-gray-400 font-normal normal-case tracking-normal text-[11px]">— {daysLabel}</span>
-            </h2>
+            </div>) },
+            { key: 'faixa', label: 'Ver na loja por faixa de preço', content: (<div className="px-3 pb-3">
             {precoBreakdown.length === 0 ? (
               <p className="text-gray-400 italic text-xs">Sem dados no período.</p>
             ) : (
@@ -793,12 +783,8 @@ export default async function AnaliseAdmin({
                 </table>
               </div>
             )}
-          </div>
-
-          <div>
-            <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3">
-              Ver na loja por intenção <span className="text-gray-400 font-normal normal-case tracking-normal text-[11px]">— {daysLabel}</span>
-            </h2>
+            </div>) },
+            { key: 'intencao', label: 'Ver na loja por intenção', content: (<div className="px-3 pb-3">
             {intentBreakdown.length === 0 ? (
               <p className="text-gray-400 italic text-xs">Sem dados no período.</p>
             ) : (
@@ -829,6 +815,8 @@ export default async function AnaliseAdmin({
                 </table>
               </div>
             )}
+            </div>) },
+          ]} />
           </div>
         </div>
 
@@ -842,89 +830,67 @@ export default async function AnaliseAdmin({
           maxCostUsd={sessions.length > 0 ? Math.max(...sessions.map(r => r.total_usd)) : null}
           avgCostTurnBrl={avgCostTurn}
           avgCostTurnUsd={avgUsd != null && avgTurns != null && avgTurns > 0 ? avgUsd / avgTurns : null}
-          custoPorCliqueBrl={custoPorClique}
-          custoPorCliqueUsd={custoPorCliqueUsd}
-          affiliateClicksCount={lcMonetizavel}
           sessionsCount={sessions.length}
-          sessionsWithRecCount={sessionsWithRec.length}
-          sessionsWithClickCount={sessionsWithLoja.length}
           avgTurns={avgTurns}
-          taxaConversao={taxaLoja}
         />
       </section>
 
-      {/* ══ SEÇÃO 4 — Operação de links ══════════════════════════════════════ */}
+
+          </>) },
+          { key: 'operacao', label: 'Operação', badge: opsStats.sem_link_ativas.length, content: (<>
+      {/* ══ OPERAÇÃO — o que pede ação agora (independe do período) ═══════════ */}
       <section>
-        <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3">
-          Operação de links
-        </h2>
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-50 text-xs">
 
-          {/* Em fallback */}
-          <div className="px-5 py-4 flex items-start gap-4">
-            <div className="shrink-0 w-32">
-              <p className="font-semibold text-gray-700">Em fallback</p>
-              <p className="text-[11px] text-gray-400 mt-0.5">busca ML ativa</p>
+          {/* Ação: ativas sem link */}
+          <div className="px-5 py-4 flex flex-col gap-2">
+            <div>
+              <p className="font-semibold text-gray-700">Ativas sem link de afiliado</p>
+              <p className="text-[11px] text-gray-400 mt-0.5">Publicadas, ativas e sem affiliate_url: precisam de um anúncio de Mercado Livre. Enquanto isso, o clique cai na busca ML.</p>
             </div>
-            <div className="flex-1">
-              {fallbackRows.length === 0 ? (
-                <span className="text-emerald-600 font-medium">✓ Nenhuma — todos os afiliados ativos</span>
-              ) : (
-                <div className="flex flex-col gap-1">
-                  <span className="text-amber-600 font-semibold">{fallbackRows.length} publicada{fallbackRows.length !== 1 ? 's' : ''} com anúncio inativo</span>
-                  <div className="flex flex-wrap gap-1 mt-1">
-                    {fallbackRows.map(r => (
-                      <span key={r.name} className="bg-amber-50 text-amber-700 border border-amber-200 rounded px-2 py-0.5 text-[11px]">
-                        {r.name}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-[11px] text-gray-400 mt-1">Cliques vão para busca ML em vez do anúncio direto. Atualizar via <a href="/admin/afiliados" className="underline hover:text-gray-600">Afiliados</a>.</p>
+            {opsStats.sem_link_ativas.length > 0 ? (
+              <>
+                <span className="text-sm font-semibold text-coral">{opsStats.sem_link_ativas.length} para resolver</span>
+                <div className="flex flex-wrap gap-1">
+                  {opsStats.sem_link_ativas.map(n => (
+                    <span key={n} className="bg-red-50 text-red-700 border border-red-200 rounded px-2 py-0.5 text-[11px]">{n}</span>
+                  ))}
                 </div>
-              )}
-            </div>
+              </>
+            ) : (
+              <span className="text-emerald-600 font-medium">✓ Nenhuma — todas as ativas têm link</span>
+            )}
           </div>
 
-          {/* Sem affiliate_url */}
-          <div className="px-5 py-4 flex items-start gap-4">
-            <div className="shrink-0 w-32">
-              <p className="font-semibold text-gray-700">Sem affiliate_url</p>
-              <p className="text-[11px] text-gray-400 mt-0.5">publicada + affiliate_url IS NULL</p>
-            </div>
-            <div className="flex-1 flex flex-col gap-1">
-              <span className={`font-semibold ${opsStats.sem_cobertura > 0 ? 'text-gray-600' : 'text-emerald-600'}`}>
-                {opsStats.sem_cobertura > 0 ? `${opsStats.sem_cobertura} sem affiliate_url configurada` : '✓ Nenhuma sem affiliate_url'}
-              </span>
-              <div className="flex flex-col gap-1 py-1">
-                <span className={`text-[11px] font-semibold ${opsStats.sem_link_ativas.length > 0 ? 'text-coral' : 'text-emerald-600'}`}>
-                  {opsStats.sem_link_ativas.length > 0
-                    ? `${opsStats.sem_link_ativas.length} ativa${opsStats.sem_link_ativas.length !== 1 ? 's' : ''} sem link (precisam de anúncio ML)`
-                    : '✓ Nenhuma ativa sem link'}
-                </span>
-                {opsStats.sem_link_ativas.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
-                    {opsStats.sem_link_ativas.map(n => (
-                      <span key={n} className="bg-red-50 text-red-700 border border-red-200 rounded px-2 py-0.5 text-[11px]">{n}</span>
-                    ))}
-                  </div>
-                )}
-                <span className="text-[10px] text-gray-400">publicada + sem affiliate_url + ativa (is_active ≠ false) + não fora de linha</span>
-              </div>
-              <span className={`text-[11px] font-medium ${fallbackRows.length > 0 ? 'text-amber-600' : 'text-gray-400'}`}>
-                Inativos (busca fallback): {fallbackRows.length > 0 ? `${fallbackRows.length}` : '0 — nenhum'}
-              </span>
-              <span className={`text-[11px] font-medium ${SEARCH_FALLBACK_UNCOVERED ? 'text-amber-600' : 'text-gray-400'}`}>
-                Fallback busca ML para sem-link: <strong>{SEARCH_FALLBACK_UNCOVERED ? 'ON' : 'OFF'}</strong>
-                {!SEARCH_FALLBACK_UNCOVERED && ' — cliques vão para source_url ou not-found'}
-              </span>
-            </div>
+          {/* Sem ação: fora de linha em fallback (o único lugar onde esse número aparece) */}
+          <div className="px-5 py-4 flex flex-col gap-1">
+            {fallbackRows.length === 0 ? (
+              <span className="text-gray-400">Nenhuma raquete fora de linha com link guardado.</span>
+            ) : (
+              <details className="group">
+                <summary className="cursor-pointer select-none list-none marker:hidden flex items-center gap-1.5 text-gray-600">
+                  <span className="inline-block transition-transform group-open:rotate-90 text-gray-400">▸</span>
+                  <span><span className="font-semibold">{fallbackRows.length}</span> fora de linha, com link guardado e desativadas (cliques vão para busca ML)</span>
+                  <span className="text-[11px] text-gray-400">· sem ação necessária</span>
+                </summary>
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {fallbackRows.map(r => (
+                    <span key={r.name} className="bg-gray-50 text-gray-500 border border-gray-200 rounded px-2 py-0.5 text-[11px]">{r.name}</span>
+                  ))}
+                </div>
+              </details>
+            )}
+            <span className="text-[11px] text-gray-400">
+              {opsStats.sem_cobertura} publicadas no total sem affiliate_url (inclui fora de linha) · fallback busca ML para sem-link: <strong>{SEARCH_FALLBACK_UNCOVERED ? 'ON' : 'OFF'}</strong>
+              {!SEARCH_FALLBACK_UNCOVERED && ' (cliques vão para source_url ou not-found)'}
+            </span>
           </div>
 
           {/* Última sync */}
           <div className="px-5 py-4 flex items-start gap-4">
             <div className="shrink-0 w-32">
               <p className="font-semibold text-gray-700">Última atualização de preço</p>
-              <p className="text-[11px] text-gray-400 mt-0.5">atualizada manualmente em /admin/precos</p>
+              <p className="text-[11px] text-gray-400 mt-0.5">sync diário (GeckoAPI)</p>
             </div>
             <div className="text-gray-600">
               {opsStats.ultima_sync ? (
@@ -940,6 +906,11 @@ export default async function AnaliseAdmin({
 
         </div>
       </section>
+
+
+          </>) },
+        ]}
+      />
 
     </div>
   )

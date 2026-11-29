@@ -16,14 +16,8 @@ interface Props {
   maxCostUsd:        number | null
   avgCostTurnBrl:    number | null
   avgCostTurnUsd:    number | null
-  custoPorCliqueBrl: number | null
-  custoPorCliqueUsd: number | null
-  affiliateClicksCount: number
   sessionsCount:     number
-  sessionsWithRecCount: number
-  sessionsWithClickCount: number
   avgTurns:          number | null
-  taxaConversao:     number
 }
 
 function fmt(v: number | null, currency: Currency, decimals = 4): string {
@@ -39,15 +33,9 @@ function fmtUsd(v: number | null, decimals = 4): string {
   return `US$ ${v.toFixed(decimals)}`
 }
 
-function pct(num: number, den: number): string {
-  return den === 0 ? '—' : `${Math.round((num / den) * 100)}%`
-}
-
 export function CostSection({
   avgBrl, avgUsd, totalBrl, totalUsd, maxCostBrl, maxCostUsd,
-  avgCostTurnBrl, avgCostTurnUsd, custoPorCliqueBrl, custoPorCliqueUsd,
-  affiliateClicksCount, sessionsCount, sessionsWithRecCount, sessionsWithClickCount,
-  avgTurns, taxaConversao,
+  avgCostTurnBrl, avgCostTurnUsd, sessionsCount, avgTurns,
 }: Props) {
   const [cur, setCur] = useState<Currency>('BRL')
 
@@ -56,10 +44,8 @@ export function CostSection({
   const totalV      = cur === 'BRL' ? totalBrl      : totalUsd
   const maxCostV    = cur === 'BRL' ? maxCostBrl    : maxCostUsd
   const avgTurnV    = cur === 'BRL' ? avgCostTurnBrl : avgCostTurnUsd
-  const custoCliqueV = cur === 'BRL' ? custoPorCliqueBrl : custoPorCliqueUsd
 
   const d = cur === 'BRL' ? 4 : 6  // mais decimais para USD/CLP
-  const subD = cur === 'BRL' ? 4 : 6
 
   return (
     <>
@@ -135,35 +121,6 @@ export function CostSection({
           </div>
         </details>
       </section>
-
-      {/* ── Rentabilidade ── */}
-      {sessionsCount > 0 && (custoCliqueV != null || taxaConversao > 0) && (
-        <section>
-          <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3">Rentabilidade</h2>
-          <div className="grid grid-cols-2 gap-3">
-            {custoCliqueV != null && (
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-3 flex flex-col gap-0.5">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wide leading-tight flex items-center gap-0.5">
-                  Custo / clique monetizável
-                  <InfoTooltip text="Custo total de API ÷ cliques afiliado + busca de link_clicks (fonte de verdade). Inclui cliques com e sem quiz." />
-                </p>
-                <p className="text-base font-bold text-gray-800">{fmt(custoCliqueV, cur, subD)}</p>
-                <p className="text-[10px] text-gray-300">{affiliateClicksCount} cliques afiliado + busca (link_clicks)</p>
-              </div>
-            )}
-            {taxaConversao > 0 && (
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-3 flex flex-col gap-0.5">
-                <p className="text-[10px] text-gray-400 uppercase tracking-wide leading-tight flex items-center gap-0.5">
-                  Taxa rec. → loja
-                  <InfoTooltip text="Sessões que clicaram em Ver na loja ÷ sessões com recomendação. Mede conversão real — não conta Ver análise." />
-                </p>
-                <p className="text-base font-bold text-gray-800">{pct(sessionsWithClickCount, sessionsWithRecCount)}</p>
-                <p className="text-[10px] text-gray-300">sessões c/ rec. que abriram a loja</p>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
     </>
   )
 }
