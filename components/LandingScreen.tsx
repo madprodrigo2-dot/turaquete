@@ -1572,18 +1572,22 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             </div>
           )}
 
+          {/* Compare lado a lado + Pesquisa científica: empilhados no mobile/tablet (gaps = os do pai, nada muda);
+              xl+ (>=1280px): duas colunas de mesma altura (em 1024-1279 a coluna fica estreita demais p/ o reel). */}
+          <div className="grid grid-cols-1 gap-8 md:gap-12 xl:grid-cols-2 xl:gap-6 xl:items-stretch">
+
           {/* Compare lado a lado — antes da pesquisa científica (pedido do Rodrigo) */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 xl:h-full">
             <div className="flex flex-col gap-0.5">
               <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Compare lado a lado</p>
               <p className="text-tinta/50 text-xs lg:text-base">veja qual raquete ganha em cada quesito</p>
             </div>
             <Link
               href={compareRacket ? `/comparar?a=${compareRacket.slug}` : '/comparar'}
-              className="group bg-white rounded-2xl overflow-hidden shadow-card border border-[rgba(14,58,64,0.06)] hover:-translate-y-1 transition-all duration-200 active:scale-[0.99] md:grid md:grid-cols-[1fr_auto] md:items-stretch"
+              className="group bg-white rounded-2xl overflow-hidden shadow-card border border-[rgba(14,58,64,0.06)] hover:-translate-y-1 transition-all duration-200 active:scale-[0.99] md:grid md:grid-cols-[1fr_auto] md:items-stretch xl:flex xl:flex-col xl:flex-1 xl:justify-between"
             >
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center p-4 gap-3 md:flex md:gap-4">
-                <div className="flex flex-col gap-2 self-start md:w-32 md:shrink-0">
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center p-4 gap-3 md:flex md:gap-4 xl:p-7 xl:flex-1">
+                <div className="flex flex-col gap-2 self-start md:w-32 md:shrink-0 xl:w-28">
                   {compareRacket ? (
                     <>
                       <div className="rounded-xl overflow-hidden border border-coral/20">
@@ -1603,7 +1607,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 <div className="px-1 flex items-center justify-center md:shrink-0">
                   <span className="font-heading font-black text-xl text-tinta/20 leading-none select-none">VS</span>
                 </div>
-                <div className="aspect-[800/1020] rounded-xl border border-aqua/20 bg-[#EAF7F6] flex flex-col items-center justify-center gap-1.5 self-start md:w-32 md:shrink-0">
+                <div className="aspect-[800/1020] rounded-xl border border-aqua/20 bg-[#EAF7F6] flex flex-col items-center justify-center gap-1.5 self-start md:w-32 md:shrink-0 xl:w-28">
                   <div className="relative w-20 h-20">
                     <Image src="/lupa-comparar.webp" alt="" fill className="object-contain" sizes="80px" />
                   </div>
@@ -1613,7 +1617,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                   Potência, controle, conforto, peso e preço na mesma tabela — sem precisar abrir duas abas.
                 </p>
               </div>
-              <div className="border-t border-aqua/15 py-3 px-4 flex items-center justify-between md:flex-col md:items-start md:gap-1 md:border-t-0 md:border-l md:border-aqua/15 md:bg-aqua/[0.06] md:justify-center md:px-6 md:py-5 md:min-w-[190px] md:shrink-0">
+              <div className="border-t border-aqua/15 py-3 px-4 flex items-center justify-between md:flex-col md:items-start md:gap-1 md:border-t-0 md:border-l md:border-aqua/15 md:bg-aqua/[0.06] md:justify-center md:px-6 md:py-5 md:min-w-[190px] md:shrink-0 xl:flex-row xl:items-center xl:justify-between xl:border-l-0 xl:border-t xl:min-w-0 xl:px-7 xl:py-4">
                 <span className="text-sm font-semibold text-aqua md:whitespace-nowrap">Comparar raquetes</span>
                 <ArrowRight size={14} weight="regular" color="#0CC0BE" aria-hidden="true" className="md:hidden" />
                 <span className="hidden md:inline-flex md:items-center md:gap-1 text-xs font-medium text-aqua/60">
@@ -1624,10 +1628,10 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           </div>
 
           {/* Bloco de credibilidade científica — ISEA 2026 */}
-          <RevealDiv delay={100}>
-          <div className="bg-white rounded-2xl p-5 md:p-6 shadow-card border border-[rgba(14,58,64,0.06)]">
+          <RevealDiv delay={100} className="xl:h-full">
+          <div className="bg-white rounded-2xl p-5 md:p-6 xl:p-7 shadow-card border border-[rgba(14,58,64,0.06)] xl:h-full xl:flex xl:flex-col xl:justify-between">
             {/* Desktop: texto esquerda, reel direita. Mobile: empilhado */}
-            <div className="md:grid md:grid-cols-[1fr_320px] md:gap-6 md:items-start">
+            <div className="md:grid md:grid-cols-[1fr_320px] md:gap-6 md:items-start xl:grid-cols-[1fr_300px] xl:gap-5">
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-aqua/[0.08] text-aqua border border-aqua/20 leading-none whitespace-nowrap">
@@ -1674,6 +1678,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             </div>
           </div>
           </RevealDiv>
+
+          </div>{/* end grid Compare + ISEA */}
 
         </div>
 
