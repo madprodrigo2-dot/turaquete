@@ -116,7 +116,7 @@ function InsightRow({ line, color, isLast }: { line: CompareInsightLine; color: 
   const showScore = line.dim !== 'forgiveness'
   return (
     <div
-      className={`flex items-center gap-3 py-3 px-3.5 ${isLast ? '' : 'border-b border-tinta/6'}`}
+      className={`flex items-center gap-3 py-3 px-3.5 ${isLast ? '' : 'border-b border-tinta/6 lg:border-b-0'}`}
       style={{ borderLeft: `4px solid ${color}`, background: `${color}0A` }}
     >
       {showScore && (
@@ -272,10 +272,10 @@ export default function CompareView({ rackets, topPickIds }: Props) {
   const compareInsight = hasTwoRackets ? buildCompareInsight(rackets[0], rackets[1]) : null
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 lg:gap-4">
 
-      {/* Racket headers */}
-      <div className="grid grid-cols-2 gap-3">
+      {/* Racket headers (lg+: cartões horizontais compactos, foto de ~144px de altura, para que cabeçalho + primeiras seções caibam no 1º pantallazo) */}
+      <div className="grid grid-cols-2 gap-3 lg:gap-4">
         {rackets.map((r, i) => {
           const color = COLORS[i]
           const price = r.price != null
@@ -284,18 +284,18 @@ export default function CompareView({ rackets, topPickIds }: Props) {
           const nivel = derivarNivel(r)
           const ins = r.racket_insights
           return (
-            <div key={r.id} className="flex flex-col gap-2">
+            <div key={r.id} className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4 lg:bg-white lg:rounded-2xl lg:p-4 lg:shadow-card lg:border lg:border-[rgba(14,58,64,0.06)]">
               <div
-                className="group rounded-xl overflow-hidden"
+                className="group rounded-xl overflow-hidden lg:w-28 lg:shrink-0"
                 style={{ boxShadow: `0 0 0 2px ${color}30`, outline: `3px solid transparent` }}
               >
                 <div className="h-1 w-full" style={{ backgroundColor: color }} />
                 <RacketImageTile src={r.image_url} alt={r.name} brandLogo={r.brands?.logo_url} brandName={r.brands?.name} hoverScale />
               </div>
-              <div className="flex flex-col gap-1 px-0.5">
+              <div className="flex flex-col gap-1 px-0.5 lg:px-0 lg:flex-1 lg:min-w-0">
                 <Link
                   href={`/raquetes/${r.slug}`}
-                  className="flex items-center gap-1 text-[12px] font-semibold text-tinta leading-snug hover:underline min-w-0"
+                  className="flex items-center gap-1 text-[12px] lg:text-base font-semibold text-tinta leading-snug hover:underline min-w-0"
                 >
                   {topPickSet.has(r.id) && (
                     <Star size={11} weight="fill" className="text-gold-deep shrink-0" aria-label="Top Pick ativa" />
@@ -303,10 +303,10 @@ export default function CompareView({ rackets, topPickIds }: Props) {
                   <span className="truncate">{r.name}</span>
                 </Link>
                 {r.brands?.name && (
-                  <span className="text-[11px] text-tinta/40">{r.brands.name}</span>
+                  <span className="text-[11px] lg:text-xs text-tinta/40">{r.brands.name}</span>
                 )}
                 {price && (
-                  <span className="text-sm font-bold mt-0.5" style={{ color }}>{price}</span>
+                  <span className="text-sm lg:text-lg font-bold mt-0.5" style={{ color }}>{price}</span>
                 )}
                 {r.affiliate_url && (
                   <a
@@ -344,16 +344,19 @@ export default function CompareView({ rackets, topPickIds }: Props) {
             <Sparkle size={13} weight="fill" className="text-aqua" aria-hidden="true" />
             <span className="text-[10px] font-bold text-tinta/40 uppercase tracking-widest">Insight rápido</span>
           </div>
-          <InsightRow line={compareInsight.line1} color={COLORS[compareInsight.line1.racketIndex]} isLast={!compareInsight.line2} />
-          {compareInsight.line2 && (
-            <InsightRow line={compareInsight.line2} color={COLORS[compareInsight.line2.racketIndex]} isLast />
-          )}
+          {/* lg+: as duas linhas lado a lado (mobile segue empilhado) */}
+          <div className="lg:grid lg:grid-cols-2">
+            <InsightRow line={compareInsight.line1} color={COLORS[compareInsight.line1.racketIndex]} isLast={!compareInsight.line2} />
+            {compareInsight.line2 && (
+              <InsightRow line={compareInsight.line2} color={COLORS[compareInsight.line2.racketIndex]} isLast />
+            )}
+          </div>
         </section>
       )}
 
       {/* Hexagon radar — collapsed by default, both breakpoints */}
       {hasTwoRackets && (
-        <details className="group bg-white rounded-2xl shadow-card border border-[rgba(14,58,64,0.06)] p-5">
+        <details className="group bg-white rounded-2xl shadow-card border border-[rgba(14,58,64,0.06)] p-5 lg:p-4">
           <summary className="flex items-center justify-between gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <span className="text-[10px] font-bold text-tinta/40 uppercase tracking-widest">Perfil</span>
             <span className="text-xs font-semibold text-aqua shrink-0">
@@ -374,12 +377,12 @@ export default function CompareView({ rackets, topPickIds }: Props) {
         const pctA = scored > 0 ? (placar.winsA / scored) * 100 : 50
         return (
           <section className="bg-white rounded-2xl shadow-card border border-[rgba(14,58,64,0.06)] overflow-hidden">
-            <div className="px-5 pt-5 pb-5">
+            <div className="px-5 pt-5 pb-5 lg:pt-4 lg:pb-4">
               <SectionLabel>Placar</SectionLabel>
               <div className="flex items-center">
                 <div className="flex-1 flex flex-col items-center gap-1.5">
                   <span
-                    className="text-5xl font-heading font-black tabular-nums leading-none"
+                    className="text-5xl lg:text-4xl font-heading font-black tabular-nums leading-none"
                     style={{ color: COLORS[0] }}
                   >
                     {placar.winsA}
@@ -398,7 +401,7 @@ export default function CompareView({ rackets, topPickIds }: Props) {
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-1.5">
                   <span
-                    className="text-5xl font-heading font-black tabular-nums leading-none"
+                    className="text-5xl lg:text-4xl font-heading font-black tabular-nums leading-none"
                     style={{ color: COLORS[1] }}
                   >
                     {placar.winsB}
