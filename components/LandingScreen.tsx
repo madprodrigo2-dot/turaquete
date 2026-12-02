@@ -1444,12 +1444,11 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
               {achadinhos && achadinhos.length >= 4 && (
                 <div className="md:hidden">
                   <DiscoveryTile
-                    href="#achadinhos"
-                    scrollToId="achadinhos"
+                    href="/achadinhos"
                     label="Achadinhos"
                     sub="Preços abaixo da referência dos anúncios no Mercado Livre"
                     hoverBorderClass="hover:border-coral"
-                    imageUrl="/ilustracoes/ate-1000.webp"
+                    imageUrl="/ilustracoes/custo-beneficio.webp"
                   />
                 </div>
               )}
@@ -1471,7 +1470,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                     label="Achadinhos"
                     sub="Preços abaixo da referência dos anúncios no Mercado Livre"
                     hoverBorderClass="hover:border-coral"
-                    imageUrl="/ilustracoes/ate-1000.webp"
+                    imageUrl="/ilustracoes/custo-beneficio.webp"
                   />
                 </div>
               )}
