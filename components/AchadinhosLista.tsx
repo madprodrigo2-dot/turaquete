@@ -81,13 +81,13 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
           <div className="flex items-center gap-1.5 md:gap-2 min-w-0 flex-1 md:flex-initial">
             <label className="hidden md:inline text-xs text-tinta/50 shrink-0" htmlFor="ach-desc">Desconto</label>
             <select id="ach-desc" value={f.descontoMin} onChange={e => muda({ descontoMin: Number(e.target.value) })} className={selectCls}>
-              <option value={0}>Qualquer desconto</option>
-              {DESCONTOS_MIN.filter(d => d > 20).map(d => <option key={d} value={d}>{d}% ou mais</option>)}
+              <option value={0}>Desconto mínimo</option>
+              {DESCONTOS_MIN.filter(d => d > 30).map(d => <option key={d} value={d}>{d}% ou mais</option>)}
             </select>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          {([['lojaOficial', 'Loja oficial'], ['freteGratis', 'Frete grátis'], ['full', 'Envio Full']] as const).map(([k, rotulo]) => (
+          {([['freteGratis', 'Frete grátis'], ['full', 'Envio Full']] as const).map(([k, rotulo]) => (
             <button key={k} type="button" role="switch" aria-checked={f[k]} onClick={() => muda({ [k]: !f[k] })} className={chip(f[k])}>
               {rotulo}
             </button>

@@ -22,13 +22,12 @@ export const CATEGORIA_LABEL_PLURAL: Record<AchadinhoCategoria, string> = {
 export interface FiltrosAchadinhos {
   categoria: AchadinhoCategoria | null
   ordem: Ordem
-  descontoMin: number          // 0 = sem mínimo extra (a lista já parte de 20%)
-  lojaOficial: boolean
+  descontoMin: number          // 0 = sem mínimo extra (a lista já parte de 30% e loja oficial: critério base)
   freteGratis: boolean
   full: boolean
 }
 
-export const FILTROS_PADRAO: FiltrosAchadinhos = { categoria: null, ordem: 'desconto', descontoMin: 0, lojaOficial: false, freteGratis: false, full: false }
+export const FILTROS_PADRAO: FiltrosAchadinhos = { categoria: null, ordem: 'desconto', descontoMin: 0, freteGratis: false, full: false }
 
 export function lerFiltros(sp: ParamsLike | null): FiltrosAchadinhos {
   if (!sp) return FILTROS_PADRAO
@@ -39,7 +38,6 @@ export function lerFiltros(sp: ParamsLike | null): FiltrosAchadinhos {
     categoria: (CATEGORIAS as readonly string[]).includes(cat ?? '') ? (cat as AchadinhoCategoria) : null,
     ordem: (ORDENS as readonly string[]).includes(ordem ?? '') ? (ordem as Ordem) : 'desconto',
     descontoMin: (DESCONTOS_MIN as readonly number[]).includes(desc) ? desc : 0,
-    lojaOficial: sp.get('oficial') === '1',
     freteGratis: sp.get('frete') === '1',
     full: sp.get('full') === '1',
   }
@@ -51,14 +49,13 @@ export function filtrosParaParams(f: FiltrosAchadinhos): Record<string, string |
     cat: f.categoria,
     ordem: f.ordem !== 'desconto' ? f.ordem : null,
     desc: f.descontoMin > 0 ? String(f.descontoMin) : null,
-    oficial: f.lojaOficial ? '1' : null,
     frete: f.freteGratis ? '1' : null,
     full: f.full ? '1' : null,
   }
 }
 
 export function temFiltro(f: FiltrosAchadinhos): boolean {
-  return f.categoria !== null || f.ordem !== 'desconto' || f.descontoMin > 0 || f.lojaOficial || f.freteGratis || f.full
+  return f.categoria !== null || f.ordem !== 'desconto' || f.descontoMin > 0 || f.freteGratis || f.full
 }
 
 interface ItemFiltravel {
@@ -74,7 +71,7 @@ interface ItemFiltravel {
 
 export function aplicarFiltros<T extends ItemFiltravel>(items: T[], f: FiltrosAchadinhos): T[] {
   let out = items.filter(i => (f.categoria ? i.categoria === f.categoria : true) && i.discount_pct >= f.descontoMin
-    && (!f.lojaOficial || i.is_official_store === true) && (!f.freteGratis || i.free_shipping === true) && (!f.full || i.is_full === true))
+    && (!f.freteGratis || i.free_shipping === true) && (!f.full || i.is_full === true))
   out = [...out]
   const porDesconto = (a: T, b: T) => b.discount_pct - a.discount_pct || a.price - b.price
   if (f.ordem === 'menor-preco') out.sort((a, b) => a.price - b.price || b.discount_pct - a.discount_pct)
