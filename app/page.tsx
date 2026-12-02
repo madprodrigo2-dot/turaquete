@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { listarMarcas, getTopRaquetas, getRaquetasComAtleta, getRaquetaPorSlug, getRandomExpensiveRacket, getNovidadesRaquetas } from '@/lib/recommend'
 import { getRecsCount, getPublishedRacketCount } from '@/lib/stats'
+import { getAchadinhosTop } from '@/lib/achadinhos-home'
 import HomeClient from '@/components/HomeClient'
 import { SITE_URL } from '@/lib/site'
 
@@ -91,7 +92,7 @@ const jsonLd = {
 }
 
 export default async function Page() {
-  const [brands, featured, athleteRackets, recsCount, racketCount, exampleRacket, compareRacket, novidades] = await Promise.all([
+  const [brands, featured, athleteRackets, recsCount, racketCount, exampleRacket, compareRacket, novidades, achadinhos] = await Promise.all([
     listarMarcas().catch(() => []),
     getTopRaquetas().catch(() => ({ rackets: [] })),
     getRaquetasComAtleta().catch(() => []),
@@ -100,6 +101,7 @@ export default async function Page() {
     getRaquetaPorSlug('beast-2023').catch(() => null),
     getRandomExpensiveRacket(2000).catch(() => null),
     getNovidadesRaquetas().catch(() => []),
+    getAchadinhosTop().catch(() => []),
   ])
   return (
     <>
@@ -116,6 +118,7 @@ export default async function Page() {
         exampleRacket={exampleRacket ?? undefined}
         compareRacket={compareRacket ?? undefined}
         novidades={novidades}
+        achadinhos={achadinhos}
       />
     </>
   )

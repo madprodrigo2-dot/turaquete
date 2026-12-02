@@ -1,0 +1,59 @@
+// Achadinhos para a home (desktop): lê a tabela `achadinhos` (preenchida pelo cron /api/cron/achadinhos), tira o que já
+// está no catálogo, limita por marca/vendedor e devolve o top por % de desconto calculado. Só servidor.
+import { getSupabaseAdmin } from './supabase'
+import { montarRanking, type CatalogoRaquete } from './achadinhos-ranking'
+import { linkAfiliado, type AchadinhoCategoria } from './achadinhos'
+
+export interface AchadinhoCard {
+  item_id: string
+  categoria: AchadinhoCategoria
+  name: string
+  href: string            // link do anúncio no Mercado Livre COM a tag de afiliado
+  image_url: string | null
+  price: number
+  regular_price: number
+  discount_pct: number
+  last_seen_at: string
+}
+
+const TOP = 20
+const POR_MARCA = 2
+const MINIMO_PARA_EXIBIR = 4       // com menos que isso a seção some
+const IDADE_MAXIMA_DIAS = 3        // se o cron parar, dados com mais de 3 dias deixam de aparecer
+
+// Marcas extras (não estão na tabela brands) que aparecem em achadinhos de bolas/overgrips/bolsas.
+const MARCAS_EXTRAS = ['Camewin', 'Wilson', 'Penalty', 'Odissey', 'Yonex', 'Titan', 'Head', 'Emit', 'Xcalante', 'Robin Soderling', 'Ramboo']
+
+export async function getAchadinhosTop(): Promise<AchadinhoCard[]> {
+  try {
+    const sb = getSupabaseAdmin()
+    const corte = new Date(Date.now() - IDADE_MAXIMA_DIAS * 86_400_000).toISOString()
+    const { data: rows, error } = await sb.from('achadinhos').select('*').eq('ativo', true).gte('last_seen_at', corte)
+    if (error || !rows || rows.length === 0) return []
+
+    const { data: cr } = await sb.from('rackets').select('name, nome_base, slug, affiliate_url, brands(name)')
+    const catalogo: CatalogoRaquete[] = (cr ?? []).map((r: any) => ({
+      name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url,
+      brand: (Array.isArray(r.brands) ? r.brands[0]?.name : r.brands?.name) ?? null,
+    }))
+    const { data: br } = await sb.from('brands').select('name')
+    const marcas = [...new Set([...(br ?? []).map((b: { name: string }) => b.name), ...MARCAS_EXTRAS])]
+
+    const cands = rows.map(r => ({ ...r, price: Number(r.price), regular_price: Number(r.regular_price), rating: r.rating == null ? null : Number(r.rating) }))
+    const { ranking } = montarRanking(cands as never, catalogo, marcas, { top: TOP, porMarca: POR_MARCA })
+    if (ranking.length < MINIMO_PARA_EXIBIR) return []
+    return ranking.map(c => ({
+      item_id: c.item_id,
+      categoria: c.categoria,
+      name: c.name,
+      href: linkAfiliado(c.url),
+      image_url: c.image_url,
+      price: c.price,
+      regular_price: c.regular_price,
+      discount_pct: c.discount_pct,
+      last_seen_at: (rows.find(r => r.item_id === c.item_id)?.last_seen_at as string) ?? '',
+    }))
+  } catch {
+    return []
+  }
+}

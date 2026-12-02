@@ -14,6 +14,8 @@ import InsightsModal from './InsightsModal'
 import RacketImageTile from './RacketImageTile'
 import AthleteBadge from './AthleteBadge'
 import SearchBar from './SearchBar'
+import AchadinhosCarousel from './AchadinhosCarousel'
+import type { AchadinhoCard } from '@/lib/achadinhos-home'
 
 interface Props {
   onStart: () => void
@@ -25,6 +27,7 @@ interface Props {
   exampleRacket?: RacketWithInsights
   compareRacket?: RacketWithInsights
   novidades: RacketWithInsights[]
+  achadinhos?: AchadinhoCard[]
 }
 
 // Threshold definido por Rodrigo — abaixo disso usa texto alternativo sem número
@@ -943,7 +946,7 @@ const ARENA_EXTRA_BALLS: Array<{ size: number; rotation: number; opacity: number
 const SKY_OP = 0.10
 const SKY_RGB = '140, 192, 215'  // desaturated sky blue — doesn't compete with aqua or coral
 
-export default function LandingScreen({ onStart, brands, featuredRackets, athleteRackets, recsCount, racketCount, exampleRacket, compareRacket, novidades }: Props) {
+export default function LandingScreen({ onStart, brands, featuredRackets, athleteRackets, recsCount, racketCount, exampleRacket, compareRacket, novidades, achadinhos }: Props) {
   const [showHeaderCta, setShowHeaderCta] = useState(false)
   const [mainCtaVisible, setMainCtaVisible] = useState(false)
   const heroCtaRef = useRef<HTMLDivElement>(null)
@@ -1432,6 +1435,22 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
               />
             </div>
           </div>
+
+          {/* Achadinhos de beach tennis (só desktop, lg+): preço atual no Mercado Livre vs. o preço de referência do próprio
+              anúncio. Escondido com display:none abaixo de lg => não entra no layout nem no gap do mobile. */}
+          {achadinhos && achadinhos.length >= 4 && (
+            <div className="hidden lg:flex flex-col gap-3">
+              <div className="flex flex-col gap-0.5">
+                <p className="font-heading font-bold text-tinta text-3xl">Achadinhos de beach tennis</p>
+                <p className="text-tinta/50 text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>
+              </div>
+              <AchadinhosCarousel items={achadinhos} />
+              <p className="text-tinta/40 text-xs">
+                O percentual é calculado a partir do preço de referência informado em cada anúncio; não verificamos o histórico de preços.
+                Preços e estoque mudam a toda hora, confira no anúncio antes de comprar. Links de afiliado.
+              </p>
+            </div>
+          )}
 
           {/* Novidades 2026 */}
           {novidades.length > 0 && (
