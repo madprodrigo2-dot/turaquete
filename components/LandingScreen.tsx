@@ -1465,8 +1465,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
               {achadinhos && achadinhos.length >= 4 && (
                 <div>
                   <DiscoveryTile
-                    href="#achadinhos"
-                    scrollToId="achadinhos"
+                    href="/achadinhos"
                     label="Achadinhos"
                     sub="Preços abaixo da referência dos anúncios no Mercado Livre"
                     hoverBorderClass="hover:border-coral"
