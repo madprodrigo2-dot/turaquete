@@ -16,10 +16,11 @@ const dia = (iso: string) => {
 // Cartão de um achadinho (usado no carrossel da home e na grade de /achadinhos).
 // Copy honesta: "preço no Mercado Livre" + preço de referência que o PRÓPRIO anúncio informa; nunca "promoção real".
 export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; origem: 'home' | 'lista' }) {
+  const href = `${it.href}?o=${origem}`   // o clique passa por /ir/achadinho/[item_id] (tabela e aviso próprios)
   const clique = () => sendGAEvent('event', 'clique_achadinho', { item: it.item_id, categoria: it.categoria, origem })
   return (
     <div className="bg-white rounded-2xl overflow-hidden border border-aqua/20 shadow-arena flex flex-col h-full">
-      <a href={it.href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
+      <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
         className="block aspect-square bg-white p-3 lg:p-5 relative">
         {it.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -30,7 +31,7 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
         </span>
       </a>
       <div className="p-4 lg:p-5 flex flex-col gap-2 flex-1">
-        <a href={it.href} target="_blank" rel="noopener noreferrer sponsored" className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
+        <a href={href} target="_blank" rel="noopener noreferrer sponsored" className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
           {it.name}
         </a>
         <div className="mt-auto flex flex-col gap-1">
@@ -45,7 +46,7 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
             preço no Mercado Livre{dia(it.last_seen_at) ? `, visto em ${dia(it.last_seen_at)}` : ''}
           </p>
         </div>
-        <a href={it.href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
+        <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
           className="w-full text-center border border-coral/50 text-coral text-xs lg:text-sm font-semibold py-2 lg:py-2.5 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight">
           {/* na grade de 2 colunas do mobile (cartão de ~160px) o texto longo quebrava a seta numa 2ª linha */}
           {origem === 'lista' ? (

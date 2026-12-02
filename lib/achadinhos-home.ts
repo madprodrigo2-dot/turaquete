@@ -4,13 +4,13 @@
 //   getAchadinhosTodos()  -> página /achadinhos: todos os ativos (sem limite por marca).
 import { getSupabaseAdmin } from './supabase'
 import { montarRanking, type CatalogoRaquete } from './achadinhos-ranking'
-import { linkAfiliado, type AchadinhoCategoria } from './achadinhos'
+import type { AchadinhoCategoria } from './achadinhos'
 
 export interface AchadinhoCard {
   item_id: string
   categoria: AchadinhoCategoria
   name: string
-  href: string            // link do anúncio no Mercado Livre COM a tag de afiliado
+  href: string            // rota de clique própria (/ir/achadinho/[item_id]): registra o clique e redireciona ao anúncio no ML
   image_url: string | null
   price: number
   regular_price: number
@@ -51,7 +51,7 @@ async function carregarRanking(top: number, porMarca: number): Promise<Achadinho
       item_id: c.item_id,
       categoria: c.categoria,
       name: c.name,
-      href: linkAfiliado(c.url),
+      href: `/ir/achadinho/${c.item_id}`,
       image_url: c.image_url,
       price: c.price,
       regular_price: c.regular_price,
