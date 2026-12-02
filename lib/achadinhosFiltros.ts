@@ -23,10 +23,9 @@ export interface FiltrosAchadinhos {
   categoria: AchadinhoCategoria | null
   ordem: Ordem
   descontoMin: number          // 0 = sem mínimo extra (a lista já parte de 20%)
-  agrupar: boolean             // agrupa anúncios muito parecidos ("+N parecidos"); padrão ligado
 }
 
-export const FILTROS_PADRAO: FiltrosAchadinhos = { categoria: null, ordem: 'desconto', descontoMin: 0, agrupar: true }
+export const FILTROS_PADRAO: FiltrosAchadinhos = { categoria: null, ordem: 'desconto', descontoMin: 0 }
 
 export function lerFiltros(sp: ParamsLike | null): FiltrosAchadinhos {
   if (!sp) return FILTROS_PADRAO
@@ -37,7 +36,6 @@ export function lerFiltros(sp: ParamsLike | null): FiltrosAchadinhos {
     categoria: (CATEGORIAS as readonly string[]).includes(cat ?? '') ? (cat as AchadinhoCategoria) : null,
     ordem: (ORDENS as readonly string[]).includes(ordem ?? '') ? (ordem as Ordem) : 'desconto',
     descontoMin: (DESCONTOS_MIN as readonly number[]).includes(desc) ? desc : 0,
-    agrupar: sp.get('agrupar') !== '0',
   }
 }
 
@@ -47,12 +45,11 @@ export function filtrosParaParams(f: FiltrosAchadinhos): Record<string, string |
     cat: f.categoria,
     ordem: f.ordem !== 'desconto' ? f.ordem : null,
     desc: f.descontoMin > 0 ? String(f.descontoMin) : null,
-    agrupar: f.agrupar ? null : '0',
   }
 }
 
 export function temFiltro(f: FiltrosAchadinhos): boolean {
-  return f.categoria !== null || f.ordem !== 'desconto' || f.descontoMin > 0 || !f.agrupar
+  return f.categoria !== null || f.ordem !== 'desconto' || f.descontoMin > 0
 }
 
 interface ItemFiltravel {

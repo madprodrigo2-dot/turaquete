@@ -14,13 +14,11 @@ describe('lerFiltros / filtrosParaParams', () => {
   })
   test('valores válidos são lidos e voltam ao escrever', () => {
     const f = lerFiltros(sp('cat=overgrip&ordem=menor-preco&desc=40'))
-    expect(f).toEqual({ categoria: 'overgrip', ordem: 'menor-preco', descontoMin: 40, agrupar: true })
-    expect(filtrosParaParams(f)).toEqual({ cat: 'overgrip', ordem: 'menor-preco', desc: '40', agrupar: null })
-    expect(filtrosParaParams(FILTROS_PADRAO)).toEqual({ cat: null, ordem: null, desc: null, agrupar: null })
-    // agrupar=0 desliga o agrupamento e entra na URL; o padrão (ligado) sai dela
-    expect(lerFiltros(sp('agrupar=0')).agrupar).toBe(false)
-    expect(filtrosParaParams({ ...FILTROS_PADRAO, agrupar: false }).agrupar).toBe('0')
-    expect(temFiltro({ ...FILTROS_PADRAO, agrupar: false })).toBe(true)
+    expect(f).toEqual({ categoria: 'overgrip', ordem: 'menor-preco', descontoMin: 40 })
+    expect(filtrosParaParams(f)).toEqual({ cat: 'overgrip', ordem: 'menor-preco', desc: '40' })
+    expect(filtrosParaParams(FILTROS_PADRAO)).toEqual({ cat: null, ordem: null, desc: null })
+    // o agrupamento de parecidos é fixo: ?agrupar=0 (link antigo) é ignorado
+    expect(lerFiltros(sp('agrupar=0'))).toEqual(FILTROS_PADRAO)
     expect(temFiltro(f)).toBe(true)
     expect(temFiltro(FILTROS_PADRAO)).toBe(false)
   })

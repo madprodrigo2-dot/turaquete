@@ -1,7 +1,8 @@
 // Achadinhos para a home e para /achadinhos: lê a tabela `achadinhos` (preenchida pelo cron /api/cron/achadinhos), tira o
 // que já está no catálogo e ordena por % de desconto calculado. Só servidor.
 //   getAchadinhosTop()    -> carrossel da home: máx. 2 por marca/vendedor, top 20.
-//   getAchadinhosTodos()  -> página /achadinhos: todos os ativos (sem limite por marca).
+//   getAchadinhosTodos()  -> página /achadinhos: todos os ativos (sem limite por marca). Nas duas, anúncios muito parecidos
+//                            vêm colapsados: só o mais barato de cada grupo (o usuário não vê os demais).
 import { getSupabaseAdmin } from './supabase'
 import { montarRanking, type CatalogoRaquete } from './achadinhos-ranking'
 import type { AchadinhoCategoria } from './achadinhos'
@@ -72,5 +73,5 @@ export async function getAchadinhosTop(): Promise<AchadinhoCard[]> {
 }
 
 export async function getAchadinhosTodos(): Promise<AchadinhoCard[]> {
-  return carregarRanking(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, false)
+  return carregarRanking(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, true)
 }
