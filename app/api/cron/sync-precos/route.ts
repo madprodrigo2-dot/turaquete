@@ -67,6 +67,31 @@ function extractStringField(body: unknown, field: string): string | null {
   return null
 }
 
+// Linha do historico de precos (tabela price_history): so campos que o GeckoAPI ja devolve; ausente = null.
+function buildHistoryRow(racketId: number, affiliateUrl: string, price: number, body: unknown) {
+  const b = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>
+  const d = (b.data && typeof b.data === 'object' ? b.data : b) as Record<string, unknown>
+  const redirect = (d.redirect && typeof d.redirect === 'object' ? d.redirect : {}) as Record<string, unknown>
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+  const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null)
+  const bool = (v: unknown) => (typeof v === 'boolean' ? v : null)
+  return {
+    racket_id:       racketId,
+    price,
+    regular_price:   num(d.regularPrice),
+    discount_pct:    num(d.discountPercentage),
+    item_id:         str(d.itemId),
+    user_product_id: str(d.userProductId),
+    affiliate_url:   affiliateUrl,
+    seller_name:     str(d.sellerName),
+    availability:    str(d.availability),
+    stock_quantity:  num(d.stockQuantity),
+    offer_changed:   bool(redirect.offerChanged),
+    product_changed: bool(redirect.productChanged),
+    source:          'geckoapi',
+  }
+}
+
 function delay(ms: number) { return new Promise(r => setTimeout(r, ms)) }
 
 async function fetchGecko(
@@ -257,6 +282,15 @@ export async function GET(req: NextRequest) {
                 failedNames.push(racket.name)
               } else {
                 updated++
+                // Historico de precos (INSERT extra, nao afeta o fluxo do sync se falhar).
+                try {
+                  const { error: histErr } = await sb
+                    .from('price_history')
+                    .insert(buildHistoryRow(racket.id, racket.affiliate_url!, priceAfter, body))
+                  if (histErr) console.error(`[sync] price_history falhou (id ${racket.id}): ${histErr.message}`)
+                } catch (e) {
+                  console.error(`[sync] price_history excecao (id ${racket.id}): ${e instanceof Error ? e.message : String(e)}`)
+                }
               }
             } else {
               updated++
