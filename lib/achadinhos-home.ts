@@ -32,7 +32,8 @@ export async function getAchadinhosTop(): Promise<AchadinhoCard[]> {
     if (error || !rows || rows.length === 0) return []
 
     const { data: cr } = await sb.from('rackets').select('name, nome_base, slug, affiliate_url, brands(name)')
-    const catalogo: CatalogoRaquete[] = (cr ?? []).map((r: any) => ({
+    type LinhaCatalogo = { name: string; nome_base: string | null; slug: string; affiliate_url: string | null; brands: { name: string } | { name: string }[] | null }
+    const catalogo: CatalogoRaquete[] = ((cr ?? []) as unknown as LinhaCatalogo[]).map(r => ({
       name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url,
       brand: (Array.isArray(r.brands) ? r.brands[0]?.name : r.brands?.name) ?? null,
     }))
