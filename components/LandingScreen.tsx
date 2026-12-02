@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState, useMemo, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { CaretLeft, CaretRight, CaretDown, ArrowRight, Check, Hexagon, Play, Tag } from '@phosphor-icons/react' // MIT license
+import { CaretLeft, CaretRight, CaretDown, ArrowRight, Check, Hexagon, Play } from '@phosphor-icons/react' // MIT license
 // WARN: always sendGAEvent('event','name',params) — object form sendGAEvent({event}) is silently discarded by GA4 (v16.2.9 pushes arguments, not named args)
 import { sendGAEvent } from '@next/third-parties/google'
 import { Brand, RacketWithInsights } from '@/lib/recommend'
@@ -1449,7 +1449,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                     label="Achadinhos"
                     sub="Preços abaixo da referência dos anúncios no Mercado Livre"
                     hoverBorderClass="hover:border-coral"
-                    icon={<Tag size={30} weight="duotone" color="#0CC0BE" aria-hidden="true" />}
+                    imageUrl="/ilustracoes/ate-1000.webp"
                   />
                 </div>
               )}
@@ -1478,7 +1478,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                     label="Achadinhos"
                     sub="Preços abaixo da referência dos anúncios no Mercado Livre"
                     hoverBorderClass="hover:border-coral"
-                    icon={<Tag size={30} weight="duotone" color="#0CC0BE" aria-hidden="true" />}
+                    imageUrl="/ilustracoes/ate-1000.webp"
                   />
                 </div>
               )}
