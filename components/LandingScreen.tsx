@@ -1463,15 +1463,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 hoverBorderClass="hover:border-aqua"
                 imageUrl="/ilustracoes/ate-1000.webp"
               />
-              <DiscoveryTile
-                href="/raquetes/custo-beneficio"
-                label="Melhor custo-benefício"
-                sub="Score alto pelo menor preço da faixa"
-                hoverBorderClass="hover:border-yellow"
-                imageUrl="/ilustracoes/custo-beneficio.webp"
-              />
               {achadinhos && achadinhos.length >= 4 && (
-                <div className="md:col-span-2">
+                <div>
                   <DiscoveryTile
                     href="#achadinhos"
                     scrollToId="achadinhos"
