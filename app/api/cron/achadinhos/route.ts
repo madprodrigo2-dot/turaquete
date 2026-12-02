@@ -1,16 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { buscarCandidatos } from '@/lib/achadinhos'
+import { getAchadinhosTop } from '@/lib/achadinhos-home'
+import { sendTelegram } from '@/lib/telegram'
 
 // Busca no Mercado Livre (GeckoAPI, tipo plp) os achadinhos de beach tennis (raquetes, overgrips, bolas, raqueteiras)
 // com >= 20% de desconto declarado, e guarda os candidatos na tabela `achadinhos`.
 // Custo: 1 crédito GeckoAPI por página (48 itens); PAGINAS = 3 => 3 créditos por execução.
-// Ainda NÃO está agendado em vercel.json (aguarda a migração da tabela e a aprovação do preview).
-// ?dry=true  => só devolve os candidatos, não grava nada.   ?paginas=N => sobrescreve o nº de páginas (1 a 6).
-// Hobby: 1 execução/dia por cron é compatível; 2x/dia exigiria Pro (o projeto está no Pro).
+// Agendado 1x/dia em vercel.json (08:30 UTC). Hobby: 1 execução/dia por cron é compatível.
+// Telegram (mesmo padrão do sync-precos): resumo curto após cada corrida e alerta imediato se a corrida falhar ou se
+// sobrarem menos de 4 achadinhos elegíveis (com menos que isso a seção da home some).
+// ?dry=true  => só devolve os candidatos, não grava nem avisa.   ?paginas=N => sobrescreve o nº de páginas (1 a 6).
 export const maxDuration = 120
 
 const PAGINAS = 3
+const MINIMO_PARA_EXIBIR = 4   // igual ao de lib/achadinhos-home.ts
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+async function avisar(linhas: string[]) {
+  try {
+    await sendTelegram(linhas.join('\n'))
+  } catch (e) {
+    console.error('[achadinhos] telegram falhou:', e instanceof Error ? e.message : String(e))
+  }
+}
 
 export async function GET(req: NextRequest) {
   if (req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
@@ -22,6 +36,16 @@ export async function GET(req: NextRequest) {
   const dry = req.nextUrl.searchParams.get('dry') === 'true'
   const paginas = Math.min(6, Math.max(1, parseInt(req.nextUrl.searchParams.get('paginas') ?? String(PAGINAS), 10) || PAGINAS))
 
+  try {
+    return await executar(dry, paginas, geckoKey)
+  } catch (e) {
+    const motivo = e instanceof Error ? e.message : String(e)
+    if (!dry) await avisar(['⛔ <b>Achadinhos: a corrida falhou</b>', '', `Motivo: ${esc(motivo)}`, 'A tabela não foi alterada; os dados de hoje seguem os da última corrida boa.'])
+    return NextResponse.json({ error: motivo }, { status: 500 })
+  }
+}
+
+async function executar(dry: boolean, paginas: number, geckoKey: string) {
   const inicio = new Date().toISOString()
   const r = await buscarCandidatos(geckoKey, paginas)
 
@@ -30,8 +54,12 @@ export async function GET(req: NextRequest) {
     descartes: r.descartes, erros: r.erros,
   }
   if (dry) return NextResponse.json({ ...resumo, itens: r.candidatos })
+
   // Falha na busca (nenhuma página ok): não toca na tabela, para não desativar tudo por um erro do GeckoAPI.
-  if (r.paginas === 0) return NextResponse.json({ ...resumo, gravados: 0 }, { status: 502 })
+  if (r.paginas === 0) {
+    await avisar(['⛔ <b>Achadinhos: nenhuma página lida</b>', '', `Erros: ${esc(r.erros.join(' | ') || 'desconhecido')}`, `Créditos gastos: ${r.creditos}`, 'A tabela não foi alterada.'])
+    return NextResponse.json({ ...resumo, gravados: 0 }, { status: 502 })
+  }
 
   const sb = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } })
 
@@ -39,7 +67,10 @@ export async function GET(req: NextRequest) {
   const { data: existentes, error: selErr } = ids.length
     ? await sb.from('achadinhos').select('item_id, first_seen_at, first_seen_price, seen_count').in('item_id', ids)
     : { data: [], error: null }
-  if (selErr) return NextResponse.json({ ...resumo, error: `tabela achadinhos: ${selErr.message} (migração aplicada?)` }, { status: 500 })
+  if (selErr) {
+    await avisar(['⛔ <b>Achadinhos: erro ao ler a tabela</b>', '', esc(selErr.message), `Créditos gastos: ${r.creditos}`])
+    return NextResponse.json({ ...resumo, error: `tabela achadinhos: ${selErr.message} (migração aplicada?)` }, { status: 500 })
+  }
 
   const mapa = new Map((existentes ?? []).map(e => [e.item_id as string, e]))
   const linhas = r.candidatos.map(c => {
@@ -57,7 +88,10 @@ export async function GET(req: NextRequest) {
   let gravados = 0
   for (let i = 0; i < linhas.length; i += 100) {
     const { error } = await sb.from('achadinhos').upsert(linhas.slice(i, i + 100), { onConflict: 'item_id' })
-    if (error) return NextResponse.json({ ...resumo, gravados, error: error.message }, { status: 500 })
+    if (error) {
+      await avisar(['⛔ <b>Achadinhos: erro ao gravar</b>', '', esc(error.message), `Gravados antes do erro: ${gravados}`, `Créditos gastos: ${r.creditos}`])
+      return NextResponse.json({ ...resumo, gravados, error: error.message }, { status: 500 })
+    }
     gravados += linhas.slice(i, i + 100).length
   }
 
@@ -67,5 +101,25 @@ export async function GET(req: NextRequest) {
     const { data: off } = await sb.from('achadinhos').update({ ativo: false }).lt('last_seen_at', inicio).eq('ativo', true).select('item_id')
     desativados = off?.length ?? 0
   }
-  return NextResponse.json({ ...resumo, gravados, desativados })
+
+  // Quantos entram no carrossel da home (sem o que já está no catálogo, máx. 2 por marca, top 20).
+  const top = await getAchadinhosTop()
+  const elegiveis = top.length
+  const sumiu = elegiveis < MINIMO_PARA_EXIBIR
+  const parcial = r.erros.length > 0 || r.paginas < paginas
+
+  const cab = sumiu
+    ? `⚠️ <b>Achadinhos: só ${elegiveis} elegíveis, a seção some da home</b>`
+    : parcial
+      ? '⚠️ <b>Achadinhos: corrida parcial</b>'
+      : `✅ <b>Achadinhos — ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' })}</b>`
+  const linhasMsg = [cab, '']
+  linhasMsg.push(`🔎 ${r.candidatos.length} candidatos (${r.vistos} anúncios vistos em ${r.paginas}/${paginas} páginas) · 💳 ${r.creditos} créditos`)
+  linhasMsg.push(`🏆 ${elegiveis} no carrossel da home${sumiu ? ` (mínimo ${MINIMO_PARA_EXIBIR})` : ''}`)
+  linhasMsg.push(`📦 ${gravados} gravados · ${desativados} desativados`)
+  if (top[0]) linhasMsg.push(`Maior desconto: −${top[0].discount_pct}% ${esc(top[0].name.slice(0, 60))}`)
+  if (r.erros.length) linhasMsg.push('', `Erros: ${esc(r.erros.join(' | '))}`)
+  await avisar(linhasMsg)
+
+  return NextResponse.json({ ...resumo, gravados, desativados, elegiveis })
 }

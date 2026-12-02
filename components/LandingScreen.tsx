@@ -1436,13 +1436,13 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             </div>
           </div>
 
-          {/* Achadinhos de beach tennis (só desktop, lg+): preço atual no Mercado Livre vs. o preço de referência do próprio
-              anúncio. Escondido com display:none abaixo de lg => não entra no layout nem no gap do mobile. */}
+          {/* Achadinhos de beach tennis (todos os tamanhos): preço atual no Mercado Livre vs. o preço de referência do
+              próprio anúncio. Some sozinha se houver menos de 4 itens elegíveis. */}
           {achadinhos && achadinhos.length >= 4 && (
-            <div className="hidden lg:flex flex-col gap-3">
+            <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-0.5">
-                <p className="font-heading font-bold text-tinta text-3xl">Achadinhos de beach tennis</p>
-                <p className="text-tinta/50 text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>
+                <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Achadinhos de beach tennis</p>
+                <p className="text-tinta/50 text-xs lg:text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>
               </div>
               <AchadinhosCarousel items={achadinhos} />
               <p className="text-tinta/40 text-xs">
