@@ -5,6 +5,25 @@ const it = (o: Partial<ItemSimilar> & { name: string; price: number }): ItemSimi
   categoria: 'raquete', discount_pct: 30, image_url: null, seller_name: null, ...o,
 })
 
+describe('caso real: Shark On Court duplicada no carrossel', () => {
+  // Mesma foto (bytes idênticos) publicada com URLs diferentes; títulos "Fibra" x "Fib." e preços 2,7% distantes.
+  const a = it({ name: 'Raquete Beach Tennis Shark On Court - Fibra Vidro + Carbono', price: 332.63, seller_name: 'SHARK',
+    image_url: 'https://http2.mlstatic.com/D_Q_NP_2X_677639-MLB92718454403_092025-E.webp' })
+  const b = it({ name: 'Raquete Beach Tennis Shark On Court - Fib. Vidro + Carbono', price: 341.62, seller_name: 'SHARK',
+    image_url: 'https://http2.mlstatic.com/D_Q_NP_2X_631766-MLB92711437394_092025-E.webp' })
+  test('URLs diferentes mas mesmo hash de conteúdo => parecidos (mesmo com preço bem diferente)', () => {
+    const longe = { ...b, price: 500 }
+    expect(saoParecidos(a, longe)).toBe(false)                       // sem hash: URLs diferentes não bastam
+    expect(saoParecidos({ ...a, image_hash: 'abc123' }, { ...longe, image_hash: 'abc123' })).toBe(true)
+    expect(saoParecidos({ ...a, image_hash: 'abc123' }, { ...longe, image_hash: 'zzz999' })).toBe(false)
+  })
+  test('sem hash, a abreviação "Fib." = "Fibra" já junta os dois pelo título + preço', () => {
+    expect(saoParecidos(a, b)).toBe(true)
+    expect(agruparSimilares([a, b])).toHaveLength(1)
+    expect(agruparSimilares([a, b])[0].principal.price).toBe(332.63)
+  })
+})
+
 describe('saoParecidos', () => {
   test('A: mesma imagem exata', () => {
     const a = it({ name: 'Raquete Zand Z Fiber C/ Brinde', price: 257.57, image_url: 'https://x/a.webp', seller_name: 'ZAND' })

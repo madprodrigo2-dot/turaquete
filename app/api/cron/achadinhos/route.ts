@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { buscarCandidatos } from '@/lib/achadinhos'
+import { hashesParaCandidatos } from '@/lib/achadinhos-imagens'
 import { getAchadinhosTop } from '@/lib/achadinhos-home'
 import { sendTelegram } from '@/lib/telegram'
 
@@ -65,7 +66,7 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
 
   const ids = r.candidatos.map(c => c.item_id)
   const { data: existentes, error: selErr } = ids.length
-    ? await sb.from('achadinhos').select('item_id, first_seen_at, first_seen_price, seen_count').in('item_id', ids)
+    ? await sb.from('achadinhos').select('*').in('item_id', ids)
     : { data: [], error: null }
   if (selErr) {
     await avisar(['⛔ <b>Achadinhos: erro ao ler a tabela</b>', '', esc(selErr.message), `Créditos gastos: ${r.creditos}`])
@@ -73,10 +74,20 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   }
 
   const mapa = new Map((existentes ?? []).map(e => [e.item_id as string, e]))
+
+  // Hash do conteúdo da foto (regra A de achadinhos-similares): só baixa as fotos novas ou trocadas.
+  const conhecidas = new Map((existentes ?? []).map(e => [
+    e.item_id as string,
+    { image_url: (e.image_url as string | null) ?? null, image_hash: (e.image_hash as string | null) ?? null },
+  ]))
+  const hashes = await hashesParaCandidatos(r.candidatos, conhecidas)
+  const hashesNovos = [...hashes.entries()].filter(([id, h]) => h && conhecidas.get(id)?.image_hash !== h).length
+
   const linhas = r.candidatos.map(c => {
     const ex = mapa.get(c.item_id)
     return {
       ...c,
+      image_hash: hashes.get(c.item_id) ?? (ex?.image_hash as string | null) ?? null,
       first_seen_at: ex?.first_seen_at ?? inicio,
       first_seen_price: ex?.first_seen_price ?? c.price,
       seen_count: (ex?.seen_count ?? 0) + 1,
@@ -86,8 +97,15 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   })
 
   let gravados = 0
+  let semColunaHash = false   // migração 20261203_achadinhos_image_hash.sql ainda não aplicada: grava sem o hash
   for (let i = 0; i < linhas.length; i += 100) {
-    const { error } = await sb.from('achadinhos').upsert(linhas.slice(i, i + 100), { onConflict: 'item_id' })
+    const lote = linhas.slice(i, i + 100)
+    const semHash = () => lote.map(l => { const { image_hash: _h, ...resto } = l; void _h; return resto })
+    let { error } = await sb.from('achadinhos').upsert(semColunaHash ? semHash() : lote, { onConflict: 'item_id' })
+    if (error && !semColunaHash && /image_hash/.test(error.message)) {
+      semColunaHash = true
+      ;({ error } = await sb.from('achadinhos').upsert(semHash(), { onConflict: 'item_id' }))
+    }
     if (error) {
       await avisar(['⛔ <b>Achadinhos: erro ao gravar</b>', '', esc(error.message), `Gravados antes do erro: ${gravados}`, `Créditos gastos: ${r.creditos}`])
       return NextResponse.json({ ...resumo, gravados, error: error.message }, { status: 500 })
@@ -118,6 +136,7 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   linhasMsg.push(`🏆 ${elegiveis} no carrossel da home${sumiu ? ` (mínimo ${MINIMO_PARA_EXIBIR})` : ''}`)
   linhasMsg.push(`📦 ${gravados} gravados · ${desativados} desativados`)
   if (top[0]) linhasMsg.push(`Maior desconto: −${top[0].discount_pct}% ${esc(top[0].name.slice(0, 60))}`)
+  linhasMsg.push(semColunaHash ? '⚠️ coluna image_hash ausente (rodar a migração 20261203_achadinhos_image_hash.sql)' : `🖼️ ${hashesNovos} fotos novas hasheadas`)
   if (r.erros.length) linhasMsg.push('', `Erros: ${esc(r.erros.join(' | '))}`)
   await avisar(linhasMsg)
 
