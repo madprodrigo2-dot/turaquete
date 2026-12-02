@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState, useMemo, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { CaretLeft, CaretRight, CaretDown, ArrowRight, Check, Hexagon, Play } from '@phosphor-icons/react' // MIT license
+import { CaretLeft, CaretRight, CaretDown, ArrowRight, Check, Hexagon, Play, Tag } from '@phosphor-icons/react' // MIT license
 // WARN: always sendGAEvent('event','name',params) — object form sendGAEvent({event}) is silently discarded by GA4 (v16.2.9 pushes arguments, not named args)
 import { sendGAEvent } from '@next/third-parties/google'
 import { Brand, RacketWithInsights } from '@/lib/recommend'
@@ -230,7 +230,7 @@ function RevealDiv({ children, className = '', delay = 0 }: { children: ReactNod
 }
 
 function DiscoveryTile({
-  href, label, sub, hoverBorderClass, imageUrl, highlighted,
+  href, label, sub, hoverBorderClass, imageUrl, highlighted, scrollToId, icon,
 }: {
   href: string; label: string; sub: string; hoverBorderClass: string; imageUrl?: string
   // Destaque de produto (decisão do Rodrigo, não métrica) — mesmo tratamento
@@ -238,14 +238,16 @@ function DiscoveryTile({
   // DiscoveryRacketCard). Desliga o hover de borda própria da tile pra não
   // competir com o dourado fixo.
   highlighted?: boolean
+  // Tile que não leva a outra página: rola suave até o elemento da mesma página (ex.: carrossel de achadinhos).
+  scrollToId?: string
+  // Ícone no lugar da ilustração (mesmo quadrado de 64px das outras tiles).
+  icon?: ReactNode
 }) {
-  return (
-    <Link
-      href={href}
-      className={`group relative bg-white rounded-xl p-4 flex items-center gap-3.5 shadow-card active:scale-[0.98] transition-all ${
-        highlighted ? 'border-2 border-gold-deep' : `border border-[rgba(14,58,64,0.06)] ${hoverBorderClass}`
-      }`}
-    >
+  const cls = `group relative bg-white rounded-xl p-4 flex items-center gap-3.5 shadow-card active:scale-[0.98] transition-all ${
+    highlighted ? 'border-2 border-gold-deep' : `border border-[rgba(14,58,64,0.06)] ${hoverBorderClass}`
+  }`
+  const conteudo = (
+    <>
       {highlighted && (
         <span className="absolute -top-2.5 left-3 rounded-full text-[9px] font-bold px-2.5 py-1 leading-none bg-gold-deep text-white shadow-sm whitespace-nowrap">
           Favorito do momento
@@ -256,11 +258,34 @@ function DiscoveryTile({
           <img src={imageUrl} alt="" className="w-full h-full object-cover" />
         </div>
       )}
+      {!imageUrl && icon && (
+        <div className="shrink-0 w-16 h-16 rounded-xl bg-[#EAF7F6] flex items-center justify-center">{icon}</div>
+      )}
       <div className="flex flex-col gap-1 flex-1 min-w-0">
         <p className="font-heading font-bold text-tinta text-sm leading-snug">{label}</p>
         <p className="text-tinta/50 text-xs leading-snug">{sub}</p>
       </div>
       <CaretRight size={14} weight="regular" className="text-tinta/25 shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+    </>
+  )
+  if (scrollToId) {
+    return (
+      <a
+        href={`#${scrollToId}`}
+        onClick={e => {
+          e.preventDefault()
+          document.getElementById(scrollToId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          sendGAEvent('event', 'explorar_achadinhos', {})
+        }}
+        className={cls}
+      >
+        {conteudo}
+      </a>
+    )
+  }
+  return (
+    <Link href={href} className={cls}>
+      {conteudo}
     </Link>
   )
 }
@@ -1416,6 +1441,18 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 imageUrl="/ilustracoes/perfil-articulacoes.webp"
                 highlighted
               />
+              {achadinhos && achadinhos.length >= 4 && (
+                <div className="md:hidden">
+                  <DiscoveryTile
+                    href="#achadinhos"
+                    scrollToId="achadinhos"
+                    label="Achadinhos"
+                    sub="Preços abaixo da referência dos anúncios no Mercado Livre"
+                    hoverBorderClass="hover:border-coral"
+                    icon={<Tag size={30} weight="duotone" color="#0CC0BE" aria-hidden="true" />}
+                  />
+                </div>
+              )}
             </div>
             {/* Rango de preço — desktop only */}
             <div className="hidden md:grid md:grid-cols-2 md:gap-2.5">
@@ -1433,13 +1470,25 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 hoverBorderClass="hover:border-yellow"
                 imageUrl="/ilustracoes/custo-beneficio.webp"
               />
+              {achadinhos && achadinhos.length >= 4 && (
+                <div className="md:col-span-2">
+                  <DiscoveryTile
+                    href="#achadinhos"
+                    scrollToId="achadinhos"
+                    label="Achadinhos"
+                    sub="Preços abaixo da referência dos anúncios no Mercado Livre"
+                    hoverBorderClass="hover:border-coral"
+                    icon={<Tag size={30} weight="duotone" color="#0CC0BE" aria-hidden="true" />}
+                  />
+                </div>
+              )}
             </div>
           </div>
 
           {/* Achadinhos de beach tennis (todos os tamanhos): preço atual no Mercado Livre vs. o preço de referência do
               próprio anúncio. Some sozinha se houver menos de 4 itens elegíveis. */}
           {achadinhos && achadinhos.length >= 4 && (
-            <div className="flex flex-col gap-3">
+            <div id="achadinhos" className="flex flex-col gap-3 scroll-mt-20 md:scroll-mt-28">
               <div className="flex flex-col gap-0.5">
                 <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Achadinhos de beach tennis</p>
                 <p className="text-tinta/50 text-xs lg:text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>
