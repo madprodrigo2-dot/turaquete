@@ -102,6 +102,8 @@ export function classificar(item: Pick<PlpItem, 'name' | 'domainId'>): Achadinho
     return /\b(bola|bolas|bolinha|bolinhas)\b/.test(n) ? 'bola' : null
   }
   if (dom === 'MLB-TENNIS_BAGS') {
+    // Bolsa "multiuso" (tênis/pádel/badminton) não é raqueteira de beach tennis.
+    if (OUTRO_ESPORTE.test(n) || /\bbadminton\b/.test(n)) return null
     return /(raqueteira|porta.?raquete|mochila.{0,30}raquete|capa.{0,20}raquete|bolsa.{0,20}raquete)/.test(n) && !/\b(saco|bolas)\b/.test(n)
       ? 'raqueteira'
       : null
