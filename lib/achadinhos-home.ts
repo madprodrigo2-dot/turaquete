@@ -27,11 +27,11 @@ export interface AchadinhoCard {
 const TOP = 20
 const POR_MARCA = 2
 const MINIMO_PARA_EXIBIR = 4       // com menos que isso a seção da home some
-// Critério BASE de inclusão (não é filtro do usuário): desconto >= 30% E loja oficial. O cron continua coletando >= 20% de
+// Critério BASE de inclusão (não é filtro do usuário): desconto >= 30%, de qualquer vendedor (loja oficial é filtro opcional na página). O cron continua coletando >= 20% de
 // qualquer vendedor (a coleta fica larga; o critério vale na hora de exibir e pode mudar sem recoletar).
 export const DESCONTO_BASE_MIN = 30
-export function atendeCriterioBase(r: { discount_pct: number; is_official_store?: boolean | null }): boolean {
-  return r.discount_pct >= DESCONTO_BASE_MIN && r.is_official_store === true
+export function atendeCriterioBase(r: { discount_pct: number }): boolean {
+  return r.discount_pct >= DESCONTO_BASE_MIN
 }
 const IDADE_MAXIMA_DIAS = 3        // se o cron parar, dados com mais de 3 dias deixam de aparecer
 
@@ -55,7 +55,7 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
     const { data: br } = await sb.from('brands').select('name')
     const marcas = [...new Set([...(br ?? []).map((b: { name: string }) => b.name), ...MARCAS_EXTRAS])]
 
-    const base = rows.filter(r => atendeCriterioBase({ discount_pct: Number(r.discount_pct), is_official_store: r.is_official_store }))
+    const base = rows.filter(r => atendeCriterioBase({ discount_pct: Number(r.discount_pct) }))
     if (base.length === 0) return []
     const cands = base.map(r => ({ ...r, price: Number(r.price), regular_price: Number(r.regular_price), rating: r.rating == null ? null : Number(r.rating) }))
     const { ranking } = montarRanking(cands as never, catalogo, marcas, { top, porMarca, colapsarSimilares })

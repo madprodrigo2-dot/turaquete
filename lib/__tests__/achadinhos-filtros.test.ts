@@ -14,13 +14,13 @@ describe('lerFiltros / filtrosParaParams', () => {
   })
   test('valores válidos são lidos e voltam ao escrever', () => {
     const f = lerFiltros(sp('cat=overgrip&ordem=menor-preco&desc=40'))
-    expect(f).toEqual({ categoria: 'overgrip', ordem: 'menor-preco', descontoMin: 40, freteGratis: false, full: false })
-    expect(filtrosParaParams(f)).toEqual({ cat: 'overgrip', ordem: 'menor-preco', desc: '40', frete: null, full: null })
-    expect(filtrosParaParams(FILTROS_PADRAO)).toEqual({ cat: null, ordem: null, desc: null, frete: null, full: null })
-    const g = lerFiltros(sp('frete=1&full=1'))
-    expect(g).toMatchObject({ freteGratis: true, full: true })
-    expect(filtrosParaParams(g)).toMatchObject({ frete: '1', full: '1' })
-    expect(lerFiltros(sp('oficial=1&frete=sim'))).toEqual(FILTROS_PADRAO)
+    expect(f).toEqual({ categoria: 'overgrip', ordem: 'menor-preco', descontoMin: 40, lojaOficial: false, freteGratis: false, full: false })
+    expect(filtrosParaParams(f)).toEqual({ cat: 'overgrip', ordem: 'menor-preco', desc: '40', oficial: null, frete: null, full: null })
+    expect(filtrosParaParams(FILTROS_PADRAO)).toEqual({ cat: null, ordem: null, desc: null, oficial: null, frete: null, full: null })
+    const g = lerFiltros(sp('oficial=1&frete=1&full=1'))
+    expect(g).toMatchObject({ lojaOficial: true, freteGratis: true, full: true })
+    expect(filtrosParaParams(g)).toMatchObject({ oficial: '1', frete: '1', full: '1' })
+    expect(lerFiltros(sp('oficial=0&frete=sim'))).toEqual(FILTROS_PADRAO)
     expect(temFiltro(g)).toBe(true)
     // o agrupamento de parecidos é fixo: ?agrupar=0 (link antigo) é ignorado
     expect(lerFiltros(sp('agrupar=0'))).toEqual(FILTROS_PADRAO)
@@ -62,6 +62,7 @@ describe('filtros de loja/envio (combináveis)', () => {
     { ...base, name: 'C', is_official_store: false, free_shipping: true, is_full: true },
   ]
   test('cada toggle filtra e eles se combinam (E)', () => {
+    expect(aplicarFiltros(lista, { ...FILTROS_PADRAO, lojaOficial: true }).map(i => i.name).sort()).toEqual(['A', 'B'])
     expect(aplicarFiltros(lista, { ...FILTROS_PADRAO, freteGratis: true }).map(i => i.name).sort()).toEqual(['A', 'C'])
     expect(aplicarFiltros(lista, { ...FILTROS_PADRAO, full: true }).map(i => i.name).sort()).toEqual(['B', 'C'])
     expect(aplicarFiltros(lista, { ...FILTROS_PADRAO, freteGratis: true, full: true }).map(i => i.name)).toEqual(['C'])
