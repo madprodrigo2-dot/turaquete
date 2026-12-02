@@ -18,6 +18,9 @@ export interface AchadinhoCard {
   discount_pct: number
   last_seen_at: string
   first_seen_at: string
+  is_official_store: boolean
+  free_shipping: boolean
+  is_full: boolean
   seller_name: string | null   // usado para detectar anúncios parecidos (regra C)
 }
 
@@ -60,6 +63,9 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
       discount_pct: c.discount_pct,
       last_seen_at: (porId.get(c.item_id)?.last_seen_at as string) ?? '',
       first_seen_at: (porId.get(c.item_id)?.first_seen_at as string) ?? '',
+      is_official_store: c.is_official_store === true,
+      free_shipping: c.free_shipping === true,
+      is_full: c.is_full === true,
       seller_name: c.seller_name ?? null,
     }))
   } catch {

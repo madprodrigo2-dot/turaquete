@@ -86,6 +86,13 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
             </select>
           </div>
         </div>
+        <div className="flex flex-wrap gap-2">
+          {([['lojaOficial', 'Loja oficial'], ['freteGratis', 'Frete grátis'], ['full', 'Envio Full']] as const).map(([k, rotulo]) => (
+            <button key={k} type="button" role="switch" aria-checked={f[k]} onClick={() => muda({ [k]: !f[k] })} className={chip(f[k])}>
+              {rotulo}
+            </button>
+          ))}
+        </div>
       </div>
 
       <p className="text-tinta/40 text-xs">
