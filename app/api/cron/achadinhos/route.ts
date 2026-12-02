@@ -6,14 +6,14 @@ import { sendTelegram } from '@/lib/telegram'
 
 // Busca no Mercado Livre (GeckoAPI, tipo plp) os achadinhos de beach tennis (raquetes, overgrips, bolas, raqueteiras)
 // com >= 20% de desconto declarado, e guarda os candidatos na tabela `achadinhos`.
-// Custo: 1 crédito GeckoAPI por página (48 itens); PAGINAS = 3 => 3 créditos por execução.
+// Custo: 1 crédito GeckoAPI por página (48 itens); PAGINAS = 8 => 8 créditos por execução (~60 s com a pausa de 1,2 s).
 // Agendado 1x/dia em vercel.json (08:30 UTC). Hobby: 1 execução/dia por cron é compatível.
 // Telegram (mesmo padrão do sync-precos): resumo curto após cada corrida e alerta imediato se a corrida falhar ou se
 // sobrarem menos de 4 achadinhos elegíveis (com menos que isso a seção da home some).
-// ?dry=true  => só devolve os candidatos, não grava nem avisa.   ?paginas=N => sobrescreve o nº de páginas (1 a 6).
+// ?dry=true  => só devolve os candidatos, não grava nem avisa.   ?paginas=N => sobrescreve o nº de páginas (1 a 10).
 export const maxDuration = 120
 
-const PAGINAS = 3
+const PAGINAS = 8   // 8 páginas x 48 itens = 8 créditos GeckoAPI por execução (alimenta o carrossel e a página /achadinhos)
 const MINIMO_PARA_EXIBIR = 4   // igual ao de lib/achadinhos-home.ts
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
   if (!geckoKey) return NextResponse.json({ error: 'GECKOAPI_KEY não configurada' }, { status: 500 })
 
   const dry = req.nextUrl.searchParams.get('dry') === 'true'
-  const paginas = Math.min(6, Math.max(1, parseInt(req.nextUrl.searchParams.get('paginas') ?? String(PAGINAS), 10) || PAGINAS))
+  const paginas = Math.min(10, Math.max(1, parseInt(req.nextUrl.searchParams.get('paginas') ?? String(PAGINAS), 10) || PAGINAS))
 
   try {
     return await executar(dry, paginas, geckoKey)
