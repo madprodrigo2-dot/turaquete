@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest'
-import { saoParecidos, agruparSimilares, type ItemSimilar } from '../achadinhos-similares'
+import { saoParecidos, agruparSimilares, tokensModelo, type ItemSimilar } from '../achadinhos-similares'
 
 const it = (o: Partial<ItemSimilar> & { name: string; price: number }): ItemSimilar => ({
   categoria: 'raquete', discount_pct: 30, image_url: null, seller_name: null, ...o,
@@ -21,6 +21,33 @@ describe('caso real: Shark On Court duplicada no carrossel', () => {
     expect(saoParecidos(a, b)).toBe(true)
     expect(agruparSimilares([a, b])).toHaveLength(1)
     expect(agruparSimilares([a, b])[0].principal.price).toBe(332.63)
+  })
+})
+
+describe('F: modelo do título + foto parecida por pixels (as duas coincidem)', () => {
+  const sig = (v: number, delta = 0) => Array.from({ length: 256 }, (_, i) => Math.max(0, Math.min(255, v + (i % 7) * 10 + delta)).toString(16).padStart(2, '0')).join('')
+  const base = { name: 'Raquete De Beach Tennis Shark On Court 2022 Com Capa', seller_name: 'X', image_url: 'https://x/1.webp' }
+  const a = it({ ...base, price: 332.63, image_sig: sig(100) })
+  const b = it({ ...base, name: 'Raquete Beach Tennis Shark On Court - Fibra Vidro + Carbono', price: 339.99, image_url: 'https://x/2.webp', image_sig: sig(100, 3) })
+  test('mesmo modelo (sem ano/material/capa) + preço ±5% + foto parecida => agrupa', () => {
+    expect(saoParecidos(a, b)).toBe(true)
+  })
+  test('mesmo modelo e preço, mas foto diferente (outro ângulo) => NÃO agrupa (caso do terceiro On Court)', () => {
+    const c = it({ ...base, name: 'Raquete Beach Tennis Shark On Court - Fibra Vidro + Carbono', price: 339.99, image_url: 'https://x/3.webp', image_sig: sig(100, 60) })
+    expect(saoParecidos(a, c)).toBe(false)
+  })
+  test('foto parecida mas modelo diferente => NÃO agrupa', () => {
+    const d = it({ name: 'Raquete Beach Tennis Shark Elite 2024', price: 335, seller_name: 'Y', image_url: 'https://x/4.webp', image_sig: sig(100, 1) })
+    expect(saoParecidos(a, d)).toBe(false)
+  })
+  test('mesmo modelo e foto parecida, mas preço >5% => NÃO agrupa', () => {
+    expect(saoParecidos(a, { ...b, price: 400 })).toBe(false)
+  })
+  test('sem assinatura da foto, F não se aplica', () => {
+    expect(saoParecidos({ ...a, image_sig: null }, b)).toBe(false)
+  })
+  test('tokensModelo ignora ano, material e extras', () => {
+    expect([...tokensModelo('Raquete Beach Tennis Shark On Court 2022 + Capa Fibra Vidro')].sort()).toEqual(['court', 'on', 'shark'])
   })
 })
 
