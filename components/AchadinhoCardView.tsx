@@ -15,7 +15,16 @@ const dia = (iso: string) => {
 
 // Cartão de um achadinho (usado no carrossel da home e na grade de /achadinhos).
 // Copy honesta: "preço no Mercado Livre" + preço de referência que o PRÓPRIO anúncio informa; nunca "promoção real".
-export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; origem: 'home' | 'lista' }) {
+export default function AchadinhoCardView({
+  it, origem, parecidos, rotulo,
+}: {
+  it: AchadinhoCard
+  origem: 'home' | 'lista'
+  // Só na lista: este cartão representa um grupo de N anúncios muito parecidos; o botão mostra/oculta os outros.
+  parecidos?: { n: number; aberto: boolean; onToggle: () => void }
+  // Selo no canto da foto (ex.: "parecido" nos cartões que aparecem ao desdobrar um grupo).
+  rotulo?: string
+}) {
   const href = `${it.href}?o=${origem}`   // o clique passa por /ir/achadinho/[item_id] (tabela e aviso próprios)
   const clique = () => sendGAEvent('event', 'clique_achadinho', { item: it.item_id, categoria: it.categoria, origem })
   return (
@@ -29,6 +38,11 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
         <span className="absolute top-2.5 left-2.5 lg:top-3 lg:left-3 text-[10px] lg:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-aqua/[0.08] text-aqua border border-aqua/20 leading-none">
           {CATEGORIA_LABEL[it.categoria]}
         </span>
+        {rotulo && (
+          <span className="absolute top-2.5 right-2.5 lg:top-3 lg:right-3 text-[10px] lg:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-tinta/[0.06] text-tinta/60 leading-none">
+            {rotulo}
+          </span>
+        )}
       </a>
       <div className="p-4 lg:p-5 flex flex-col gap-2 flex-1">
         <a href={href} target="_blank" rel="noopener noreferrer sponsored" className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
@@ -46,6 +60,16 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
             preço no Mercado Livre{dia(it.last_seen_at) ? `, visto em ${dia(it.last_seen_at)}` : ''}
           </p>
         </div>
+        {parecidos && (
+          <button
+            type="button"
+            onClick={parecidos.onToggle}
+            aria-expanded={parecidos.aberto}
+            className="self-start text-[11px] lg:text-xs font-semibold text-aqua hover:underline underline-offset-2"
+          >
+            {parecidos.aberto ? 'Ocultar parecidos' : `+${parecidos.n} ${parecidos.n === 1 ? 'parecido' : 'parecidos'}`}
+          </button>
+        )}
         <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
           className="w-full text-center border border-coral/50 text-coral text-xs lg:text-sm font-semibold py-2 lg:py-2.5 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight">
           {/* na grade de 2 colunas do mobile (cartão de ~160px) o texto longo quebrava a seta numa 2ª linha */}

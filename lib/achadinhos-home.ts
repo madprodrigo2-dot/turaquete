@@ -17,6 +17,7 @@ export interface AchadinhoCard {
   discount_pct: number
   last_seen_at: string
   first_seen_at: string
+  seller_name: string | null   // usado para detectar anúncios parecidos (regra C)
 }
 
 const TOP = 20
@@ -29,7 +30,7 @@ const MARCAS_EXTRAS = ['Camewin', 'Wilson', 'Penalty', 'Odissey', 'Yonex', 'Tita
 
 type LinhaCatalogo = { name: string; nome_base: string | null; slug: string; affiliate_url: string | null; brands: { name: string } | { name: string }[] | null }
 
-async function carregarRanking(top: number, porMarca: number): Promise<AchadinhoCard[]> {
+async function carregarRanking(top: number, porMarca: number, colapsarSimilares: boolean): Promise<AchadinhoCard[]> {
   try {
     const sb = getSupabaseAdmin()
     const corte = new Date(Date.now() - IDADE_MAXIMA_DIAS * 86_400_000).toISOString()
@@ -45,7 +46,7 @@ async function carregarRanking(top: number, porMarca: number): Promise<Achadinho
     const marcas = [...new Set([...(br ?? []).map((b: { name: string }) => b.name), ...MARCAS_EXTRAS])]
 
     const cands = rows.map(r => ({ ...r, price: Number(r.price), regular_price: Number(r.regular_price), rating: r.rating == null ? null : Number(r.rating) }))
-    const { ranking } = montarRanking(cands as never, catalogo, marcas, { top, porMarca })
+    const { ranking } = montarRanking(cands as never, catalogo, marcas, { top, porMarca, colapsarSimilares })
     const porId = new Map(rows.map(r => [r.item_id as string, r]))
     return ranking.map(c => ({
       item_id: c.item_id,
@@ -58,6 +59,7 @@ async function carregarRanking(top: number, porMarca: number): Promise<Achadinho
       discount_pct: c.discount_pct,
       last_seen_at: (porId.get(c.item_id)?.last_seen_at as string) ?? '',
       first_seen_at: (porId.get(c.item_id)?.first_seen_at as string) ?? '',
+      seller_name: c.seller_name ?? null,
     }))
   } catch {
     return []
@@ -65,10 +67,10 @@ async function carregarRanking(top: number, porMarca: number): Promise<Achadinho
 }
 
 export async function getAchadinhosTop(): Promise<AchadinhoCard[]> {
-  const r = await carregarRanking(TOP, POR_MARCA)
+  const r = await carregarRanking(TOP, POR_MARCA, true)
   return r.length < MINIMO_PARA_EXIBIR ? [] : r
 }
 
 export async function getAchadinhosTodos(): Promise<AchadinhoCard[]> {
-  return carregarRanking(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER)
+  return carregarRanking(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, false)
 }

@@ -7,6 +7,7 @@ import type { AchadinhoCard } from '@/lib/achadinhos-home'
 import type { AchadinhoCategoria } from '@/lib/achadinhos'
 import type { ParamsLike } from '@/lib/urlFilters'
 import { replaceUrlParams } from '@/lib/urlFilters'
+import { agruparSimilares } from '@/lib/achadinhos-similares'
 import {
   CATEGORIAS, CATEGORIA_LABEL_PLURAL, ORDENS, ORDEM_LABEL, DESCONTOS_MIN,
   lerFiltros, filtrosParaParams, aplicarFiltros, contarPorCategoria, temFiltro, FILTROS_PADRAO,
@@ -16,8 +17,12 @@ import AchadinhoCardView from './AchadinhoCardView'
 
 const PAGINA = 24
 
-// Filtros espelhados na URL (?cat=&ordem=&desc=), como no catálogo: "Voltar" restaura a lista e o link é compartilhável.
-// useSearchParams exige Suspense; o fallback é a própria lista sem filtros (sp=null), então o HTML inicial já traz tudo.
+type Grupo = AchadinhoCard & { similares: AchadinhoCard[] }
+
+// Filtros espelhados na URL (?cat=&ordem=&desc=&agrupar=0), como no catálogo: "Voltar" restaura a lista e o link é
+// compartilhável. useSearchParams exige Suspense; o fallback é a própria lista sem filtros (sp=null), então o HTML
+// inicial já traz tudo. Anúncios muito parecidos (mesmo produto anunciado mais de uma vez) vêm agrupados em um cartão
+// com "+N parecidos" que desdobra os demais.
 export default function AchadinhosLista({ items }: { items: AchadinhoCard[] }) {
   return (
     <Suspense fallback={<Inner items={items} sp={null} />}>
@@ -33,6 +38,7 @@ function ComParams({ items }: { items: AchadinhoCard[] }) {
 function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null }) {
   const [f, setF] = useState<FiltrosAchadinhos>(() => lerFiltros(sp))
   const [visiveis, setVisiveis] = useState(PAGINA)
+  const [abertos, setAbertos] = useState<Set<string>>(() => new Set())
 
   const primeira = useRef(true)
   useEffect(() => {
@@ -47,9 +53,25 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
     sendGAEvent('event', 'achadinhos_filtro', { filtro: Object.keys(novo).join(',') })
   }
 
-  const contagem = useMemo(() => contarPorCategoria(items), [items])
-  const filtrados = useMemo(() => aplicarFiltros(items, f), [items, f])
+  const alterna = (id: string) => setAbertos(prev => {
+    const n = new Set(prev)
+    if (n.has(id)) n.delete(id); else n.add(id)
+    return n
+  })
+
+  // Grupos de parecidos (calculado uma vez); com "agrupar" desligado cada anúncio vira um grupo de 1.
+  const grupos = useMemo(() => agruparSimilares(items), [items])
+  const base: Grupo[] = useMemo(
+    () => (f.agrupar
+      ? grupos.map(g => ({ ...g.principal, similares: g.similares }))
+      : items.map(i => ({ ...i, similares: [] }))),
+    [f.agrupar, grupos, items],
+  )
+
+  const contagem = useMemo(() => contarPorCategoria(base), [base])
+  const filtrados = useMemo(() => aplicarFiltros(base, f), [base, f])
   const mostrados = filtrados.slice(0, visiveis)
+  const agrupados = filtrados.reduce((a, g) => a + g.similares.length, 0)
 
   const chip = (ativo: boolean) =>
     `text-xs md:text-sm px-3 py-1.5 rounded-full border transition-colors font-medium whitespace-nowrap ${
@@ -62,7 +84,7 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
       <div className="flex flex-col gap-3">
         <div className="-mr-5 md:mr-0 relative">
           <div className="flex gap-2 overflow-x-auto pb-1 pr-5 md:pr-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <button onClick={() => muda({ categoria: null })} className={chip(f.categoria === null)}>Todos ({items.length})</button>
+            <button onClick={() => muda({ categoria: null })} className={chip(f.categoria === null)}>Todos ({base.length})</button>
             {CATEGORIAS.filter(c => contagem[c] > 0).map(c => (
               <button key={c} onClick={() => muda({ categoria: c as AchadinhoCategoria })} className={chip(f.categoria === c)}>
                 {CATEGORIA_LABEL_PLURAL[c]} ({contagem[c]})
@@ -70,7 +92,7 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
             ))}
           </div>
         </div>
-        <div className="flex gap-2 md:gap-3 items-center">
+        <div className="flex gap-2 md:gap-3 items-center flex-wrap">
           <div className="flex items-center gap-1.5 md:gap-2 min-w-0 flex-1 md:flex-initial">
             <label className="hidden md:inline text-xs text-tinta/50 shrink-0" htmlFor="ach-ordem">Ordenar</label>
             <select id="ach-ordem" value={f.ordem} onChange={e => muda({ ordem: e.target.value as Ordem })} className={selectCls}>
@@ -84,12 +106,22 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
               {DESCONTOS_MIN.filter(d => d > 20).map(d => <option key={d} value={d}>{d}% ou mais</option>)}
             </select>
           </div>
+          <label className="flex items-center gap-1.5 text-xs md:text-sm text-tinta/70 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={f.agrupar}
+              onChange={e => muda({ agrupar: e.target.checked })}
+              className="accent-[#0CC0BE] w-4 h-4"
+            />
+            Agrupar parecidos
+          </label>
         </div>
       </div>
 
       <p className="text-tinta/40 text-xs">
         {filtrados.length} {filtrados.length === 1 ? 'achadinho' : 'achadinhos'}
         {temFiltro(f) && ' com esses filtros'}
+        {f.agrupar && agrupados > 0 && ` · ${agrupados} ${agrupados === 1 ? 'anúncio parecido agrupado' : 'anúncios parecidos agrupados'}`}
       </p>
 
       {filtrados.length === 0 ? (
@@ -102,9 +134,26 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
       ) : (
         <>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {mostrados.map(it => (
-              <AchadinhoCardView key={it.item_id} it={it} origem="lista" />
-            ))}
+            {mostrados.flatMap(g => {
+              const { similares, ...principal } = g
+              const aberto = abertos.has(g.item_id)
+              return [
+                <div key={g.item_id}>
+                  <AchadinhoCardView
+                    it={principal}
+                    origem="lista"
+                    parecidos={similares.length > 0 ? { n: similares.length, aberto, onToggle: () => alterna(g.item_id) } : undefined}
+                  />
+                </div>,
+                ...(aberto
+                  ? similares.map(s => (
+                      <div key={s.item_id}>
+                        <AchadinhoCardView it={s} origem="lista" rotulo="parecido" />
+                      </div>
+                    ))
+                  : []),
+              ]
+            })}
           </div>
           {filtrados.length > mostrados.length && (
             <button

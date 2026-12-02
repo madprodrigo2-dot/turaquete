@@ -1,6 +1,7 @@
 // Ranking final dos achadinhos: tira o que já está no catálogo (para não mostrar dois preços da "mesma" raquete em
 // lugares diferentes do site), limita por marca/vendedor e fica com os de maior desconto CALCULADO (não o declarado).
 import type { AchadinhoCandidato } from './achadinhos'
+import { agruparSimilares } from './achadinhos-similares'
 
 export interface CatalogoRaquete {
   name: string
@@ -72,7 +73,7 @@ export function montarRanking(
   candidatos: AchadinhoCandidato[],
   catalogo: CatalogoRaquete[],
   marcas: string[],
-  opts: { top?: number; porMarca?: number } = {},
+  opts: { top?: number; porMarca?: number; colapsarSimilares?: boolean } = {},
 ): { ranking: ItemRanking[]; excluidosCatalogo: Array<{ cand: AchadinhoCandidato; catalogo: CatalogoRaquete }>; cortadosPorMarca: ItemRanking[] } {
   const top = opts.top ?? 20
   const porMarca = opts.porMarca ?? 2
@@ -98,6 +99,14 @@ export function montarRanking(
   })
   elegiveis.length = 0
   elegiveis.push(...semRepetidos)
+  // Carrossel da home: um anúncio por grupo de "muito parecidos" (o de menor preço). Na página /achadinhos não colapsa
+  // aqui: lá os parecidos aparecem agrupados e desdobráveis (ver AchadinhosLista).
+  if (opts.colapsarSimilares) {
+    const principais = agruparSimilares(elegiveis).map(g => g.principal)
+    elegiveis.length = 0
+    elegiveis.push(...principais)
+    elegiveis.sort((a, b) => b.discount_pct - a.discount_pct || a.price - b.price)
+  }
   const usados = new Map<string, number>()
   const ranking: ItemRanking[] = []
   const cortadosPorMarca: ItemRanking[] = []
