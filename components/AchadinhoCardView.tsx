@@ -42,7 +42,7 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
               −{it.discount_pct}% vs. ref.
             </span>
           </p>
-          <p className="text-[10px] lg:text-[11px] text-tinta/45 leading-snug">
+          <p className="text-[9px] lg:text-[10px] text-tinta/30 leading-snug">
             preço no Mercado Livre{dia(it.last_seen_at) ? `, visto em ${dia(it.last_seen_at)}` : ''}
           </p>
         </div>

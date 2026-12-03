@@ -15,6 +15,7 @@ import RacketImageTile from './RacketImageTile'
 import AthleteBadge from './AthleteBadge'
 import SearchBar from './SearchBar'
 import AchadinhosCarousel from './AchadinhosCarousel'
+import AchadinhosInfo from './AchadinhosInfo'
 import type { AchadinhoCard } from '@/lib/achadinhos-home'
 
 interface Props {
@@ -1481,14 +1482,12 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           {achadinhos && achadinhos.length >= 4 && (
             <div id="achadinhos" className="flex flex-col gap-3 scroll-mt-20 md:scroll-mt-28">
               <div className="flex flex-col gap-0.5">
-                <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Achadinhos de beach tennis</p>
+                <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl flex items-center gap-2">
+                  Achadinhos de beach tennis <AchadinhosInfo />
+                </p>
                 <p className="text-tinta/50 text-xs lg:text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>
               </div>
               <AchadinhosCarousel items={achadinhos} />
-              <p className="text-tinta/40 text-xs">
-                O percentual é calculado a partir do preço de referência informado em cada anúncio; não verificamos o histórico de preços.
-                Preços e estoque mudam a toda hora, confira no anúncio antes de comprar. Links de afiliado.
-              </p>
             </div>
           )}
 
