@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { buscarCandidatos } from '@/lib/achadinhos'
 import { analisarFotosDosCandidatos } from '@/lib/achadinhos-imagens'
 import { verificarFichas } from '@/lib/achadinhos-ficha'
+import { criarMatcherMarcas, passaFiltroMarca } from '@/lib/achadinhos-marcas'
 import { getAchadinhosTop } from '@/lib/achadinhos-home'
 import { sendTelegram } from '@/lib/telegram'
 
@@ -68,6 +69,13 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   }
 
   const sb = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } })
+
+  // Raquetes só de marcas do catálogo (tabela brands). Se a leitura das marcas falhar, não filtra (e avisa) em vez de zerar os achadinhos.
+  const { data: marcasCat, error: marcasErr } = await sb.from('brands').select('name,slug')
+  const matcher = marcasErr || !marcasCat?.length ? null : criarMatcherMarcas(marcasCat)
+  const antesMarca = r.candidatos.length
+  if (matcher) r.candidatos = r.candidatos.filter(c => passaFiltroMarca(c, matcher))
+  const foraDeMarca = antesMarca - r.candidatos.length
 
   const ids = r.candidatos.map(c => c.item_id)
   const { data: existentes, error: selErr } = ids.length
@@ -156,6 +164,7 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   linhasMsg.push(`🏆 ${elegiveis} no carrossel da home${sumiu ? ` (mínimo ${MINIMO_PARA_EXIBIR})` : ''}`)
   linhasMsg.push(`📦 ${gravados} gravados · ${desativados} desativados`)
   if (top[0]) linhasMsg.push(`Maior desconto: −${top[0].discount_pct}% ${esc(top[0].name.slice(0, 60))}`)
+  linhasMsg.push(matcher ? `🏷️ ${foraDeMarca} raquetes fora do catálogo de marcas (${matcher.total} marcas)` : '⚠️ não li a tabela brands: filtro de marca INATIVO nesta corrida')
   linhasMsg.push(!colunasFicha ? '⚠️ colunas ficha_* ausentes: filtro de ficha INATIVO (rodar 20261205_achadinhos_ficha.sql)' : `🧾 fichas: ${ficha.novos.size} verificadas, ${reprovados.length} reprovadas (outro esporte/infantil)${ficha.pendentes.length ? `, ${ficha.pendentes.length} pendentes` : ''}${ficha.falhas ? `, ${ficha.falhas} falhas` : ''}`)
   linhasMsg.push(semColunaHash ? '⚠️ coluna image_hash/image_sig ausente (rodar as migrações 20261203_achadinhos_image_hash.sql e 20261204_achadinhos_image_sig.sql)' : `🖼️ ${hashesNovos} fotos novas hasheadas`)
   if (r.erros.length) linhasMsg.push('', `Erros: ${esc(r.erros.join(' | '))}`)

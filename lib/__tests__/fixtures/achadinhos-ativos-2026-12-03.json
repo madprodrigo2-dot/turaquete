@@ -1,0 +1,1462 @@
+{
+ "marcas": [
+  {
+   "name": "Adidas",
+   "slug": "adidas"
+  },
+  {
+   "name": "Alma Genius",
+   "slug": "alma-genius"
+  },
+  {
+   "name": "AMA Sport",
+   "slug": "ama-sports"
+  },
+  {
+   "name": "Compass",
+   "slug": "compass"
+  },
+  {
+   "name": "Drop Shot",
+   "slug": "drop-shot"
+  },
+  {
+   "name": "Flow Beach Tennis",
+   "slug": "flow-beach-tennis"
+  },
+  {
+   "name": "Fobel",
+   "slug": "fobel"
+  },
+  {
+   "name": "Head",
+   "slug": "head"
+  },
+  {
+   "name": "Heroe's",
+   "slug": "heroes"
+  },
+  {
+   "name": "Joog",
+   "slug": "joog"
+  },
+  {
+   "name": "Kona",
+   "slug": "kona"
+  },
+  {
+   "name": "Minimalist",
+   "slug": "minimalist"
+  },
+  {
+   "name": "Mormaii",
+   "slug": "mormaii"
+  },
+  {
+   "name": "Nox",
+   "slug": "nox"
+  },
+  {
+   "name": "Ocean Air",
+   "slug": "ocean-air"
+  },
+  {
+   "name": "Oxy",
+   "slug": "oxy"
+  },
+  {
+   "name": "Penalty",
+   "slug": "penalty"
+  },
+  {
+   "name": "Pichau",
+   "slug": "pichau"
+  },
+  {
+   "name": "Quicksand",
+   "slug": "quicksand"
+  },
+  {
+   "name": "Sexy Brand",
+   "slug": "sexy-brand"
+  },
+  {
+   "name": "Shark",
+   "slug": "shark"
+  },
+  {
+   "name": "TBT",
+   "slug": "tbt"
+  },
+  {
+   "name": "Total",
+   "slug": "total"
+  },
+  {
+   "name": "Tourna",
+   "slug": "tourna"
+  },
+  {
+   "name": "Turquoise",
+   "slug": "turquoise"
+  },
+  {
+   "name": "Vision",
+   "slug": "vision"
+  },
+  {
+   "name": "Wilson",
+   "slug": "wilson"
+  },
+  {
+   "name": "Yonex",
+   "slug": "yonex"
+  },
+  {
+   "name": "Zand",
+   "slug": "zand"
+  },
+  {
+   "name": "Zarsia",
+   "slug": "zarsia"
+  },
+  {
+   "name": "Zeiq",
+   "slug": "zeiq"
+  }
+ ],
+ "itens": [
+  {
+   "item_id": "MLB2063619319",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis adidas Bt 3.0",
+   "seller_name": "BAIALUNA"
+  },
+  {
+   "item_id": "MLB2111832844",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark On Court 2022 + Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB2725700586",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Carbono E Fibra De Vidro Yangfit + Capa",
+   "seller_name": "Yangfit"
+  },
+  {
+   "item_id": "MLB3123575116",
+   "categoria": "raqueteira",
+   "name": "Raqueteira De Beach Tennis Porta Raquete Bolsa De Raquete",
+   "seller_name": "BBS"
+  },
+  {
+   "item_id": "MLB3123605809",
+   "categoria": "raqueteira",
+   "name": "Raqueteira De Beach Tennis Mochila Para Jogo De Beach Tennis",
+   "seller_name": "BBS"
+  },
+  {
+   "item_id": "MLB3193932915",
+   "categoria": "bola",
+   "name": "Kit 50 Bolinhas De Beach Tennis Profissional Oficial Ramboo",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB3193957504",
+   "categoria": "bola",
+   "name": "Bolas De Beach Tennis Ramboo Esportiva 24 Unidades",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB3343524491",
+   "categoria": "bola",
+   "name": "Kit Com 10 Bolas Beach Tennis Bolinha Tênis Praia",
+   "seller_name": "AMA SPORTS"
+  },
+  {
+   "item_id": "MLB3386951597",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Carbono 12k Total Pro Sunset + Capa | Leve e Equilibrada",
+   "seller_name": "TOTAL BEACH TENNIS"
+  },
+  {
+   "item_id": "MLB3462130407",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Hawaiian Waves, Carbono 3k",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB3513479147",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Nazareth Beach, Carbono 12K, EVA 15, Leve 310g a 320g, Alto Controle e Equilíbrio",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB3517177835",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Compass Vibe Cor Verde",
+   "seller_name": "COMPASS por Rakkas"
+  },
+  {
+   "item_id": "MLB3625905349",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Midnight Miami, Fibra de Vidro, EVA 15, 310-320g, Leve e Confortável",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB3749613453",
+   "categoria": "bola",
+   "name": "Bolas Beach Tennis C/ 50 Unidades Bolinha Maior Durabilidade Amarelo-laranja Bolinhas",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB3770561179",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Burst Fulmine 2026 Carbono 18k Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB3837228005",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Para Beach Tennis De Alto Padrão Super Versátil",
+   "seller_name": "BBS"
+  },
+  {
+   "item_id": "MLB3875923297",
+   "categoria": "bola",
+   "name": "Kit 3 Bolinhas Beach Tennis Pró Praia Areia Quadra Treino",
+   "seller_name": "PRO BEACH"
+  },
+  {
+   "item_id": "MLB3885011469",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Carbono Total Fun + Capa Brinde | Leve",
+   "seller_name": "Total Beach Tennis"
+  },
+  {
+   "item_id": "MLB3946541649",
+   "categoria": "raquete",
+   "name": "Raquete  Beach Tennis Zand Z Fiber + Brinde",
+   "seller_name": "ZAND"
+  },
+  {
+   "item_id": "MLB3946897049",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Shark On Court - Fib. Vidro + Carbono",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB3952377449",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Bag Kona Beach Tennis Com Compartimento Térmico",
+   "seller_name": "KONA"
+  },
+  {
+   "item_id": "MLB3953586245",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Total Titanium Carbono 3k Azul | Leve (320g) e Equilibrada (25cm)",
+   "seller_name": "Total Beach Tennis"
+  },
+  {
+   "item_id": "MLB3957086513",
+   "categoria": "bola",
+   "name": "Kit 3 Bolinhas Beach Tennis Pró Praia Areia Quadra Treino",
+   "seller_name": "PRO BEACH"
+  },
+  {
+   "item_id": "MLB3992486771",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Malibu, Carbono 3K, EVA 15, Leve 310 a 320g, Alto Conforto e Potência",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4032538251",
+   "categoria": "overgrip",
+   "name": "10 Zarsia Power Overgrip Liso Pegajoso Raquete Beach Padel",
+   "seller_name": "ZARSIA"
+  },
+  {
+   "item_id": "MLB4057993491",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Drop Shot Explorer Tech Bt",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4084279417",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Compass Trend 12k 2022 Cor Preto",
+   "seller_name": "COMPASS por Rakkas"
+  },
+  {
+   "item_id": "MLB4084991916",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Pichau Midnight Miami, Face F/vidro",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4099486115",
+   "categoria": "raquete",
+   "name": "Kit Raquete Beach Tennis Pichau Hawaiian Waves + Kit Bolas",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4125103051",
+   "categoria": "raquete",
+   "name": "Raquete Mormaii Vitória Marchezini Ii Beach Tennis + Brindes",
+   "seller_name": "MORMAII"
+  },
+  {
+   "item_id": "MLB4135096493",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Beach Tennis Heroes Thunder Horizont 2025",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4178445835",
+   "categoria": "overgrip",
+   "name": "5 Zarsia Power Overgrip Liso Pegajoso Raquete Beach Padel",
+   "seller_name": "ZARSIA"
+  },
+  {
+   "item_id": "MLB4218361579",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Nocturne Bay, Carbono 3K, EVA 15, Leve 310 a 320g, Alto Conforto e Potência",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4218748018",
+   "categoria": "bola",
+   "name": "Bola Estágio 2 Beach Tennis Odissey 60 Unidades Amarelo Laranja",
+   "seller_name": "ODISSEY"
+  },
+  {
+   "item_id": "MLB4223306882",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Sunrise California, Carbono 18K, EVA 15, Leve 310 a 320g, Alta Potência e Controle",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4223346396",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Hawaiian Waves, Carbono 3K, EVA 15, Leve 310 a 320g, Alto Conforto e Potência",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4264299445",
+   "categoria": "raquete",
+   "name": "Kit Raquete Beach Tennis Total Fun Carbono + 3 Bolas + 3 Overgrips + Fita Protetora + Capa | Leve e Equilibrada",
+   "seller_name": "Total Beach Tennis"
+  },
+  {
+   "item_id": "MLB4264728667",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Carbono 3k Total Match 2026 com Capa | Leve (320g) e Equilibrada (25cm)",
+   "seller_name": "TOTAL BEACH TENNIS"
+  },
+  {
+   "item_id": "MLB4306896290",
+   "categoria": "raqueteira",
+   "name": "Capa Para Raquete De Beach Tennis Robin Söderling",
+   "seller_name": "ROBIN SÖDERLING"
+  },
+  {
+   "item_id": "MLB4327210351",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Heroes Show 25 Sophia Chow 3k Box Cor Verde",
+   "seller_name": "HEROES"
+  },
+  {
+   "item_id": "MLB4334548586",
+   "categoria": "bola",
+   "name": "Bolas Beach Tennis Profissional Odissey 6 Unidades Amarelo",
+   "seller_name": "ODISSEY"
+  },
+  {
+   "item_id": "MLB4340633275",
+   "categoria": "raqueteira",
+   "name": "Mochila Raqueteira De Beach Tennis Heroes - Gravity Rebel",
+   "seller_name": "MEU MUNDO BEACH TENNIS"
+  },
+  {
+   "item_id": "MLB4355691535",
+   "categoria": "overgrip",
+   "name": "Overgrip Kit 3 Unidades Raquete Tênis Beach Tennis Padel Cor Branco",
+   "seller_name": "ODISSEY"
+  },
+  {
+   "item_id": "MLB4358579762",
+   "categoria": "bola",
+   "name": "Bola Odissey Beach Tennis Kit 24 Unidades Profissional Praia",
+   "seller_name": "ODISSEY"
+  },
+  {
+   "item_id": "MLB4407320103",
+   "categoria": "bola",
+   "name": "Bola De Beach Tennis Ama Sport Pink Pac Com 3 Unidades",
+   "seller_name": "AMA SPORTS"
+  },
+  {
+   "item_id": "MLB4426767282",
+   "categoria": "bola",
+   "name": "Bola Beach Tennis Bolinha Tênis Praia Wilson C/ 9 Unidades",
+   "seller_name": "WILSON"
+  },
+  {
+   "item_id": "MLB4439729623",
+   "categoria": "bola",
+   "name": "Bola de Beach Tennis Titan Laranja – Pack com 24 Unidades para Iniciantes",
+   "seller_name": "TITAN"
+  },
+  {
+   "item_id": "MLB4440012761",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Attack 2024",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB4447700049",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Elite 2024",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB4454285051",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Jaws Pro 22mm Cappelletti Brin",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4472103053",
+   "categoria": "raqueteira",
+   "name": "Capa Pró Spin Para Raquete De Beach Tennis Preta",
+   "seller_name": "PRO SPIN"
+  },
+  {
+   "item_id": "MLB4476780115",
+   "categoria": "raqueteira",
+   "name": "Capa Raquete Beach Tennis Térmica Em Couro Black Shark 2026",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB4531794223",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Beach Tennis Shark Ultimate Bolsa Lançamento",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB4547907901",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Zand Pro 2026 Pro Zand Beach Tennis Off White",
+   "seller_name": "ZAND"
+  },
+  {
+   "item_id": "MLB4570946403",
+   "categoria": "overgrip",
+   "name": "Kit 04 Overgrip Alma Genius Beach Tennis Tenis Liso",
+   "seller_name": "ALMA GENIUS"
+  },
+  {
+   "item_id": "MLB4580341247",
+   "categoria": "raquete",
+   "name": "Raquete Husky Fobel Beach Tennis Giulia Trippa 3k +brindes",
+   "seller_name": "FOBEL por ESPORTESELECT"
+  },
+  {
+   "item_id": "MLB4585760755",
+   "categoria": "raquete",
+   "name": "Raquete Shark Beach Tennis Boost Pro  Sofia Cimatti 2026",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4620707823",
+   "categoria": "overgrip",
+   "name": "Kit 6 Overgrip Grips Microperfurados Padel Beachtennis Tênis",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4628516523",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Skagen Pro 3k Alma Genius C/ Tratamento",
+   "seller_name": "ALMA GENIUS"
+  },
+  {
+   "item_id": "MLB4645913479",
+   "categoria": "overgrip",
+   "name": "Overgrip Kit 60 Unidades Raquete Beach Tennis Tênis Padel Cor Branco",
+   "seller_name": "ODISSEY"
+  },
+  {
+   "item_id": "MLB4667957853",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Kaimu, Carbono 18K, EVA 15, Leve 310 a 320g, Alta Potência e Controle",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4667959455",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Malibu, Carbono 18K, EVA 15, Leve 310 a 320g, Alta Potência e Controle",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4681981433",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Hawaiian Waves, Carbono 18K, EVA 15, Leve 310 a 320g, Alto Conforto e Potência",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4690267341",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Carbono Soft Eva 22mm Estojo Iniciante",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4692152701",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Carbon Soft Eva 22mm Leve Performance",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4708409635",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Zeiq Brave Rafa Miller 12ktratamento",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4728778613",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Wilson K Power Carbono 12k Cor Azul",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4728909919",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Heroe's Rebel 3k 26 + Tratamento",
+   "seller_name": "tattoo style"
+  },
+  {
+   "item_id": "MLB4786076913",
+   "categoria": "overgrip",
+   "name": "Overgrip Tourna Grip Original 3 Peças Tênis Beach Tennis",
+   "seller_name": "TOURNA"
+  },
+  {
+   "item_id": "MLB4799540063",
+   "categoria": "raquete",
+   "name": "Kit Raquete Beach Tennis Pichau Lunar Bay 18k Carbon + Bolas",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB4811492337",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Shark Giant 2025 3k+ Capa + Brinde",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4831193805",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Zand Z Jump 2026",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4836916519",
+   "categoria": "raqueteira",
+   "name": "Bolsa Lateral Raqueteira Beach Tennis Preta Alma Genius",
+   "seller_name": "ALMA GENIUS"
+  },
+  {
+   "item_id": "MLB4840454467",
+   "categoria": "raqueteira",
+   "name": "Bolsa Raqueteira Beach Tennis Impermeável Moderna Grande",
+   "seller_name": "LUKES STORE"
+  },
+  {
+   "item_id": "MLB4841893959",
+   "categoria": "overgrip",
+   "name": "Overgrip Raquete Pro Comfort Total Beach Tennis Padel Cor Branco",
+   "seller_name": "TOTAL BEACH TENNIS"
+  },
+  {
+   "item_id": "MLB4854554961",
+   "categoria": "overgrip",
+   "name": "Kit 6 Overgrip Grips Microperfurados Padel Beachtennis Tênis",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4889443448",
+   "categoria": "overgrip",
+   "name": "Overgrip Odissey Premium Pro 60 Unidades Para Padel Tênis Beach Tennis",
+   "seller_name": "ODISSEY"
+  },
+  {
+   "item_id": "MLB4897665251",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Zand Z Storm Niccolo Gasparri",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4907707909",
+   "categoria": "bola",
+   "name": "03 Bolas Bolinha Beach Tennis Shark Profissional Competição",
+   "seller_name": "SHSRK"
+  },
+  {
+   "item_id": "MLB4930034559",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Quicksand Alien 2025 Cor Prateado",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB4954012951",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Zand Z Flame + Brindes E Overgrip",
+   "seller_name": "ZAND"
+  },
+  {
+   "item_id": "MLB4964299767",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Ama Sport Poison Bee 18k Gigio Cariani",
+   "seller_name": "AMASPORT"
+  },
+  {
+   "item_id": "MLB5086611899",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Mormaii Vini Font Ii Dourada C/ Capa",
+   "seller_name": "MORMAII por Speedtri"
+  },
+  {
+   "item_id": "MLB5091301850",
+   "categoria": "overgrip",
+   "name": "Kit 5 Un Overgrip Raquete Beach Furado Wilson - Env Imediato",
+   "seller_name": "WILSON"
+  },
+  {
+   "item_id": "MLB5102737569",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tenis Compass Touch Carbono 3k",
+   "seller_name": "COMPASS por Rakkas"
+  },
+  {
+   "item_id": "MLB5107524805",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Raptor Bee Ama 6k Carbono Ediçao",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5108147369",
+   "categoria": "raquete",
+   "name": "Alui Raquete Beach Tennis Rosa Bt800 Carbono 48 Furos 21mm",
+   "seller_name": "ALUÍ por Equipools"
+  },
+  {
+   "item_id": "MLB5144544639",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Zand 2026 Beach Tennis Organizadora",
+   "seller_name": "ZAND"
+  },
+  {
+   "item_id": "MLB5146977543",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Husky 2026 Fobel Carbono 3k +tratamento",
+   "seller_name": "FOBEL"
+  },
+  {
+   "item_id": "MLB5169311927",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Ama Kronos 6ª Geração 2026 Carbono 3k Metal Fusion",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5187614919",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Camewin Full Carbon 3k + Brindes",
+   "seller_name": "CAMEWIN"
+  },
+  {
+   "item_id": "MLB5216514320",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Shark On Court - Fibra Vidro + Carbono",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB5229210033",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Kona Rocket Zig Zag Carbono 3k + Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5243697463",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Camewin Carbono 3K Profissional 2023",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5243697469",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Camewin 3K Carbono Profissional Azul + Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5249875374",
+   "categoria": "bola",
+   "name": "Kit Bola Total Beach Tennis | Itf Profissional | 12 Unidades | Estágio 2",
+   "seller_name": "TOTAL BEACH TENNIS"
+  },
+  {
+   "item_id": "MLB5255030242",
+   "categoria": "overgrip",
+   "name": "Kit 3 Unidades Overgrip Raquetes Total Beach Tennis | Premium Itf Profissional | Cor Branco",
+   "seller_name": "TOTAL BEACH TENNIS"
+  },
+  {
+   "item_id": "MLB5258090000",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Carbono 18k Total Evolution Golden Cor Dourado Ano 2026 | Leve E Equilibrada",
+   "seller_name": "Total Beach Tennis"
+  },
+  {
+   "item_id": "MLB5259543804",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Total Pro Produzida em Carbono 12k + Capa Cor Azul | Leve e Equilibrada",
+   "seller_name": "Total Beach Tennis"
+  },
+  {
+   "item_id": "MLB5261007556",
+   "categoria": "raquete",
+   "name": "Raquete Total Beach Tennis Material Carbono 18k Evolution + Capa Cor Violeta | Leve e Equilibrada 2026",
+   "seller_name": "Total Beach Tennis"
+  },
+  {
+   "item_id": "MLB5270930671",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Skagen 3k Branca E Rosa Alma Genius",
+   "seller_name": "ALMA GENIUS"
+  },
+  {
+   "item_id": "MLB5306146226",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Jaws 3k Original Cappelletti",
+   "seller_name": "ESPORTESELECT"
+  },
+  {
+   "item_id": "MLB5321192896",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Heroes Coach - 2025 Cor Preto",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5342743174",
+   "categoria": "raquete",
+   "name": "Raquete de Beach Tennis Pichau Kaimu, Carbono 3K, EVA 15, Leve 310 a 320g, Alto Conforto e Potência",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB5351987317",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis adidas Bt 3.0 Cor Amarelo",
+   "seller_name": "ADIDAS"
+  },
+  {
+   "item_id": "MLB5357945561",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Camewin Fibra Carbono E Vidro + Brindes Cor Blue",
+   "seller_name": "CAMEWIN"
+  },
+  {
+   "item_id": "MLB5366062184",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Emit Thunder Carbono 3k + Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5370073244",
+   "categoria": "bola",
+   "name": "Bola Beach Tennis Bolinha Tênis Pack 6 Unidades",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB5370133948",
+   "categoria": "bola",
+   "name": "05 Bolas Bolinha Beach Tennis Shark Profissional Competição",
+   "seller_name": "SHSRK"
+  },
+  {
+   "item_id": "MLB5399656509",
+   "categoria": "bola",
+   "name": "Bola Beach Tennis Com 03 Unidades Wilson",
+   "seller_name": "WILSON"
+  },
+  {
+   "item_id": "MLB5406882197",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Shark Boost Carbono 3k - Sofia Cimatti",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB5413558916",
+   "categoria": "raquete",
+   "name": "Kit Beach Tennis Total Evolution 18k Raquete Bola Grip Fita Cor Violeta",
+   "seller_name": "Total Beach Tennis"
+  },
+  {
+   "item_id": "MLB5472200534",
+   "categoria": "raquete",
+   "name": "Kit Raquete Beach Tennis Pichau Midnight Miami + Kit Bolas",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB5522722475",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Raptor Bee Edição Limitada - Ama Sports",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5533692669",
+   "categoria": "raquete",
+   "name": "RAQUETE DE BEACH TENNIS MINIMALIST SKY BLANC 2026 3K",
+   "seller_name": "SCARPECOM"
+  },
+  {
+   "item_id": "MLB5534997033",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Storm Ii Beach Tennis Mormaii Branco",
+   "seller_name": "MORMAII"
+  },
+  {
+   "item_id": "MLB5539905059",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Mormaii Samantha Barijan Carbono 3k",
+   "seller_name": "MORMAII"
+  },
+  {
+   "item_id": "MLB5544684113",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Camewin 3k Carbono Profissional Preto 2023",
+   "seller_name": "CAMEWIN"
+  },
+  {
+   "item_id": "MLB5544720907",
+   "categoria": "raquete",
+   "name": "Raquete de Praia Camewin Fibra de Carbono 3K Shark Pink 2023",
+   "seller_name": "CAMEWIN"
+  },
+  {
+   "item_id": "MLB5544724641",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Camewin 3k Carbono + Capa + Cor Shark Gray",
+   "seller_name": "CAMEWIN"
+  },
+  {
+   "item_id": "MLB5549610827",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis adidas Bt 3.0 Fiberglass 24 Furos Cor Laranja/verde",
+   "seller_name": "ADIDAS"
+  },
+  {
+   "item_id": "MLB5549616605",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis adidas Bt 3.0 Fiberglass 24 Furos Cor Azul Cinza",
+   "seller_name": "ADIDAS"
+  },
+  {
+   "item_id": "MLB5549616607",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis adidas Bt 3.0 Fiberglass 24 Furos Cor Verde / Lima",
+   "seller_name": "ADIDAS"
+  },
+  {
+   "item_id": "MLB5549617183",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Zand Z Bruxo 2026 - 12k A. Ramos",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5549654245",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis adidas Bt 3.0 Fiberglass 24 Furos Cor Azul/vermelho",
+   "seller_name": "ADIDAS"
+  },
+  {
+   "item_id": "MLB5549654249",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis adidas Bt 3.0 Laranja/cinza",
+   "seller_name": "ADIDAS"
+  },
+  {
+   "item_id": "MLB5551785477",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tênnis Mormaii Flexxxa Slim + Capa Cor Azul-turquesa",
+   "seller_name": "MORMAII"
+  },
+  {
+   "item_id": "MLB5551786147",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Vini Font Mormaii 2022",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5599968321",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis adidas Bt 3.0 Vermelho E A",
+   "seller_name": "ADIDAS"
+  },
+  {
+   "item_id": "MLB5610254523",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis 3k Shark Boost Pro Sofia Cimatti 2025",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5622650705",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Heroes Starlight Gold 3k + Brindes",
+   "seller_name": "HEROES"
+  },
+  {
+   "item_id": "MLB5629285633",
+   "categoria": "overgrip",
+   "name": "Overgrip Raquete Beach Tennis Pro Confort Total Kit 3 Un",
+   "seller_name": "TOTAL BEACH TENNIS"
+  },
+  {
+   "item_id": "MLB5638867429",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tênnis Shark Predator 2026 + Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB5660696064",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Venice Beach, Carbono 3k, Eva 15",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB5735042560",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Venice Beach, Carbono 3K, EVA 15, Leve 310 a 320g, Alto Conforto e Potência",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB5735118026",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Golden Cove, Carbono 12K, EVA 15, Leve 310 a 320g, Alta Controle e Equilíbrio",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB5752065588",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Nox Ng17 Nico Gianotti Carbono 18k Cor Cinza",
+   "seller_name": "ESPORTESELECT"
+  },
+  {
+   "item_id": "MLB5775958458",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Zand Z Xtreme 2025 12k 21mm Gasparri",
+   "seller_name": "ZAND"
+  },
+  {
+   "item_id": "MLB5973463694",
+   "categoria": "overgrip",
+   "name": "Kit 5 Overgrip Premium Bravo Tenis, Beach Tennis E Pádel",
+   "seller_name": "BRAVOSHOP ESPORTES"
+  },
+  {
+   "item_id": "MLB6214661684",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Shark Jaws Tour 2025 3k Carbono Laranja/Preto",
+   "seller_name": "SHARK por ESPORTESELECT"
+  },
+  {
+   "item_id": "MLB6231220388",
+   "categoria": "bola",
+   "name": "Bola Beach Tennis Head - Caixa Com 36 Unidades",
+   "seller_name": "HEAD"
+  },
+  {
+   "item_id": "MLB6244020802",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Compass Kev Kevlar Violeta",
+   "seller_name": "COMPASS por Rakkas"
+  },
+  {
+   "item_id": "MLB6244208108",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Zand Z Jump - 3k | Daniel Mola | Brinde",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB6298251356",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Giant 2024",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB6408204822",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Mormaii Beach Tennis Match Mochila 35 Litros Cor Preto",
+   "seller_name": "MORMAII"
+  },
+  {
+   "item_id": "MLB6429014888",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Zand Z Bruxo 2026 12k Antomi Ramos",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB6434400010",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark 3k Kinetic X Azul",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB6443830738",
+   "categoria": "bola",
+   "name": "Kit 3 Bolinhas Beach Tennis Penalty Xxii Pressurizada Perfor",
+   "seller_name": "PENALTY"
+  },
+  {
+   "item_id": "MLB6470389444",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Wilson K Tour 3k+kevlar + Preto",
+   "seller_name": "ESPORTESELECT"
+  },
+  {
+   "item_id": "MLB6507564414",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Boost Pro Sophia Cimatti 2026",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB6524256182",
+   "categoria": "overgrip",
+   "name": "Overgrip Wilson Ultra Wrap Tênis, Beach Tennis, Padel  5 Un.",
+   "seller_name": "WILSON por BRAVOSHOP ESPORTES"
+  },
+  {
+   "item_id": "MLB6613144322",
+   "categoria": "raqueteira",
+   "name": "Mochila Raqueteira Yonex Pro BA12MLTDEX - Branca - Tênis / Beach Tennis",
+   "seller_name": "YONEX"
+  },
+  {
+   "item_id": "MLB6629981172",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis  Zeiq Supernova 18k New Generation",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB6662863050",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Carbono 3k Raquetes Beach Tennis Com Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB6662865096",
+   "categoria": "bola",
+   "name": "Kit 3 Bolas Beach Tennis Bolinha Tênis Praia Premium Stage 2",
+   "seller_name": "BRASPORT por ESSÊNCIA ESPORTES"
+  },
+  {
+   "item_id": "MLB6680594624",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Bolsa Capa Proteção Mochila De Beach Tennis Alma Off White",
+   "seller_name": "ALMA GENIUS"
+  },
+  {
+   "item_id": "MLB6712864966",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Heroes Starlight Ruby 2026 Carbono 3k",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB6716324802",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Leve Controle Fácil Com Capa Iniciante",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB6727290574",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Lunar Bay, Carbono 18K, EVA 15, Leve 310 a 320g, Alta Potência e Controle",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB6734553810",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Golden Cove, Carbono 18K, EVA 15, Leve 310 a 320g, Alta Potência e Controle",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB6734636180",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Midnight Miami, Carbono 18K, EVA 15, Leve 310 a 320g, Alta Potência e Controle",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB6785737196",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Nazareth Beach, Carbono 18k",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB6786081026",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Pichau Maya Bay, Carbono 18K, EVA 15, Leve 310 a 320g, Alta Potência e Controle",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB6815713706",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Solar Carbono Eva Pro 22mm Com Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB6831121750",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Beach Tennis Minimalist Blanc Bolsa",
+   "seller_name": "MINIMALIST por MINIMALIST BT CLUB"
+  },
+  {
+   "item_id": "MLB6831133962",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Beach Tennis Minimalist Noir Bolsa",
+   "seller_name": "MINIMALIST por MINIMALIST BT CLUB"
+  },
+  {
+   "item_id": "MLB6834696238",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Bolsa Capa Proteção Mochila De Beach Tennis Alma Preto",
+   "seller_name": "ALMA GENIUS"
+  },
+  {
+   "item_id": "MLB6857461474",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Heroes Starlight Ruby 2026 C/tratamento",
+   "seller_name": "tattoo style"
+  },
+  {
+   "item_id": "MLB6867549556",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Jaws 2023 Carbono 3k",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7007551154",
+   "categoria": "raquete",
+   "name": "Kit Raquete Beach Tennis Pichau Golden Cove 18k + Bolas",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB7007551330",
+   "categoria": "raquete",
+   "name": "Kit Raquete De Beach Tennis Pichau Kaimu 18k Carbon + Bolas",
+   "seller_name": "Pichau"
+  },
+  {
+   "item_id": "MLB7007892838",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Nox Nova 87 2026 Semenova Kudinova",
+   "seller_name": "ESPORTESELECT"
+  },
+  {
+   "item_id": "MLB7044860732",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Kinetic X-blue",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7134498098",
+   "categoria": "overgrip",
+   "name": "Overgrip Raquete Pro Comfort Total Beach Tennis Padel Cor Preto",
+   "seller_name": "TOTAL BEACH TENNIS"
+  },
+  {
+   "item_id": "MLB7181164254",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Jaws Pro Michele Cappelletti",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7297974708",
+   "categoria": "overgrip",
+   "name": "Kit 4 Overgrip Raquete Beach Tennis Padel Antiderrapante",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7306158896",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Fobel Macaw 4.0 Carbon12k Gustavo Russo",
+   "seller_name": "FOBEL"
+  },
+  {
+   "item_id": "MLB7309531400",
+   "categoria": "bola",
+   "name": "Kit 3 Bolas Beach Tennis Profissional Pro Balls Laranja/Amarelo",
+   "seller_name": "PRO BALLS por AGITT PAPER"
+  },
+  {
+   "item_id": "MLB7319869796",
+   "categoria": "raquete",
+   "name": "Raquete  Beach Tennis Alfa Orion. Carbono 3k 2026 Leve 315g",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7397823802",
+   "categoria": "bola",
+   "name": "Kit 6 Bolas De Beach Tennis Camewin Profissionais Esporte",
+   "seller_name": "CAMEWIN"
+  },
+  {
+   "item_id": "MLB7408243968",
+   "categoria": "bola",
+   "name": "Kit 6 Bolas de Beach Tennis para Treino e Jogo Recreativo na Areia",
+   "seller_name": "DABLIO SHOP"
+  },
+  {
+   "item_id": "MLB7437360636",
+   "categoria": "bola",
+   "name": "Kit 3 Bolinhas Beach Tennis Ift Stage 2 Amarelo Laranja Pro",
+   "seller_name": "PRO BALLS"
+  },
+  {
+   "item_id": "MLB7458432182",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Zand Z Xtreme 12k Lançamento",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7479170104",
+   "categoria": "raquete",
+   "name": "Alui Raquete De Beach Tennis Marrom 49cm Bt750 100% Carbono 48 Furos Marrom Profissional 21mm Leve Marrom",
+   "seller_name": "ALUÍ por Equipools"
+  },
+  {
+   "item_id": "MLB7501431518",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Head Cyber Cor Preto E Azul",
+   "seller_name": "HEAD"
+  },
+  {
+   "item_id": "MLB7534270924",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark On Court 2022",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7535307954",
+   "categoria": "raqueteira",
+   "name": "Raqueteira Beach Tennis Fobel Thermo Tech 3 Compartimentos",
+   "seller_name": "FOBEL"
+  },
+  {
+   "item_id": "MLB7566813256",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Head Icon - Rosa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7566987014",
+   "categoria": "raquete",
+   "name": "Raquete Head De Beach Tennis Icon - Ciano",
+   "seller_name": "HEAD"
+  },
+  {
+   "item_id": "MLB7580476916",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Shark Elite 2025 + Capa",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7594530724",
+   "categoria": "raquete",
+   "name": "Camewin Beach Tennis 2023 Raquete de Tênis de Praia em Carbono 3K Profissional Cor Azul",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7606580936",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Zand Z Bruxo 2026 315g - 25.3",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7651822890",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Head Icon Ciano Carbono Extreme E 3d Cor Azul",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7662096236",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis adidas Rx H38 Carbon",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7675884724",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Head Gravity",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7678868122",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Matira 1k Carbon Branca Azul Alma Geniu",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7679187682",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Matira 1k Carbon Roxa E Rosa Alma Geniu",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7724962304",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Ama Sport Beetrue Poison Bee 2026 Gigio",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7724998130",
+   "categoria": "raquete",
+   "name": "Raquete de beach tennis Amasport Poison Bee 2026",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7804107186",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Zand Z Bruxo 2026 - Carbono 12k - Antomi Ramos",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7811850426",
+   "categoria": "raquete",
+   "name": "Raquete Kona Beach Tennis Aria By Pininfarina 3k Blue Carbon",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7819682744",
+   "categoria": "raqueteira",
+   "name": "Mochila Raqueteira Beach Tennis Ama Sports",
+   "seller_name": "AMASPORT"
+  },
+  {
+   "item_id": "MLB7828899772",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Raptor Bee Edição Limitada - Ama Sports Preta - Grafite",
+   "seller_name": "LOJA DO MAGO"
+  },
+  {
+   "item_id": "MLB7896617474",
+   "categoria": "raquete",
+   "name": "Raquete Xcalante Dynamite Beach Tennis Carbon Tech Eva Pro",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7938336224",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Drop Shot Prime Attack Bt Cinza",
+   "seller_name": "DROP SHOT"
+  },
+  {
+   "item_id": "MLB7945447166",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Heroes Arion - André Baran 18k Branco",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7955125222",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Camewin Predator 100% Carbono 12K Cor Azul - 100% Fibra de Carbono - Superfície com Tratamento Mircrogranulado Round Grit - Núcleo EVA Super Macio - 320g - Com Capa e Overgrip",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7972696086",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Mormaii Beats Azul Iniciante",
+   "seller_name": "MORMAII"
+  },
+  {
+   "item_id": "MLB7974573944",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Camewin Fibra Carbono 3K Preta Com Capa E 2 Overgrips",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB7978284016",
+   "categoria": "raquete",
+   "name": "Raquete de Beach Tennis Camewin de Fibra de Carbono 3k Sunwave 2023 Profissional",
+   "seller_name": "CAMEWIN"
+  },
+  {
+   "item_id": "MLB7999812490",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Fobel Dolphin 3k + Tratamento E Capa",
+   "seller_name": "FOBEL"
+  },
+  {
+   "item_id": "MLB8034005866",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Shark Bt Jaws Tour 20 mm Cappelletti 3k",
+   "seller_name": "SHARK por ESPORTESELECT"
+  },
+  {
+   "item_id": "MLB8041104348",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis adidas Bt 3.0 Verde E Limão",
+   "seller_name": "ADIDAS"
+  },
+  {
+   "item_id": "MLB8041316780",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Drop Shot Quantum 1.0 Ralf Abreu 2026",
+   "seller_name": "DROP SHOT"
+  },
+  {
+   "item_id": "MLB8069404574",
+   "categoria": "raquete",
+   "name": "Raquete Heroes Rebel Beach Tennis Lançamento Spotto 2027",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB8070189918",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Shark Predator 2023 Carbon Profissional",
+   "seller_name": "SHARK"
+  },
+  {
+   "item_id": "MLB8070732226",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Proteo Ama Amasport 3K Titânio 2026",
+   "seller_name": "AMASPORT por ESPORTESELECT"
+  },
+  {
+   "item_id": "MLB8073128964",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Ama Raptor Bee - Limited Edition",
+   "seller_name": null
+  },
+  {
+   "item_id": "MLB8076356544",
+   "categoria": "raquete",
+   "name": "Raquete De Beach Tennis Kona Gladiator - André Baran 2025 Cor Preto",
+   "seller_name": "KONA"
+  },
+  {
+   "item_id": "MLB8077608584",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Heroe's Rebel 2027 Forjado 18k + Brinde",
+   "seller_name": "HEROES"
+  },
+  {
+   "item_id": "MLB8087252616",
+   "categoria": "raquete",
+   "name": "Raquete Beach Tennis Heroes Starlight Ruby C/ Trat. Glipper",
+   "seller_name": "HEROES"
+  },
+  {
+   "item_id": "MLB8088520398",
+   "categoria": "raquete",
+   "name": "Raquete Head Beach Tennis Flash 2.0 Fibra Carbono 3k Eva Tech",
+   "seller_name": null
+  }
+ ]
+}
