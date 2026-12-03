@@ -1482,7 +1482,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           {achadinhos && achadinhos.length >= 4 && (
             <div id="achadinhos" className="flex flex-col gap-3 scroll-mt-20 md:scroll-mt-28">
               <div className="flex flex-col gap-0.5">
-                <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl flex items-center gap-2">
+                <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">
                   Achadinhos de beach tennis <AchadinhosInfo />
                 </p>
                 <p className="text-tinta/50 text-xs lg:text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>

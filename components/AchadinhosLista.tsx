@@ -52,26 +52,23 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
   const filtrados = useMemo(() => aplicarFiltros(items, f), [items, f])
   const mostrados = filtrados.slice(0, visiveis)
 
-  const chip = (ativo: boolean) =>
-    `text-xs md:text-sm px-3 py-1.5 rounded-full border transition-colors font-medium whitespace-nowrap ${
-      ativo ? 'bg-aqua text-white border-aqua' : 'bg-white text-tinta/70 border-tinta/15 hover:border-aqua/50'
+  const toggle = (ativo: boolean) =>
+    `inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border transition-colors whitespace-nowrap ${
+      ativo ? 'bg-aqua/10 text-aqua border-aqua/40' : 'bg-white text-tinta/70 border-tinta/15 hover:border-aqua/50'
     }`
   const selectCls = 'w-full min-w-0 text-xs md:text-sm border border-tinta/15 rounded-xl px-2.5 py-1.5 bg-white text-tinta focus:outline-none focus:ring-1 focus:ring-aqua'
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3">
-        <div className="-mr-5 md:mr-0 relative">
-          <div className="flex gap-2 overflow-x-auto pb-1 pr-5 md:pr-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <button onClick={() => muda({ categoria: null })} className={chip(f.categoria === null)}>Todos ({items.length})</button>
-            {CATEGORIAS.filter(c => contagem[c] > 0).map(c => (
-              <button key={c} onClick={() => muda({ categoria: c as AchadinhoCategoria })} className={chip(f.categoria === c)}>
-                {CATEGORIA_LABEL_PLURAL[c]} ({contagem[c]})
-              </button>
-            ))}
+        <div className="grid grid-cols-2 gap-2 md:flex md:gap-3 md:items-center">
+          <div className="col-span-2 flex items-center gap-1.5 md:gap-2 min-w-0 md:flex-initial">
+            <label className="hidden md:inline text-xs text-tinta/50 shrink-0" htmlFor="ach-cat">Categoria</label>
+            <select id="ach-cat" value={f.categoria ?? ''} onChange={e => muda({ categoria: (e.target.value || null) as AchadinhoCategoria | null })} className={selectCls} aria-label="Categoria">
+              <option value="">Todas ({items.length})</option>
+              {CATEGORIAS.filter(c => contagem[c] > 0).map(c => <option key={c} value={c}>{CATEGORIA_LABEL_PLURAL[c]} ({contagem[c]})</option>)}
+            </select>
           </div>
-        </div>
-        <div className="flex gap-2 md:gap-3 items-center">
           <div className="flex items-center gap-1.5 md:gap-2 min-w-0 flex-1 md:flex-initial">
             <label className="hidden md:inline text-xs text-tinta/50 shrink-0" htmlFor="ach-ordem">Ordenar</label>
             <select id="ach-ordem" value={f.ordem} onChange={e => muda({ ordem: e.target.value as Ordem })} className={selectCls}>
@@ -88,7 +85,7 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
         </div>
         <div className="flex flex-wrap gap-2">
           {([['lojaOficial', 'Loja oficial'], ['freteGratis', 'Frete grátis'], ['full', 'Envio Full']] as const).map(([k, rotulo]) => (
-            <button key={k} type="button" role="switch" aria-checked={f[k]} onClick={() => muda({ [k]: !f[k] })} className={chip(f[k])}>
+            <button key={k} type="button" role="switch" aria-checked={f[k]} onClick={() => muda({ [k]: !f[k] })} className={toggle(f[k])}>
               {rotulo}
             </button>
           ))}

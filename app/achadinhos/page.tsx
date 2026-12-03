@@ -22,7 +22,7 @@ export default async function AchadinhosPage() {
       <SiteNav maxWidth="max-w-4xl lg:max-w-7xl" />
       <div className="max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col gap-6">
         <div className="flex flex-col gap-1.5">
-          <h1 className="font-heading font-bold text-tinta text-2xl md:text-3xl flex items-center gap-2">
+          <h1 className="font-heading font-bold text-tinta text-2xl md:text-3xl">
             Achadinhos de beach tennis <AchadinhosInfo incluiCatalogo />
           </h1>
           <p className="text-tinta/60 text-sm md:text-base">
