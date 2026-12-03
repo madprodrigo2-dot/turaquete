@@ -69,7 +69,7 @@ const FORA_ESCOPO = /\b(infantil|crianca|brinquedo|tornozeleira|garrafa|protetor
 // Outros esportes: tira raquetes e bolas (nos overgrips/raqueteiras, "padel" junto de "beach tennis" é só título multiuso).
 const OUTRO_ESPORTE = /\b(padel|paddle|squash)\b/
 // Kits/combos de várias raquetes (lazer/iniciante, não a raquete de jogo). "Raquete + capa/bolas" (uma raquete) continua valendo.
-const KIT_RAQUETES = /(\b(?:[2-9]|\d{2,})\s*raquetes?\b|\b(kit|combo|par)\b.{0,20}\braquetes\b)/
+const KIT_RAQUETES = /((?<![\d.,])(?:[2-9]|1\d)\s*raquetes?\b|\b(kit|combo|par)\b.{0,20}\braquetes\b)/
 // Acessório de raquete: só conta quando o título COMEÇA com ele ("Capa para raquete...", "Fita protetora..."), não "Raquete ... + Capa".
 const ACESSORIO_NO_INICIO = /^(protetor|fita|\d+\s*fitas|capa\b|bolsa|mochila|raqueteira|overgrip|grip|corretor|testeira|suporte|escova|saco|cesto|tubo)/
 // Marcas de beach tennis do catálogo: raquetes cujo título não diz "beach" (ex.: "Raquete André Baran Kona Gladiator 2025").

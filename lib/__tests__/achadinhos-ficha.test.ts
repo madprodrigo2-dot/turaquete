@@ -63,5 +63,8 @@ describe('exclusões novas por título', () => {
     expect(classificar({ name: 'Raquete De Beach Tennis Alfa Kids +carbono 3k 2026', domainId: R })).toBeNull()
     expect(classificar({ name: 'Raquete Beach Tennis Camewin 3K Carbono Profissional Azul + Capa', domainId: R })).toBe('raquete')
     expect(classificar({ name: 'Raquete Beach Tennis Carbono 12k Total Pro Sunset + Capa', domainId: R })).toBe('raquete')
+    // ano antes de "Raquete" não é a quantidade de um kit (regressão: "2023 Raquete" casava como "23 raquete")
+    expect(classificar({ name: 'Camewin Beach Tennis 2023 Raquete de Tênis de Praia em Carbono 3K Profissional Cor Azul', domainId: R })).toBe('raquete')
+    expect(classificar({ name: 'Raquete Beach Tennis 2026 Raquetes Zand', domainId: R })).toBe('raquete')
   })
 })
