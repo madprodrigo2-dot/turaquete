@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { buscarCandidatos } from '@/lib/achadinhos'
 import { analisarFotosDosCandidatos } from '@/lib/achadinhos-imagens'
+import { verificarFichas } from '@/lib/achadinhos-ficha'
 import { getAchadinhosTop } from '@/lib/achadinhos-home'
 import { sendTelegram } from '@/lib/telegram'
 
@@ -46,6 +47,10 @@ export async function GET(req: NextRequest) {
   }
 }
 
+function fichaCampos(f: import('@/lib/achadinhos-ficha').ResultadoFicha | undefined, quando: string) {
+  return f ? { ficha_ok: f.ok, ficha_motivo: f.motivo, ficha_esp_mm: f.esp_mm, ficha_peso_g: f.peso_g, ficha_comp_cm: f.comp_cm, ficha_checked_at: quando } : {}
+}
+
 async function executar(dry: boolean, paginas: number, geckoKey: string) {
   const inicio = new Date().toISOString()
   const r = await buscarCandidatos(geckoKey, paginas)
@@ -75,6 +80,18 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
 
   const mapa = new Map((existentes ?? []).map(e => [e.item_id as string, e]))
 
+  // Ficha do anúncio (marcas não confiáveis): descarta pádel/infantil/brinquedo que se passa por beach tennis. Só roda se a migração
+  // das colunas ficha_* estiver aplicada (senão não há onde guardar o resultado e a consulta se repetiria todo dia).
+  const colunasFicha = (existentes ?? []).length === 0 || (existentes ?? []).some(e => 'ficha_ok' in e)
+  const jaFicha = new Map((existentes ?? []).map(e => [e.item_id as string, (e.ficha_ok as boolean | null) ?? null]))
+  const ficha = colunasFicha
+    ? await verificarFichas(r.candidatos, jaFicha, geckoKey)
+    : { novos: new Map<string, import('@/lib/achadinhos-ficha').ResultadoFicha>(), pendentes: [] as string[], falhas: 0 }
+  const reprovados = r.candidatos.filter(c => ficha.novos.get(c.item_id)?.ok === false || jaFicha.get(c.item_id) === false)
+  const reprovadosIds = new Set(reprovados.map(c => c.item_id))
+  const pendentesIds = new Set(ficha.pendentes)   // acima do limite de consultas desta corrida: ficam para a próxima
+  r.candidatos = r.candidatos.filter(c => !pendentesIds.has(c.item_id))
+
   // Hash do conteúdo da foto (regra A de achadinhos-similares): só baixa as fotos novas ou trocadas.
   const conhecidas = new Map((existentes ?? []).map(e => [
     e.item_id as string,
@@ -90,11 +107,12 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
       ...c,
       image_hash: f?.hash ?? (ex?.image_hash as string | null) ?? null,
       image_sig: f?.sig ?? (ex?.image_sig as string | null) ?? null,
+      ...fichaCampos(ficha.novos.get(c.item_id), inicio),
       first_seen_at: ex?.first_seen_at ?? inicio,
       first_seen_price: ex?.first_seen_price ?? c.price,
       seen_count: (ex?.seen_count ?? 0) + 1,
       last_seen_at: inicio,
-      ativo: true,
+      ativo: !reprovadosIds.has(c.item_id),
     }
   })
 
@@ -102,9 +120,9 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   let semColunaHash = false   // migração image_hash/image_sig ainda não aplicada: grava sem as colunas de foto
   for (let i = 0; i < linhas.length; i += 100) {
     const lote = linhas.slice(i, i + 100)
-    const semHash = () => lote.map(l => { const { image_hash: _h, image_sig: _s, ...resto } = l; void _h; void _s; return resto })
+    const semHash = () => lote.map(l => { const { image_hash: _h, image_sig: _s, ficha_ok: _a, ficha_motivo: _b, ficha_esp_mm: _c, ficha_peso_g: _d, ficha_comp_cm: _e, ficha_checked_at: _f, ...resto } = l as Record<string, unknown>; void [_h, _s, _a, _b, _c, _d, _e, _f]; return resto })
     let { error } = await sb.from('achadinhos').upsert(semColunaHash ? semHash() : lote, { onConflict: 'item_id' })
-    if (error && !semColunaHash && /image_hash|image_sig/.test(error.message)) {
+    if (error && !semColunaHash && /image_hash|image_sig|ficha_/.test(error.message)) {
       semColunaHash = true
       ;({ error } = await sb.from('achadinhos').upsert(semHash(), { onConflict: 'item_id' }))
     }
@@ -138,6 +156,7 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   linhasMsg.push(`🏆 ${elegiveis} no carrossel da home${sumiu ? ` (mínimo ${MINIMO_PARA_EXIBIR})` : ''}`)
   linhasMsg.push(`📦 ${gravados} gravados · ${desativados} desativados`)
   if (top[0]) linhasMsg.push(`Maior desconto: −${top[0].discount_pct}% ${esc(top[0].name.slice(0, 60))}`)
+  linhasMsg.push(!colunasFicha ? '⚠️ colunas ficha_* ausentes: filtro de ficha INATIVO (rodar 20261205_achadinhos_ficha.sql)' : `🧾 fichas: ${ficha.novos.size} verificadas, ${reprovados.length} reprovadas (outro esporte/infantil)${ficha.pendentes.length ? `, ${ficha.pendentes.length} pendentes` : ''}${ficha.falhas ? `, ${ficha.falhas} falhas` : ''}`)
   linhasMsg.push(semColunaHash ? '⚠️ coluna image_hash/image_sig ausente (rodar as migrações 20261203_achadinhos_image_hash.sql e 20261204_achadinhos_image_sig.sql)' : `🖼️ ${hashesNovos} fotos novas hasheadas`)
   if (r.erros.length) linhasMsg.push('', `Erros: ${esc(r.erros.join(' | '))}`)
   await avisar(linhasMsg)

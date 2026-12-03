@@ -5,6 +5,8 @@
 // (a mesma raquete apareceu com 16% e 46% em anúncios diferentes). A tela só pode dizer "preço no Mercado Livre"
 // / "visto por R$ X", nunca "promoção real" nem "menor preço".
 
+import { ITEMS_BLOQUEADOS } from './achadinhos-ficha'
+
 export type AchadinhoCategoria = 'raquete' | 'overgrip' | 'bola' | 'raqueteira'
 
 export const MIN_DESCONTO_PCT = 20
@@ -63,11 +65,11 @@ function norm(s: string): string {
 }
 
 // Termos que tiram o item do escopo, qualquer que seja a categoria do ML (roupa, calçado, óculos, quadra, limpeza...).
-const FORA_ESCOPO = /\b(infantil|crianca|brinquedo|tornozeleira|garrafa|protetor solar|camiseta|camisa|camisas|vestido|short|saia|legging|conjunto|sapatilha|calcado|meia|bota|chinelo|viseira|bone|rede|marcacao|demarcacao|trena|pulseira|munhequeira|escova|limpeza|frescobol|toalha|squeeze|mala|caneca|adesivo|quadro|oculos|smartwatch|relogio|testeira|faixa|suporte|corretor)\b/
+const FORA_ESCOPO = /\b(infantil|crianca|brinquedo|tornozeleira|garrafa|protetor solar|camiseta|camisa|camisas|vestido|short|saia|legging|conjunto|sapatilha|calcado|meia|bota|chinelo|viseira|bone|rede|marcacao|demarcacao|trena|pulseira|munhequeira|escova|limpeza|frescobol|toalha|squeeze|mala|caneca|adesivo|quadro|oculos|smartwatch|relogio|testeira|faixa|suporte|corretor|kids|plastica|plastico|infantis)\b/
 // Outros esportes: tira raquetes e bolas (nos overgrips/raqueteiras, "padel" junto de "beach tennis" é só título multiuso).
 const OUTRO_ESPORTE = /\b(padel|paddle|squash)\b/
 // Kits/combos de várias raquetes (lazer/iniciante, não a raquete de jogo). "Raquete + capa/bolas" (uma raquete) continua valendo.
-const KIT_RAQUETES = /(\b\d+\s*raquetes\b|\b(kit|combo|par)\b.{0,20}\braquetes\b)/
+const KIT_RAQUETES = /(\b(?:[2-9]|\d{2,})\s*raquetes?\b|\b(kit|combo|par)\b.{0,20}\braquetes\b)/
 // Acessório de raquete: só conta quando o título COMEÇA com ele ("Capa para raquete...", "Fita protetora..."), não "Raquete ... + Capa".
 const ACESSORIO_NO_INICIO = /^(protetor|fita|\d+\s*fitas|capa\b|bolsa|mochila|raqueteira|overgrip|grip|corretor|testeira|suporte|escova|saco|cesto|tubo)/
 // Marcas de beach tennis do catálogo: raquetes cujo título não diz "beach" (ex.: "Raquete André Baran Kona Gladiator 2025").
@@ -112,6 +114,7 @@ export function classificar(item: Pick<PlpItem, 'name' | 'domainId'>): Achadinho
 }
 
 export function normalizarItem(item: PlpItem): { ok: AchadinhoCandidato } | { descartado: MotivoDescarte } {
+  if (item.itemId && ITEMS_BLOQUEADOS.has(item.itemId)) return { descartado: 'fora_do_escopo' }
   if (item.isSponsored) return { descartado: 'patrocinado' }
   if (!item.itemId) return { descartado: 'sem_item_id' }
   const price = item.price
