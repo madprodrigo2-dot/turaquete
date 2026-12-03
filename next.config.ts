@@ -15,6 +15,10 @@ const _hhmm = `${String(_brt.getUTCHours()).padStart(2, '0')}:${String(_brt.getU
 const _buildLabel = `v${_pkg.version} · ${_dd}/${_mm} ${_hhmm} BRT`
 
 const nextConfig: NextConfig = {
+  // O cron dos achadinhos importa o sharp dinamicamente: sem isto o binário nativo (linux-x64) não entra no bundle da função.
+  outputFileTracingIncludes: {
+    '/api/cron/achadinhos': ['./node_modules/sharp/**/*', './node_modules/@img/**/*'],
+  },
   // RacketImageTile uses <img> (not next/image), so no remotePatterns needed.
   // Images uploaded via admin go to Supabase Storage and are served via their public URL.
   env: {

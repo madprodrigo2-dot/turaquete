@@ -3,7 +3,6 @@
 //    como texto não pega "a mesma foto exata". Só bytes idênticos casam (zero falso positivo).
 //  - sig: assinatura de 16x16 pixels em cinza (256 valores em hex, 512 caracteres). Permite comparar fotos por diferença de
 //    pixels (recompressão/redimensionamento da mesma foto), ver diferencaFotos em achadinhos-similares.ts.
-import sharp from 'sharp'
 
 const TIMEOUT_MS = 8_000
 const MAX_BYTES = 3_000_000
@@ -13,6 +12,8 @@ export interface AnaliseFoto { hash: string | null; sig: string | null }
 export async function assinaturaFoto(buf: Buffer): Promise<string | null> {
   try {
     // Foto com fundo transparente vira branco (mesmo critério de achatar do restante do site) antes de reduzir.
+    // Import tardio: se o binário nativo do sharp não carregar no servidor, só a assinatura da foto falha (sig null) e o cron segue.
+    const sharp = (await import('sharp')).default
     const { data } = await sharp(buf).flatten({ background: '#ffffff' }).greyscale().resize(16, 16, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true })
     if (data.length !== 256) return null
     return Array.from(data).map(b => b.toString(16).padStart(2, '0')).join('')
