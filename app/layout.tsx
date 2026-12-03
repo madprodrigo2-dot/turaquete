@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import NavTracker from "@/components/NavTracker";
+import { SCRIPT_VOLTAR_NO_SITE } from "@/lib/navStack";
 import VercelAnalytics from "@/components/VercelAnalytics";
 import VercelSpeedInsights from "@/components/VercelSpeedInsights";
 import PresenceTracker from "@/components/PresenceTracker";
@@ -60,7 +61,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_VOLTAR_NO_SITE }} />
+      </head>
       <body className={`${display.variable} ${sans.variable} antialiased`}>
         {children}
         <PresenceTracker

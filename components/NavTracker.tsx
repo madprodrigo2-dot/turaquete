@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
-import { readStack, writeStack, NAV_EVENT } from '@/lib/navStack'
+import { readStack, writeStack, sincronizarAtributoVoltar } from '@/lib/navStack'
 
 // Mantém a pilha de páginas do site (ver lib/navStack.ts). Não renderiza nada.
 //  - Carga completa vinda de fora do site (Google, redes, link direto) ou aba sem histórico:
@@ -34,10 +34,11 @@ export default function NavTracker() {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  useEffect(() => {
+  // Layout effect: roda antes do pintado, então o texto do BackButton ("Voltar" vs. "Ver mais da {marca}", escolhido por CSS
+  // a partir do atributo de <html>) já sai certo também nas navegações internas.
+  useLayoutEffect(() => {
     atualizar()
-    // Avisa o BackButton (que decide o texto "Voltar" vs. "Ver mais da {marca}") que a pilha está pronta.
-    window.dispatchEvent(new Event(NAV_EVENT))
+    sincronizarAtributoVoltar()
 
     function atualizar() {
       let stack = readStack()

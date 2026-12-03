@@ -372,3 +372,8 @@ body {
   .tury-enter, .tury-breathe, .tury-float, .tatica-arrow-in { opacity: 1; }
   .tatica-arrow-draw { stroke-dashoffset: 0; }
 }
+
+/* BackButton: texto decidido pelo atributo que o script do <head> / NavTracker colocam em <html> (ver lib/navStack.ts). */
+.nb-voltar { display: none; }
+html[data-nav-back] .nb-voltar { display: inline; }
+html[data-nav-back] .nb-ver { display: none; }
