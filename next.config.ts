@@ -15,6 +15,13 @@ const _hhmm = `${String(_brt.getUTCHours()).padStart(2, '0')}:${String(_brt.getU
 const _buildLabel = `v${_pkg.version} · ${_dd}/${_mm} ${_hhmm} BRT`
 
 const nextConfig: NextConfig = {
+  // Slugs renomeados: a URL antiga já foi submetida ao Google, então redireciona de forma permanente (Next usa 308, equivalente ao 301 para o Google).
+  async redirects() {
+    return [
+      { source: '/raquetes/mormaii-vini-font-iii', destination: '/raquetes/mormaii-vini-font-legacy', permanent: true },
+      { source: '/ir/mormaii-vini-font-iii', destination: '/ir/mormaii-vini-font-legacy', permanent: true },
+    ]
+  },
   // O cron dos achadinhos importa o sharp dinamicamente: sem isto o binário nativo (linux-x64) não entra no bundle da função.
   outputFileTracingIncludes: {
     '/api/cron/achadinhos': ['./node_modules/sharp/**/*', './node_modules/@img/**/*'],
