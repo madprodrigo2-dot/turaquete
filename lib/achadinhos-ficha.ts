@@ -119,7 +119,7 @@ export async function verificarFichas(
   candidatos: Array<{ item_id: string; categoria: string; name: string; url: string }>,
   jaVerificadas: Map<string, boolean | null>,
   geckoKey: string,
-  opts: { limite?: number; pausaMs?: number } = {},
+  opts: { limite?: number; pausaMs?: number; hasta?: number } = {},
 ): Promise<{ novos: Map<string, ResultadoFicha>; pendentes: string[]; falhas: number }> {
   const novos = new Map<string, ResultadoFicha>()
   const pendentes: string[] = []
@@ -127,7 +127,8 @@ export async function verificarFichas(
   const limite = opts.limite ?? 25
   const alvo = candidatos.filter(c => c.categoria === 'raquete' && !ehMarcaConfiavel(c.name) && jaVerificadas.get(c.item_id) == null)
   for (const c of alvo) {
-    if (novos.size + falhas >= limite) { pendentes.push(c.item_id); continue }
+    // `hasta` (epoch ms): orçamento de tempo da função. Passou do prazo, o resto fica para a próxima corrida (não estoura o timeout).
+    if (novos.size + falhas >= limite || (opts.hasta && Date.now() > opts.hasta)) { pendentes.push(c.item_id); continue }
     const ficha = await buscarFicha(c.url, geckoKey)
     if (!ficha) { falhas++; continue }
     const a = avaliarFicha(ficha, c.name)

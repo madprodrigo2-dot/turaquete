@@ -15,7 +15,7 @@ import { sendTelegram } from '@/lib/telegram'
 // Telegram (mesmo padrão do sync-precos): resumo curto após cada corrida e alerta imediato se a corrida falhar ou se
 // sobrarem menos de 4 achadinhos elegíveis (com menos que isso a seção da home some).
 // ?dry=true  => só devolve os candidatos, não grava nem avisa.   ?paginas=N => sobrescreve o nº de páginas (1 a 10).
-export const maxDuration = 120
+export const maxDuration = 300
 
 const PAGINAS = 8   // 8 páginas x 48 itens = 8 créditos GeckoAPI por execução (alimenta o carrossel e a página /achadinhos)
 const MINIMO_PARA_EXIBIR = 4   // igual ao de lib/achadinhos-home.ts
@@ -54,6 +54,7 @@ function fichaCampos(f: import('@/lib/achadinhos-ficha').ResultadoFicha | undefi
 }
 
 async function executar(dry: boolean, paginas: number, geckoKey: string) {
+  const t0 = Date.now()
   const inicio = new Date().toISOString()
   const r = await buscarCandidatos(geckoKey, paginas)
 
@@ -94,7 +95,7 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   const colunasFicha = (existentes ?? []).length === 0 || (existentes ?? []).some(e => 'ficha_ok' in e)
   const jaFicha = new Map((existentes ?? []).map(e => [e.item_id as string, (e.ficha_ok as boolean | null) ?? null]))
   const ficha = colunasFicha
-    ? await verificarFichas(r.candidatos, jaFicha, geckoKey)
+    ? await verificarFichas(r.candidatos, jaFicha, geckoKey, { hasta: t0 + 170_000 })   // 170 s de 300: sobra para fotos, gravação e Telegram
     : { novos: new Map<string, import('@/lib/achadinhos-ficha').ResultadoFicha>(), pendentes: [] as string[], falhas: 0 }
   const reprovados = r.candidatos.filter(c => ficha.novos.get(c.item_id)?.ok === false || jaFicha.get(c.item_id) === false)
   const reprovadosIds = new Set(reprovados.map(c => c.item_id))
