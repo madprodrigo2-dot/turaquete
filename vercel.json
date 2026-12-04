@@ -11,6 +11,10 @@
     {
       "path": "/api/cron/achadinhos",
       "schedule": "30 8 * * *"
+    },
+    {
+      "path": "/api/cron/achadinhos",
+      "schedule": "0 21 * * *"
     }
   ]
 }

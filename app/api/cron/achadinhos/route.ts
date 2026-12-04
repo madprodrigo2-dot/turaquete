@@ -10,7 +10,8 @@ import { sendTelegram } from '@/lib/telegram'
 // Busca no Mercado Livre (GeckoAPI, tipo plp) os achadinhos de beach tennis (raquetes, overgrips, bolas, raqueteiras)
 // com >= 20% de desconto declarado, e guarda os candidatos na tabela `achadinhos`.
 // Custo: 1 crédito GeckoAPI por página (48 itens); PAGINAS = 8 => 8 créditos por execução (~60 s com a pausa de 1,2 s).
-// Agendado 1x/dia em vercel.json (08:30 UTC). Hobby: 1 execução/dia por cron é compatível.
+// Agendado 2x/dia em vercel.json (08:30 UTC = 05:30 BRT e 21:00 UTC = 18:00 BRT; duas entradas, cada uma 1x/dia, compatível com o Hobby).
+// Custo por corrida: 8 créditos (páginas) + 0 a 25 (fichas novas de marcas não confiáveis, só anúncios ainda não verificados): ~8-10 no dia a dia, teto 33.
 // Telegram (mesmo padrão do sync-precos): resumo curto após cada corrida e alerta imediato se a corrida falhar ou se
 // sobrarem menos de 4 achadinhos elegíveis (com menos que isso a seção da home some).
 // ?dry=true  => só devolve os candidatos, não grava nem avisa.   ?paginas=N => sobrescreve o nº de páginas (1 a 10).
