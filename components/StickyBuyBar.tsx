@@ -18,6 +18,7 @@ interface Props {
 // Observa também o footer global ([data-site-footer]) e esconde a barra quando
 // ele aparece — mesma lógica do home, que para de mostrar o CTA flutuante ao
 // chegar no fim do conteúdo (lá, mirando o fim do FAQ) pra não tapar o rodapé.
+// Em telas baixas (altura <= 600px) a barra some e nos demais mobiles fica compacta (v0.4.441).
 export default function StickyBuyBar({ price, href, racketName, racketSlug, linkTipo, observeId }: Props) {
   const [mainCtaVisible, setMainCtaVisible] = useState(true)
   const [footerVisible, setFooterVisible] = useState(false)
@@ -50,15 +51,15 @@ export default function StickyBuyBar({ price, href, racketName, racketSlug, link
 
   return (
     <div
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-5 pb-5 pt-14 pointer-events-none"
-      style={{ background: 'linear-gradient(to top, var(--color-arena) 55%, rgba(247,237,220,0.75) 80%, transparent 100%)' }}
+      className="lg:hidden [@media(max-height:600px)]:hidden fixed bottom-0 inset-x-0 z-40 px-5 pb-3 pt-6 pointer-events-none"
+      style={{ background: 'linear-gradient(to top, var(--color-arena) 50%, rgba(247,237,220,0.7) 80%, transparent 100%)' }}
     >
       <BuyButton
         href={href}
         racketName={racketName}
         racketSlug={racketSlug}
         linkTipo={linkTipo}
-        className="pointer-events-auto w-full bg-coral text-white font-semibold text-base py-4 rounded-2xl shadow-cta active:scale-[0.98] transition-all text-center block"
+        className="pointer-events-auto w-full bg-coral text-white font-semibold text-base py-3 rounded-2xl shadow-cta active:scale-[0.98] transition-all text-center block"
       >
         {price ? `Ver na loja → ${price}` : 'Ver na loja →'}
       </BuyButton>
