@@ -975,6 +975,7 @@ const SKY_RGB = '140, 192, 215'  // desaturated sky blue — doesn't compete wit
 export default function LandingScreen({ onStart, brands, featuredRackets, athleteRackets, recsCount, racketCount, exampleRacket, compareRacket, novidades, achadinhos }: Props) {
   const [showHeaderCta, setShowHeaderCta] = useState(false)
   const [mainCtaVisible, setMainCtaVisible] = useState(false)
+  const [footerVisible, setFooterVisible] = useState(false)
   const heroCtaRef = useRef<HTMLDivElement>(null)
   const mainCtaRef = useRef<HTMLDivElement>(null)
   const arenaRef = useRef<HTMLDivElement>(null)
@@ -1017,6 +1018,17 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
   }, [])
 
   useEffect(() => {
+    const footer = document.querySelector('[data-site-footer]')
+    if (!footer) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setFooterVisible(entry.isIntersecting),
+      { threshold: 0 }
+    )
+    observer.observe(footer)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     const el = arenaRef.current
     if (!el) return
     const obs = new IntersectionObserver(
@@ -1027,11 +1039,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
     return () => obs.disconnect()
   }, [])
 
-  const showBottomCta = showHeaderCta && !mainCtaVisible
-
-  const handleHeaderCta = () => {
-    onStart()
-  }
+  // Mesmo critério do StickyBuyBar das fichas: some quando o rodapé aparece (não tapa links nem o fim da página).
+  const showBottomCta = showHeaderCta && !mainCtaVisible && !footerVisible
 
   return (
     <div className="relative min-h-screen sand-texture flex flex-col items-center">
@@ -1073,27 +1082,9 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 {racketCount.toLocaleString('pt-BR')} raquetes no catálogo
               </span>
             )}
+            {/* Busca sempre visível (antes trocava por um "Começar" ao rolar, duplicando o CTA flutuante de baixo). */}
             <div className="relative flex items-center md:min-w-[16rem] md:justify-end">
-              <div
-                aria-hidden={showHeaderCta}
-                className={`absolute inset-y-0 right-0 flex items-center transition-opacity duration-200 ${
-                  showHeaderCta ? 'opacity-0 pointer-events-none' : 'opacity-100'
-                }`}
-              >
-                <SearchBar />
-              </div>
-              <button
-                onClick={handleHeaderCta}
-                aria-hidden={!showHeaderCta}
-                tabIndex={showHeaderCta ? 0 : -1}
-                className={`font-heading font-bold bg-coral text-white text-sm px-4 py-2 lg:px-5 lg:py-2.5 rounded-full shadow-sm transition-all duration-200 ${
-                  showHeaderCta
-                    ? 'opacity-100 translate-y-0 pointer-events-auto'
-                    : 'opacity-0 -translate-y-1 pointer-events-none'
-                }`}
-              >
-                Começar
-              </button>
+              <SearchBar />
             </div>
           </div>
         </div>
@@ -1894,12 +1885,12 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
       {/* Mobile sticky bottom CTA — visible between hero CTA and main CTA */}
       {showBottomCta && (
         <div
-          className="md:hidden fixed bottom-0 inset-x-0 z-40 px-5 pb-5 pt-14 pointer-events-none"
-          style={{ background: 'linear-gradient(to top, #F7EDDC 55%, rgba(247,237,220,0.75) 80%, transparent 100%)' }}
+          className="md:hidden [@media(max-height:600px)]:hidden fixed bottom-0 inset-x-0 z-40 px-5 pb-3 pt-6 pointer-events-none"
+          style={{ background: 'linear-gradient(to top, #F7EDDC 50%, rgba(247,237,220,0.7) 80%, transparent 100%)' }}
         >
           <button
             onClick={onStart}
-            className="pointer-events-auto w-full font-heading font-bold bg-coral text-white text-lg py-4 rounded-full shadow-cta active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CC0BE] focus-visible:ring-offset-2"
+            className="pointer-events-auto w-full font-heading font-bold bg-coral text-white text-base py-3 rounded-full shadow-cta active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CC0BE] focus-visible:ring-offset-2"
           >
             Começar agora
           </button>
