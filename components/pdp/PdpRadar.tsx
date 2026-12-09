@@ -88,12 +88,6 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
           )
         })}
 
-        {(() => {
-          // Termina exatamente no ponto do dado (não no anel externo de 10).
-          const o = getPoint(activeIdx, stats[activeIdx].value ?? 0)
-          return <line x1={CX} y1={CY} x2={o.x} y2={o.y} stroke="#0CC0BE" strokeWidth="1.5" />
-        })()}
-
         <polygon
           points={dataPolygon}
           fill={`url(#${gradId})`}
@@ -139,19 +133,26 @@ export default function PdpRadar({ stats }: { stats: DimensaoStat[] }) {
               {/* área de toque generosa (≈36px) sem aparecer */}
               <circle cx={pt.x} cy={pt.y} r={18} fill="transparent" />
 
-              {(isActive || isTopStat) && (
+              {/* Seleção sem linha do centro: a ativa ganha anel + ponto cheio (invertido); a de nota máxima
+                  só o halo suave. O destaque fica no vértice e na etiqueta, sem riscar o gráfico. */}
+              {isActive ? (
                 <circle
-                  cx={pt.x} cy={pt.y}
-                  r={isActive ? 10 : 8}
-                  className={isGold ? 'fill-yellow/[0.22]' : 'fill-aqua/[0.22]'}
+                  cx={pt.x} cy={pt.y} r={11}
+                  className={isGold ? 'fill-yellow/[0.18] stroke-[#D99B00]/50' : 'fill-aqua/[0.16] stroke-aqua/50'}
+                  strokeWidth={1.5}
                 />
+              ) : isTopStat && (
+                <circle cx={pt.x} cy={pt.y} r={8} className={isGold ? 'fill-yellow/[0.22]' : 'fill-aqua/[0.22]'} />
               )}
 
               <circle
                 cx={pt.x} cy={pt.y}
-                r={isActive || isTopStat ? 4.8 : 3.6}
-                className={`fill-white ${isGold ? 'stroke-[#D99B00]' : 'stroke-aqua'}`}
-                strokeWidth={isActive ? 2.8 : 2.2}
+                r={isActive ? 5.4 : isTopStat ? 4.8 : 3.6}
+                className={isActive
+                  ? `stroke-white ${isGold ? 'fill-[#D99B00]' : 'fill-aqua'}`
+                  : `fill-white ${isGold ? 'stroke-[#D99B00]' : 'stroke-aqua'}`}
+                strokeWidth={isActive ? 2.4 : 2.2}
+                style={isActive ? { filter: 'drop-shadow(0 1px 2px rgba(14,58,64,0.25))' } : undefined}
               />
 
               <g className={`origin-center [transform-box:fill-box] transition-[transform,opacity] active:scale-95 ${isActive ? '' : 'opacity-80 hover:opacity-100'}`}>
