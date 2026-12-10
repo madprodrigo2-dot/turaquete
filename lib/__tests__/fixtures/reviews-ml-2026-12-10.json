@@ -1,0 +1,2519 @@
+[
+ {
+  "item_id": "MLB4223346396",
+  "review_status": 200,
+  "notFound": null,
+  "review": {
+   "hasNextPage": true,
+   "totalReviews": null,
+   "reviews": [
+    {
+     "reviewId": "3275822581",
+     "rating": 5,
+     "title": null,
+     "comment": "Chegou em perfeito estado! a qualidade é excelente, pois veio original novo e de da loja oficial, ja possui tratamento apropriado pra jogar!.",
+     "reviewDateIso": "2026-11-15",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_929535-MLA119830716786_112026-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_929535-MLA119830716786_112026-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_929535-MLA119830716786_112026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_929535-MLA119830716786_112026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_929535-MLA119830716786_112026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "3262390563",
+     "rating": 5,
+     "title": null,
+     "comment": "Ela é simplesmente perfeita! leve, bonita e muito boa pra jogar. Todo mundo amou e já querem uma também.",
+     "reviewDateIso": "2026-11-10",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_870744-MLA121165287261_112026-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_870744-MLA121165287261_112026-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_870744-MLA121165287261_112026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_870744-MLA121165287261_112026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870744-MLA121165287261_112026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "3074477916",
+     "rating": 5,
+     "title": null,
+     "comment": "Raquete linda e muito boa! amei a compra.",
+     "reviewDateIso": "2026-08-15",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_685741-MLA116239394381_082026-F.jpg",
+       "variations": [
+        {
+         "size": "676x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_685741-MLA116239394381_082026-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_685741-MLA116239394381_082026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_685741-MLA116239394381_082026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_685741-MLA116239394381_082026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "3139101702",
+     "rating": 5,
+     "title": null,
+     "comment": "Chegou bem embalada, linda.\nAnsiosa para estrear.",
+     "reviewDateIso": "2026-09-17",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_860599-MLA117811249691_092026-F.jpg",
+       "variations": [
+        {
+         "size": "1200x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_860599-MLA117811249691_092026-F.jpg"
+        },
+        {
+         "size": "500x500",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_860599-MLA117811249691_092026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-P.jpg"
+        },
+        {
+         "size": "228x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_860599-MLA117811249691_092026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_860599-MLA117811249691_092026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "2912260294",
+     "rating": 4,
+     "title": null,
+     "comment": "Raquete bonita, bem macia, indico para iniciantes.",
+     "reviewDateIso": "2026-05-17",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_704557-MLA110854312414_052026-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_704557-MLA110854312414_052026-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_704557-MLA110854312414_052026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_704557-MLA110854312414_052026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_704557-MLA110854312414_052026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "3150985903",
+     "rating": 5,
+     "title": null,
+     "comment": "Raquete linda de de boa qualidade!.",
+     "reviewDateIso": "2026-09-28",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_821624-MLA118385217505_092026-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_821624-MLA118385217505_092026-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_821624-MLA118385217505_092026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_821624-MLA118385217505_092026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_821624-MLA118385217505_092026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "2971126329",
+     "rating": 5,
+     "title": null,
+     "comment": "Produto de excelente qualidade! !leve.",
+     "reviewDateIso": "2026-06-23",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_815819-MLA112504849554_062026-F.jpg",
+       "variations": [
+        {
+         "size": "555x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_815819-MLA112504849554_062026-F.jpg"
+        },
+        {
+         "size": "231x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_815819-MLA112504849554_062026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-P.jpg"
+        },
+        {
+         "size": "106x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_815819-MLA112504849554_062026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_815819-MLA112504849554_062026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "3227251455",
+     "rating": 5,
+     "title": null,
+     "comment": "Muito bom!.",
+     "reviewDateIso": "2026-10-26",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      }
+     ]
+    },
+    {
+     "reviewId": "2843099939",
+     "rating": 5,
+     "title": null,
+     "comment": "Amei, super leve. Ótima pra quem está iniciando.",
+     "reviewDateIso": "2026-04-15",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_924566-MLA110482685525_042026-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_924566-MLA110482685525_042026-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_924566-MLA110482685525_042026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_924566-MLA110482685525_042026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_924566-MLA110482685525_042026-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_809720-MLA110482309163_042026-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_809720-MLA110482309163_042026-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_809720-MLA110482309163_042026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_809720-MLA110482309163_042026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_809720-MLA110482309163_042026-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_972163-MLA110482685539_042026-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_972163-MLA110482685539_042026-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_972163-MLA110482685539_042026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_972163-MLA110482685539_042026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_972163-MLA110482685539_042026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "1974427086",
+     "rating": 5,
+     "title": null,
+     "comment": "Muito bom.",
+     "reviewDateIso": "2025-04-06",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_647048-MLA83570867287_042025-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_647048-MLA83570867287_042025-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_647048-MLA83570867287_042025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_647048-MLA83570867287_042025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_647048-MLA83570867287_042025-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_613353-MLA83570640173_042025-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_613353-MLA83570640173_042025-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_613353-MLA83570640173_042025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_613353-MLA83570640173_042025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_613353-MLA83570640173_042025-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_742895-MLA83279049632_042025-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_742895-MLA83279049632_042025-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_742895-MLA83279049632_042025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_742895-MLA83279049632_042025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_742895-MLA83279049632_042025-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "2097578273",
+     "rating": 4,
+     "title": null,
+     "comment": "Ainda me adaptando , o tratamento dela é bem ruim, mas a raquete é leve , over fgrip confortável e ela é mt linda pessoalmente.",
+     "reviewDateIso": "2025-06-11",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_847620-MLA85633937912_062025-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_847620-MLA85633937912_062025-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_847620-MLA85633937912_062025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_847620-MLA85633937912_062025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_847620-MLA85633937912_062025-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_694458-MLA85943796505_062025-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_694458-MLA85943796505_062025-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_694458-MLA85943796505_062025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_694458-MLA85943796505_062025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_694458-MLA85943796505_062025-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "2303693516",
+     "rating": 5,
+     "title": null,
+     "comment": "Ótima raquete, leve e confortável, o toque dela é bem suave, foi a raquete mais leve que eu ja joguei.",
+     "reviewDateIso": "2025-08-29",
+     "helpfulCount": 1,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_819296-MLA90839829424_082025-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_819296-MLA90839829424_082025-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_819296-MLA90839829424_082025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_819296-MLA90839829424_082025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_819296-MLA90839829424_082025-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_898246-MLA90839928656_082025-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_898246-MLA90839928656_082025-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_898246-MLA90839928656_082025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_898246-MLA90839928656_082025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_898246-MLA90839928656_082025-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "2576983708",
+     "rating": 5,
+     "title": null,
+     "comment": "Eu amei d+++.\nRaquete levíssima, estou iniciando no esporte e ela está sendo maravilhosa para mim.",
+     "reviewDateIso": "2025-12-04",
+     "helpfulCount": 1,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_968946-MLA99883520796_122025-F.jpg",
+       "variations": [
+        {
+         "size": "544x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_968946-MLA99883520796_122025-F.jpg"
+        },
+        {
+         "size": "227x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_968946-MLA99883520796_122025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-P.jpg"
+        },
+        {
+         "size": "104x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_968946-MLA99883520796_122025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_968946-MLA99883520796_122025-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_603935-MLA99884206992_122025-F.jpg",
+       "variations": [
+        {
+         "size": "816x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_603935-MLA99884206992_122025-F.jpg"
+        },
+        {
+         "size": "340x500",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_603935-MLA99884206992_122025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-P.jpg"
+        },
+        {
+         "size": "155x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_603935-MLA99884206992_122025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_603935-MLA99884206992_122025-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "1992663049",
+     "rating": 5,
+     "title": null,
+     "comment": "Maravilhosa, minha filha amou.",
+     "reviewDateIso": "2025-04-17",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_863569-MLA83828940603_042025-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_863569-MLA83828940603_042025-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_863569-MLA83828940603_042025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_863569-MLA83828940603_042025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_863569-MLA83828940603_042025-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_941875-MLA83536179416_042025-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_941875-MLA83536179416_042025-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_941875-MLA83536179416_042025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_941875-MLA83536179416_042025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_941875-MLA83536179416_042025-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "3277014474",
+     "rating": 5,
+     "title": null,
+     "comment": "Ótimo custo benefício.",
+     "reviewDateIso": "2026-11-11",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_870977-MLA121262241767_112026-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_870977-MLA121262241767_112026-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_870977-MLA121262241767_112026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_870977-MLA121262241767_112026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_870977-MLA121262241767_112026-B.jpg"
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_873476-MLA121263576471_112026-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_873476-MLA121263576471_112026-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_873476-MLA121263576471_112026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_873476-MLA121263576471_112026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_873476-MLA121263576471_112026-B.jpg"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "item_id": "MLB3462130407",
+  "review_status": 200,
+  "notFound": null,
+  "review": {
+   "hasNextPage": false,
+   "totalReviews": null,
+   "reviews": [
+    {
+     "reviewId": "3322325366",
+     "rating": 5,
+     "title": null,
+     "comment": "Perfeita.",
+     "reviewDateIso": "2026-11-28",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "video",
+       "url": null,
+       "variations": []
+      },
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_959414-MLA122662003355_112026-F.jpg",
+       "variations": [
+        {
+         "size": "675x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_959414-MLA122662003355_112026-F.jpg"
+        },
+        {
+         "size": "282x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_959414-MLA122662003355_112026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-P.jpg"
+        },
+        {
+         "size": "129x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_959414-MLA122662003355_112026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_959414-MLA122662003355_112026-B.jpg"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "item_id": "MLB4223306882",
+  "review_status": 200,
+  "notFound": null,
+  "review": {
+   "hasNextPage": true,
+   "totalReviews": null,
+   "reviews": [
+    {
+     "reviewId": "2574695172",
+     "rating": 5,
+     "title": null,
+     "comment": "Gostei. Testei e achei boa. O balance real da minha veio quase 28cm. O tratamento que não achei bem feito.",
+     "reviewDateIso": "2025-12-03",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_621089-MLA100268457743_122025-F.jpg",
+       "variations": [
+        {
+         "size": "595x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_621089-MLA100268457743_122025-F.jpg"
+        },
+        {
+         "size": "248x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_621089-MLA100268457743_122025-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-P.jpg"
+        },
+        {
+         "size": "114x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_621089-MLA100268457743_122025-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_621089-MLA100268457743_122025-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "3157987151",
+     "rating": 5,
+     "title": null,
+     "comment": "Leve e muito boa. Apenas o tratamento que veio bem pouco.",
+     "reviewDateIso": "2026-10-01",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_857875-MLA118559736763_102026-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_857875-MLA118559736763_102026-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_857875-MLA118559736763_102026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_857875-MLA118559736763_102026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_857875-MLA118559736763_102026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "2893650256",
+     "rating": 5,
+     "title": null,
+     "comment": "Chegou no prazo ainda não testei.",
+     "reviewDateIso": "2026-05-07",
+     "helpfulCount": 0,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_914704-MLA110409633022_052026-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_914704-MLA110409633022_052026-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_914704-MLA110409633022_052026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_914704-MLA110409633022_052026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_914704-MLA110409633022_052026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "2706294370",
+     "rating": 5,
+     "title": null,
+     "comment": "Agora é só testar.",
+     "reviewDateIso": "2026-01-25",
+     "helpfulCount": 1,
+     "media": [
+      {
+       "type": "photo",
+       "url": "https://http2.mlstatic.com/D_NQ_NP_878152-MLA105815459869_012026-F.jpg",
+       "variations": [
+        {
+         "size": "900x1200",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_878152-MLA105815459869_012026-F.jpg"
+        },
+        {
+         "size": "375x501",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_878152-MLA105815459869_012026-O.jpg"
+        },
+        {
+         "size": "400x400",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-C.jpg"
+        },
+        {
+         "size": "320x320",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-V.jpg"
+        },
+        {
+         "size": "280x280",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-E.jpg"
+        },
+        {
+         "size": "250x250",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-P.jpg"
+        },
+        {
+         "size": "171x228",
+         "url": "https://http2.mlstatic.com/D_NQ_NP_878152-MLA105815459869_012026-A.jpg"
+        },
+        {
+         "size": "210x210",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-Y.jpg"
+        },
+        {
+         "size": "200x200",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-N.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-T.jpg"
+        },
+        {
+         "size": "160x160",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-Z.jpg"
+        },
+        {
+         "size": "120x120",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-G.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-I.jpg"
+        },
+        {
+         "size": "90x90",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-S.jpg"
+        },
+        {
+         "size": "70x70",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-R.jpg"
+        },
+        {
+         "size": "40x40",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-M.jpg"
+        },
+        {
+         "size": "800x800",
+         "url": "https://http2.mlstatic.com/D_Q_NP_878152-MLA105815459869_012026-B.jpg"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "reviewId": "3234654248",
+     "rating": 5,
+     "title": null,
+     "comment": "A raquete é excelente, leve e muito, muito bonita ao vivo. Comprei para a minha esposa, que ficou satisfeita.",
+     "reviewDateIso": "2026-10-24",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "3051814991",
+     "rating": 5,
+     "title": null,
+     "comment": "Boa raquete, tanto para quem está iniciando, quando para avançado.",
+     "reviewDateIso": "2026-08-09",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "2427066801",
+     "rating": 5,
+     "title": null,
+     "comment": "Igual a foto, testei apenas uma vez e gostei bastante.",
+     "reviewDateIso": "2025-10-17",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "2405338783",
+     "rating": 5,
+     "title": null,
+     "comment": "Material de qualidafe, gramatura e empunhadura perfeita! recomendo!.",
+     "reviewDateIso": "2025-10-09",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "2831889588",
+     "rating": 5,
+     "title": null,
+     "comment": "Produto q super recomendo entrega no prazo 🙂.",
+     "reviewDateIso": "2026-04-03",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "2040887746",
+     "rating": 5,
+     "title": null,
+     "comment": "Excelente qualidade, muito leve e confortavel! recomendo.",
+     "reviewDateIso": "2025-05-10",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "3226416878",
+     "rating": 5,
+     "title": null,
+     "comment": "Boa raquete, produto de excelente qualidade.",
+     "reviewDateIso": "2026-10-21",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "2967615273",
+     "rating": 5,
+     "title": null,
+     "comment": "Leve melhor doque eu esperava 💖.",
+     "reviewDateIso": "2026-06-21",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "2724804745",
+     "rating": 5,
+     "title": null,
+     "comment": "Maravilhoso ,levinha e bonita 😍.",
+     "reviewDateIso": "2026-02-08",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "2663773598",
+     "rating": 4,
+     "title": null,
+     "comment": "Raquete um pouco pesada.",
+     "reviewDateIso": "2026-01-06",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "2796803499",
+     "rating": 5,
+     "title": null,
+     "comment": "Dentro das expectativas.",
+     "reviewDateIso": "2026-03-19",
+     "helpfulCount": 0,
+     "media": []
+    }
+   ]
+  }
+ },
+ {
+  "item_id": "MLB5091301850",
+  "review_status": 502,
+  "notFound": null,
+  "review": null
+ },
+ {
+  "item_id": "MLB6831121750",
+  "review_status": 200,
+  "notFound": null,
+  "review": {
+   "hasNextPage": false,
+   "totalReviews": null,
+   "reviews": [
+    {
+     "reviewId": "3174198738",
+     "rating": 5,
+     "title": null,
+     "comment": "Linda, material excelente, veio perfeita, muito espaçosa. Vale o investimento, marca está de parabéns pela estética e escolha dos materiais.",
+     "reviewDateIso": "2026-10-02",
+     "helpfulCount": 1,
+     "media": []
+    },
+    {
+     "reviewId": "3288655608",
+     "rating": 5,
+     "title": null,
+     "comment": "Linda! bem dividida.",
+     "reviewDateIso": "2026-11-15",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "3304787502",
+     "rating": 5,
+     "title": null,
+     "comment": "Linda maravilhosa.",
+     "reviewDateIso": "2026-11-21",
+     "helpfulCount": 0,
+     "media": []
+    },
+    {
+     "reviewId": "3320331987",
+     "rating": 5,
+     "title": null,
+     "comment": "Top.",
+     "reviewDateIso": "2026-12-02",
+     "helpfulCount": 0,
+     "media": []
+    }
+   ]
+  }
+ },
+ {
+  "item_id": "MLB3946897049",
+  "review_status": 200,
+  "notFound": null,
+  "review": {
+   "hasNextPage": false,
+   "totalReviews": null,
+   "reviews": []
+  }
+ }
+]

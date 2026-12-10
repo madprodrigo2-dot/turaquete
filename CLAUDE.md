@@ -170,6 +170,7 @@ raquete não publicada (a URL dá 404).
 | `npm run motor:recalc` | Recalcular scores de todas as raquetes publicadas após mudança de specs |
 | `npx tsx scripts/revalidate.ts <slug...>` (ou `--todas`, `--marcas`, `--catalogo`) | **Depois de editar dados direto no banco** (textos, notas, preço): força a atualização das páginas em produção (ISR de 1h + cache do catálogo). Sem isto a ficha antiga pode aparecer por até 1h. Imprime só contagens |
 | `npx tsx scripts/check-nivel-textos.ts [slug]` | Após alta de raquete ou editar `summary`/`perfil_resumo`: acusa texto que recomenda um nível que o motor marca como "fora" (só lê; sai com 1 se achar) |
+| `npx tsx scripts/achadinhos-reviews-sync.ts [limite=5]` | Atualiza à mão as opiniões do ML dos achadinhos (o cron já faz, máx. 40/corrida, refresco de 15 dias). 1 crédito GeckoAPI por anúncio; imprime só contagens |
 | `npx tsx scripts/check-textos-notas.ts [slug] [--min=2] [--json=arq]` | Após alta de raquete ou editar textos: compara afirmações de `summary`/`perfil_resumo` (superlativos, "alto/baixo", "raquete de X", números) com as 7 notas reais do motor. Heurístico (há falsos positivos): serve para priorizar revisão humana; só lê |
 
 ---

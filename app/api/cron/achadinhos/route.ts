@@ -4,7 +4,8 @@ import { buscarCandidatos } from '@/lib/achadinhos'
 import { analisarFotosDosCandidatos } from '@/lib/achadinhos-imagens'
 import { verificarFichas } from '@/lib/achadinhos-ficha'
 import { criarMatcherMarcas, passaFiltroMarca } from '@/lib/achadinhos-marcas'
-import { getAchadinhosTop } from '@/lib/achadinhos-home'
+import { getAchadinhosTop, atendeCriterioBase } from '@/lib/achadinhos-home'
+import { atualizarReviews, type ResumoReviews } from '@/lib/achadinhos-reviews'
 import { sendTelegram } from '@/lib/telegram'
 
 // Busca no Mercado Livre (GeckoAPI, tipo plp) os achadinhos de beach tennis (raquetes, overgrips, bolas, raqueteiras)
@@ -12,6 +13,8 @@ import { sendTelegram } from '@/lib/telegram'
 // Custo: 1 crédito GeckoAPI por página (48 itens); PAGINAS = 8 => 8 créditos por execução (~60 s com a pausa de 1,2 s).
 // Agendado 2x/dia em vercel.json (08:30 UTC = 05:30 BRT e 21:00 UTC = 18:00 BRT; duas entradas, cada uma 1x/dia, compatível com o Hobby).
 // Custo por corrida: 8 créditos (páginas) + 0 a 25 (fichas novas de marcas não confiáveis, só anúncios ainda não verificados): ~8-10 no dia a dia, teto 33.
+// + opiniões do ML (lib/achadinhos-reviews.ts): 1 crédito por achadinho exibível (desconto >= 30%) sem opiniões ou com mais de
+//   15 dias (erro: 1 dia), máx. 40 por corrida (~500-700 créditos/mês). Não começa consulta nova depois de t0 + 250 s.
 // Telegram (mesmo padrão do sync-precos): resumo curto após cada corrida e alerta imediato se a corrida falhar ou se
 // sobrarem menos de 4 achadinhos elegíveis (com menos que isso a seção da home some).
 // ?dry=true  => só devolve os candidatos, não grava nem avisa.   ?paginas=N => sobrescreve o nº de páginas (1 a 10).
@@ -19,6 +22,8 @@ export const maxDuration = 300
 
 const PAGINAS = 8   // 8 páginas x 48 itens = 8 créditos GeckoAPI por execução (alimenta o carrossel e a página /achadinhos)
 const MINIMO_PARA_EXIBIR = 4   // igual ao de lib/achadinhos-home.ts
+const REVIEWS_POR_CORRIDA = 40
+const REVIEWS_ATE_MS = 250_000   // de maxDuration 300 s: sobra para gravar, montar o top e mandar o Telegram
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -150,6 +155,16 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
     desativados = off?.length ?? 0
   }
 
+  // Opiniões do ML dos achadinhos exibíveis (ativos e com desconto >= 30%) que precisam de refresco. Se falhar, não derruba a corrida.
+  let reviews: ResumoReviews | null = null
+  try {
+    const { data: exib } = await sb.from('achadinhos').select('item_id, url, discount_pct').eq('ativo', true).gte('last_seen_at', inicio)
+    const alvo = (exib ?? []).map(e => ({ item_id: e.item_id as string, url: e.url as string, discount_pct: Number(e.discount_pct) })).filter(atendeCriterioBase)
+    reviews = await atualizarReviews(sb, alvo, geckoKey, { limite: REVIEWS_POR_CORRIDA, pausaMs: 1200, hasta: t0 + REVIEWS_ATE_MS })
+  } catch (e) {
+    console.error('[achadinhos] reviews falhou:', e instanceof Error ? e.message : String(e))
+  }
+
   // Quantos entram no carrossel da home (sem o que já está no catálogo, máx. 2 por marca, top 20).
   const top = await getAchadinhosTop()
   const elegiveis = top.length
@@ -163,6 +178,7 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
       : `✅ <b>Achadinhos — ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' })}</b>`
   const linhasMsg = [cab, '']
   linhasMsg.push(`🔎 ${r.candidatos.length} candidatos (${r.vistos} anúncios vistos em ${r.paginas}/${paginas} páginas) · 💳 ${r.creditos} créditos`)
+  linhasMsg.push(!reviews ? '⚠️ opiniões do ML: a etapa falhou nesta corrida' : reviews.erroGravar ? `⚠️ opiniões do ML: erro na tabela achadinho_reviews (${esc(reviews.erroGravar.slice(0, 120))})` : `⭐ opiniões do ML: ${reviews.consultados} consultadas (${reviews.ok} ok, ${reviews.vazio} sem opiniões, ${reviews.erro} erro) · 💳 ${reviews.creditos} créditos${reviews.pendentes ? ` · ${reviews.pendentes} para a próxima` : ''}`)
   linhasMsg.push(`🏆 ${elegiveis} no carrossel da home${sumiu ? ` (mínimo ${MINIMO_PARA_EXIBIR})` : ''}`)
   linhasMsg.push(`📦 ${gravados} gravados · ${desativados} desativados`)
   if (top[0]) linhasMsg.push(`Maior desconto: −${top[0].discount_pct}% ${esc(top[0].name.slice(0, 60))}`)
@@ -172,5 +188,5 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   if (r.erros.length) linhasMsg.push('', `Erros: ${esc(r.erros.join(' | '))}`)
   await avisar(linhasMsg)
 
-  return NextResponse.json({ ...resumo, gravados, desativados, elegiveis })
+  return NextResponse.json({ ...resumo, gravados, desativados, elegiveis, reviews })
 }

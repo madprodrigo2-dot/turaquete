@@ -6,6 +6,7 @@
 import { getSupabaseAdmin } from './supabase'
 import { montarRanking, type CatalogoRaquete } from './achadinhos-ranking'
 import type { AchadinhoCategoria } from './achadinhos'
+import type { ReviewCard } from './achadinhos-reviews'
 
 export interface AchadinhoCard {
   item_id: string
@@ -22,6 +23,11 @@ export interface AchadinhoCard {
   free_shipping: boolean
   is_full: boolean
   seller_name: string | null   // usado para detectar anúncios parecidos (regra C)
+  // Opiniões no Mercado Livre: nota da busca do ML (achadinhos.rating) + até 5 opiniões guardadas em achadinho_reviews.
+  rating: number | null
+  n_reviews: number            // opiniões lidas (página 0 do ML, até 15); 0 = sem linha ou sem opiniões
+  has_more: boolean            // o ML tem mais páginas: a tela mostra "15+"
+  reviews: ReviewCard[]
 }
 
 const TOP = 20
@@ -60,6 +66,13 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
     const cands = base.map(r => ({ ...r, price: Number(r.price), regular_price: Number(r.regular_price), rating: r.rating == null ? null : Number(r.rating) }))
     const { ranking } = montarRanking(cands as never, catalogo, marcas, { top, porMarca, colapsarSimilares })
     const porId = new Map(rows.map(r => [r.item_id as string, r]))
+    // Opiniões: lidas só para os do ranking. Se a tabela falhar (ou não existir), os cartões saem sem opiniões.
+    const opinioes = new Map<string, { n_reviews: number; has_more: boolean; reviews: ReviewCard[] }>()
+    const idsRanking = ranking.map(c => c.item_id)
+    for (let i = 0; i < idsRanking.length; i += 200) {
+      const { data: rv } = await sb.from('achadinho_reviews').select('item_id, n_reviews, has_more, reviews').in('item_id', idsRanking.slice(i, i + 200))
+      for (const x of rv ?? []) opinioes.set(x.item_id as string, { n_reviews: Number(x.n_reviews) || 0, has_more: x.has_more === true, reviews: Array.isArray(x.reviews) ? x.reviews as ReviewCard[] : [] })
+    }
     return ranking.map(c => ({
       item_id: c.item_id,
       categoria: c.categoria,
@@ -75,6 +88,10 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
       free_shipping: c.free_shipping === true,
       is_full: c.is_full === true,
       seller_name: c.seller_name ?? null,
+      rating: porId.get(c.item_id)?.rating == null ? null : Number(porId.get(c.item_id)?.rating),
+      n_reviews: opinioes.get(c.item_id)?.n_reviews ?? 0,
+      has_more: opinioes.get(c.item_id)?.has_more ?? false,
+      reviews: opinioes.get(c.item_id)?.reviews ?? [],
     }))
   } catch {
     return []
