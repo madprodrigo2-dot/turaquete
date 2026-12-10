@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { sendGAEvent } from '@next/third-parties/google'
 import type { AchadinhoCard } from '@/lib/achadinhos-home'
 
@@ -32,11 +32,18 @@ function Estrelas({ valor, className = '' }: { valor: number; className?: string
 }
 
 // Opiniões de compradores (achadinho_reviews). Copy: sempre "no Mercado Livre" junto da nota; não editamos nem escolhemos pela nota.
-function Opinioes({ it, origem }: { it: AchadinhoCard; origem: 'home' | 'lista' }) {
+// `children` (o bloco de preço) vai logo abaixo da linha da nota e ANTES da citação/botão: assim o cartão sem
+// citação não fica com um buraco entre a nota e o preço quando o carrossel iguala as alturas (h-full).
+function Opinioes({ it, origem, children }: { it: AchadinhoCard; origem: 'home' | 'lista'; children: ReactNode }) {
   const dlg = useRef<HTMLDialogElement>(null)
   const tituloId = `opinioes-${it.item_id}`
   if (it.rating == null) {
-    return <p className="text-[10px] lg:text-[11px] text-tinta/35 leading-snug">Ainda sem opiniões no Mercado Livre</p>
+    return (
+      <>
+        <p className="text-[10px] lg:text-[11px] text-tinta/35 leading-snug">Ainda sem opiniões no Mercado Livre</p>
+        {children}
+      </>
+    )
   }
   const qtd = it.n_reviews > 0 ? `${it.n_reviews}${it.has_more ? '+' : ''} ${it.n_reviews === 1 && !it.has_more ? 'opinião' : 'opiniões'} no Mercado Livre` : 'no Mercado Livre'
   const destaque = it.reviews.find(r => r.comment)?.comment
@@ -45,26 +52,31 @@ function Opinioes({ it, origem }: { it: AchadinhoCard; origem: 'home' | 'lista' 
     dlg.current?.showModal()
   }
   return (
-    <div className="flex flex-col gap-1.5">
+    <>
       <p className="flex flex-wrap items-center gap-x-1 text-[10px] lg:text-[11px] text-tinta/60 leading-snug">
         <Estrelas valor={it.rating} className="text-[11px] lg:text-xs" />
         <span className="sr-only">Nota</span>
         <span className="font-semibold text-tinta/80">{nota(it.rating)}</span>
         <span className="sr-only">de 5</span>
-        {/* no cartão estreito (grade de 2 colunas do mobile) a quantidade quebra para a linha de baixo: sem o "·" solto no início */}
-        <span><span className="hidden sm:inline">· </span>{qtd}</span>
+        {/* no cartão estreito (grade de 2 colunas do mobile) a quantidade quebra para a linha de baixo: sem o "·" solto no início.
+            Com opiniões, a própria quantidade abre o modal (sem linha extra de botão: menos sobra nos cartões vizinhos do carrossel). */}
+        <span><span className="hidden sm:inline">· </span>{it.reviews.length > 0 ? (
+          <button type="button" onClick={abrir} aria-haspopup="dialog"
+            className="font-semibold text-aqua underline decoration-aqua/40 underline-offset-2 hover:decoration-aqua text-left">
+            {qtd}
+          </button>
+        ) : qtd}</span>
       </p>
+      {children}
       {destaque && (
         <p className="text-[10px] lg:text-[11px] text-tinta/70 italic leading-snug bg-aqua-light border border-aqua/15 rounded-lg px-2 py-1.5">
           {/* o clamp fica no span interno: no <p> com padding a 3ª linha aparecia cortada no padding */}
-          <span className="line-clamp-2">“{destaque}”</span>
+          {/* home: 1 linha (o carrossel iguala as alturas; a sobra dos vizinhos fica menor) */}
+          <span className={origem === 'home' ? 'line-clamp-1' : 'line-clamp-2'}>“{destaque}”</span>
         </p>
       )}
       {it.reviews.length > 0 && (
         <>
-          <button type="button" onClick={abrir} className="self-start text-[10px] lg:text-[11px] font-semibold text-aqua hover:underline leading-none py-0.5">
-            Ver opiniões ({it.reviews.length})
-          </button>
           <dialog ref={dlg} aria-labelledby={tituloId}
             onClick={e => { if (e.target === e.currentTarget) dlg.current?.close() }}
             className="m-auto w-[min(92vw,28rem)] max-h-[85vh] rounded-2xl p-0 bg-white text-tinta shadow-xl backdrop:bg-tinta/40">
@@ -103,7 +115,7 @@ function Opinioes({ it, origem }: { it: AchadinhoCard; origem: 'home' | 'lista' 
           </dialog>
         </>
       )}
-    </div>
+    </>
   )
 }
 
@@ -128,8 +140,8 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
         <a href={href} target="_blank" rel="noopener noreferrer sponsored" className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
           {it.name}
         </a>
-        <Opinioes it={it} origem={origem} />
-        <div className="mt-auto flex flex-col gap-1">
+        <Opinioes it={it} origem={origem}>
+        <div className="flex flex-col gap-1 mt-1">
           <p className="font-heading text-coral font-bold text-xl lg:text-2xl leading-none">{brl(it.price)}</p>
           <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 lg:gap-x-2 text-xs lg:text-sm text-tinta/50">
             <s>{brl(it.regular_price)}</s>
@@ -141,8 +153,10 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
             preço no Mercado Livre{dia(it.last_seen_at) ? `, visto em ${dia(it.last_seen_at)}` : ''}
           </p>
         </div>
+        </Opinioes>
+        {/* mt-auto só no CTA: a sobra de altura (vizinhos com citação) fica logo acima do botão, não entre nota e preço */}
         <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
-          className="w-full text-center border border-coral/50 text-coral text-xs lg:text-sm font-semibold py-2 lg:py-2.5 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight">
+          className="mt-auto w-full text-center border border-coral/50 text-coral text-xs lg:text-sm font-semibold py-2 lg:py-2.5 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight">
           {/* na grade de 2 colunas do mobile (cartão de ~160px) o texto longo quebrava a seta numa 2ª linha */}
           {origem === 'lista' ? (
             <>
