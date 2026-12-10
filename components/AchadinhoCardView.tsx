@@ -46,7 +46,8 @@ function Opinioes({ it, origem, children }: { it: AchadinhoCard; origem: 'home' 
     )
   }
   const qtd = it.n_reviews > 0 ? `${it.n_reviews}${it.has_more ? '+' : ''} ${it.n_reviews === 1 && !it.has_more ? 'opinião' : 'opiniões'} no Mercado Livre` : 'no Mercado Livre'
-  const destaque = it.reviews.find(r => r.comment)?.comment
+  // home: sem citação. O carrossel iguala as alturas e só alguns cartões tinham citação: sobrava um vão acima do botão nos outros.
+  const destaque = origem === 'lista' ? it.reviews.find(r => r.comment)?.comment : undefined
   const abrir = () => {
     sendGAEvent('event', 'ver_opinioes_achadinho', { item: it.item_id, categoria: it.categoria, origem })
     dlg.current?.showModal()
@@ -71,8 +72,7 @@ function Opinioes({ it, origem, children }: { it: AchadinhoCard; origem: 'home' 
       {destaque && (
         <p className="text-[10px] lg:text-[11px] text-tinta/70 italic leading-snug bg-aqua-light border border-aqua/15 rounded-lg px-2 py-1.5">
           {/* o clamp fica no span interno: no <p> com padding a 3ª linha aparecia cortada no padding */}
-          {/* home: 1 linha (o carrossel iguala as alturas; a sobra dos vizinhos fica menor) */}
-          <span className={origem === 'home' ? 'line-clamp-1' : 'line-clamp-2'}>“{destaque}”</span>
+          <span className="line-clamp-2">“{destaque}”</span>
         </p>
       )}
       {it.reviews.length > 0 && (
@@ -124,8 +124,11 @@ function Opinioes({ it, origem, children }: { it: AchadinhoCard; origem: 'home' 
 export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; origem: 'home' | 'lista' }) {
   const href = `${it.href}?o=${origem}`   // o clique passa por /ir/achadinho/[item_id] (tabela e aviso próprios)
   const clique = () => sendGAEvent('event', 'clique_achadinho', { item: it.item_id, categoria: it.categoria, origem })
+  // `relative` é obrigatório: os `sr-only` (position:absolute) do cartão precisam de um ancestral posicionado DENTRO do
+  // trilho com overflow-x do carrossel. Sem isso eles se ancoravam no wrapper `relative` de fora do trilho, escapavam do
+  // recorte e alargavam a página no mobile (~4000px de largura, faixa branca à direita). v0.4.447
   return (
-    <div className="bg-white rounded-2xl overflow-hidden border border-aqua/20 shadow-arena flex flex-col h-full">
+    <div className="relative bg-white rounded-2xl overflow-hidden border border-aqua/20 shadow-arena flex flex-col h-full">
       <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
         className="block aspect-square bg-white p-3 lg:p-5 relative">
         {it.image_url && (

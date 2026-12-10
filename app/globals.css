@@ -138,6 +138,9 @@ body.chat-active [data-site-footer] {
 html,
 body {
   height: 100%;
+  /* rede de segurança contra rolagem lateral no mobile (algo que vaze de um carrossel não alarga a página).
+     `clip` e não `hidden`: não cria contêiner de rolagem, então não quebra os headers `position: sticky`. */
+  overflow-x: clip;
 }
 
 body {
