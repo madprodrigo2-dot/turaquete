@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { RacketWithInsights } from '@/lib/recommend'
 import { POPULAR_PAIRS } from '@/lib/popular-pairs'
+import { racketMatchesQuery, athletesFromSpecs } from '@/lib/racketSearch'
 import RacketImageTile from './RacketImageTile'
 import { ArrowRight } from '@phosphor-icons/react'
 
@@ -30,12 +31,14 @@ export default function ComparePicker({ rackets, initialSlotA, initialSlotB, pop
   const isEmpty = !slotA && !slotB
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return rackets
-    return rackets.filter(r =>
-      r.name.toLowerCase().includes(q) ||
-      (r.brands?.name ?? '').toLowerCase().includes(q)
-    )
+    if (!query.trim()) return rackets
+    return rackets.filter(r => racketMatchesQuery({
+      name: r.name,
+      brand: r.brands?.name,
+      nome_base: r.nome_base,
+      model_year: r.model_year,
+      atletas: athletesFromSpecs(r.specs_extra),
+    }, query))
   }, [rackets, query])
 
   function selectRacket(r: RacketWithInsights) {
@@ -251,7 +254,7 @@ export default function ComparePicker({ rackets, initialSlotA, initialSlotB, pop
         </p>
         <input
           type="search"
-          placeholder="Buscar por nome ou marca..."
+          placeholder="Buscar por nome, marca ou atleta..."
           value={query}
           onChange={e => setQuery(e.target.value)}
           className="w-full border border-aqua/30 rounded-xl px-4 py-3 text-sm text-tinta placeholder-tinta/30 bg-white focus:outline-none focus:ring-2 focus:ring-aqua/30"

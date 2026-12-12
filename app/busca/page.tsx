@@ -7,7 +7,7 @@ export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Buscar Raquetes de Beach Tennis',
-  description: 'Encontre raquetes de beach tennis pelo nome ou marca. Busca em todo o catálogo Turaquete.',
+  description: 'Encontre raquetes de beach tennis pelo nome, marca ou atleta. Busca em todo o catálogo Turaquete.',
   robots: { index: false, follow: false },
 }
 
@@ -29,7 +29,7 @@ export default async function BuscaPage({
         </svg>
       }
       title="Buscar raquetes"
-      subtitle="Encontre pelo nome do modelo ou marca"
+      subtitle="Encontre pelo nome do modelo, marca ou atleta"
       rackets={rackets}
       defaultSort="menor-preco"
       showPrecoFilter={false}

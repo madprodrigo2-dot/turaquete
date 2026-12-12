@@ -5,10 +5,16 @@ import { useRouter } from 'next/navigation'
 import NaoAcheiWidget from './NaoAcheiWidget'
 import { MagnifyingGlass, X } from '@phosphor-icons/react'
 
-type Item = { name: string; slug: string; brand: string | null; price: number | null }
+import { racketMatchesQuery, matchedAthlete } from '@/lib/racketSearch'
 
-function normalize(s: string) {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+type Item = {
+  name: string
+  slug: string
+  brand: string | null
+  price: number | null
+  nome_base?: string | null
+  model_year?: number | null
+  atletas?: string[]
 }
 
 function trackSearch(term: string) {
@@ -38,9 +44,8 @@ export default function SearchBar() {
   }, [])
 
   const results = query.trim().length === 0 ? [] : (() => {
-    const q = normalize(query.trim())
     return items
-      .filter(r => normalize(r.name).includes(q) || normalize(r.brand ?? '').includes(q))
+      .filter(r => racketMatchesQuery(r, query))
       .slice(0, MAX_RESULTS)
   })()
 
@@ -121,7 +126,7 @@ export default function SearchBar() {
           onFocus={() => { if (results.length > 0 || query.trim().length >= 2) setOpen(true) }}
           onKeyDown={onKey}
           placeholder="Buscar raquete..."
-          aria-label="Buscar raquete por nome ou marca"
+          aria-label="Buscar raquete por nome, marca ou atleta"
           aria-expanded={open}
           aria-autocomplete="list"
           role="combobox"
@@ -167,7 +172,11 @@ export default function SearchBar() {
                 >
                   <div className="flex flex-col min-w-0">
                     <span className="text-sm font-medium text-tinta leading-snug truncate">{r.name}</span>
-                    {r.brand && <span className="text-xs text-tinta/40 leading-snug">{r.brand}</span>}
+                    {(() => {
+                      const atleta = matchedAthlete(r, query)
+                      const sub = [r.brand, atleta && `Raquete de ${atleta}`].filter(Boolean).join(' · ')
+                      return sub ? <span className="text-xs text-tinta/40 leading-snug truncate">{sub}</span> : null
+                    })()}
                   </div>
                   {r.price && (
                     <span className="text-xs font-semibold text-coral shrink-0">{formatPrice(r.price)}</span>

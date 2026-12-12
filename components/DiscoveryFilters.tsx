@@ -9,11 +9,8 @@ import NaoAcheiWidget from './NaoAcheiWidget'
 import { PRECO_BUCKETS } from '@/lib/agent/preco-buckets'
 import CatalogFilterControls from './CatalogFilterControls'
 import { applyCatalogFilters, hasCatalogFilter, EMPTY_CATALOG_FILTERS, type CatalogFilterState } from '@/lib/catalogFilters'
+import { racketMatchesQuery, athletesFromSpecs } from '@/lib/racketSearch'
 import { parseCatalogParams, parseFaixa, parseOrdem, catalogToParams, replaceUrlParams, SORT_KEYS, type ParamsLike } from '@/lib/urlFilters'
-
-function normalize(s: string) {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-}
 
 export type SortKey =
   | 'lancamentos' | 'menor-preco' | 'maior-preco'
@@ -96,13 +93,13 @@ function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showText
     let out = [...rackets]
 
     if (showTextSearch && query.trim()) {
-      const q = normalize(query.trim())
-      out = out.filter(r =>
-        normalize(r.name).includes(q) ||
-        normalize(r.brands?.name ?? '').includes(q) ||
-        normalize(r.nome_base ?? '').includes(q) ||
-        (r.nome_base && r.model_year ? normalize(`${r.nome_base} ${r.model_year}`).includes(q) : false)
-      )
+      out = out.filter(r => racketMatchesQuery({
+        name: r.name,
+        brand: r.brands?.name,
+        nome_base: r.nome_base,
+        model_year: r.model_year,
+        atletas: athletesFromSpecs(r.specs_extra),
+      }, query))
     }
 
     if (showPrecoFilter && precoKey !== 'todas') {
@@ -166,9 +163,9 @@ function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showText
               type="search"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              placeholder="Buscar por nome ou marca..."
+              placeholder="Buscar por nome, marca ou atleta..."
               autoFocus={autoFocusSearch}
-              aria-label="Buscar raquete por nome ou marca"
+              aria-label="Buscar raquete por nome, marca ou atleta"
               className="w-full pl-9 pr-4 py-2.5 text-sm border border-tinta/15 rounded-xl bg-white text-tinta placeholder:text-tinta/35 focus:outline-none focus:ring-2 focus:ring-aqua/40 focus:border-aqua transition-colors"
             />
             {query && (
@@ -287,7 +284,7 @@ function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showText
           {showTextSearch && query.trim() ? (
             <>
               <p className="text-tinta/50 text-sm">Nenhuma raquete encontrada para &ldquo;{query.trim()}&rdquo;.</p>
-              <p className="text-tinta/40 text-xs">Tente outro nome ou marca.</p>
+              <p className="text-tinta/40 text-xs">Tente outro nome, marca ou atleta.</p>
             </>
           ) : (
             <>
