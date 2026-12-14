@@ -167,6 +167,6 @@ describe('validador: números do nome do produto', () => {
       opinioes_ml_mais: false, preco_no_terco_mais_barato: false, loja_oficial: true, envio_full: true,
     }
     expect(validarBlurb('Bolas Stage 2 com nota 4,9 no Mercado Livre e 15 opiniões, de loja oficial.', f, []).ok).toBe(true)
-    expect(validarBlurb('Bolas Stage 3 com nota 4,9 no Mercado Livre e 15 opiniões, de loja oficial.', f, []).ok).toBe(false)
+    expect(validarBlurb('Bolas Stage 7 com nota 4,9 no Mercado Livre e 15 opiniões, de loja oficial.', f, []).ok).toBe(false)
   })
 })
