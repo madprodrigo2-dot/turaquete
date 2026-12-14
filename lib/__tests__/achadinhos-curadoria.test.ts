@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest'
 import {
-  motivoCorte, descontoCrivel, pontuar, montarVitrine, mediana, noTercoMaisBarato, CUPOS, FOLGA_HISTERESE,
+  motivoCorte, descontoCrivel, pontuar, montarVitrine, mediana, noTercoMaisBarato, CUPOS, FOLGA_HISTERESE, POR_MARCA,
   type ItemCuradoria,
 } from '../achadinhos-curadoria'
 import { tituloCurto, palavrasNovas } from '../achadinhos-titulo'
@@ -15,19 +15,29 @@ const item = (o: Partial<ItemCuradoria> = {}): ItemCuradoria => ({
 })
 
 describe('filtros da vitrine', () => {
-  test('raquete, inativo e visto uma vez só ficam fora', () => {
+  test('raquete, inativo e visto uma vez só ficam fora (loja oficial: uma vez basta)', () => {
     expect(motivoCorte(item({ categoria: 'raquete' }), 50)).toBe('raquete')
     expect(motivoCorte(item({ ativo: false }), 50)).toBe('inativo')
     expect(motivoCorte(item({ seen_count: 1 }), 50)).toBe('poucas_vezes')
+    expect(motivoCorte(item({ seen_count: 1, is_official_store: true }), 50)).toBeNull()
     expect(motivoCorte(item(), 50)).toBeNull()
   })
-  test('nota: >= 4,3 com 3+ opiniões, ou loja oficial com >= 4,0', () => {
-    expect(motivoCorte(item({ rating: 4.2, avg_rating: 4.2 }), 50)).toBe('nota')
-    expect(motivoCorte(item({ n_reviews: 2 }), 50)).toBe('nota')
-    expect(motivoCorte(item({ rating: 4.1, is_official_store: true, n_reviews: 0 }), 50)).toBeNull()
+  test('com opiniões: nota >= 4,0 com 2+ opiniões, ou loja oficial com >= 4,0', () => {
+    expect(motivoCorte(item({ rating: 3.9, avg_rating: 3.9 }), 50)).toBe('nota')
+    expect(motivoCorte(item({ rating: 4.0, n_reviews: 2 }), 50)).toBeNull()
+    expect(motivoCorte(item({ n_reviews: 1 }), 50)).toBe('nota')
+    expect(motivoCorte(item({ n_reviews: 1, is_official_store: true }), 50)).toBeNull()
     expect(motivoCorte(item({ rating: 3.9, is_official_store: true }), 50)).toBe('nota')
-    // sem linha de opiniões ainda (o cron consulta primeiro os candidatos à vitrine)
-    expect(motivoCorte(item({ n_reviews: null, avg_rating: null }), 50)).toBe('sem_opinioes')
+  })
+  test('sem opiniões: entra se loja oficial, Full ou no terço mais barato (nota da busca, se houver, >= 4,0)', () => {
+    const sem = { n_reviews: null, avg_rating: null }
+    expect(motivoCorte(item({ ...sem, rating: null }), 50, 30)).toBe('sem_opinioes')
+    expect(motivoCorte(item({ ...sem, rating: null, is_full: true }), 50, 30)).toBeNull()
+    expect(motivoCorte(item({ ...sem, rating: null, is_official_store: true }), 50, 30)).toBeNull()
+    expect(motivoCorte(item({ ...sem, rating: null, price: 25 }), 50, 30)).toBeNull()
+    expect(motivoCorte(item({ ...sem, rating: 3.8, is_full: true }), 50, 30)).toBe('nota')
+    // n_reviews 0 (o ML não tem opiniões) conta como sem opiniões
+    expect(motivoCorte(item({ n_reviews: 0, avg_rating: null, rating: 4.8, is_full: true }), 50, 30)).toBeNull()
     // a nota da busca falta mas a média das opiniões lidas existe
     expect(motivoCorte(item({ rating: null, avg_rating: 4.9 }), 50)).toBeNull()
   })
@@ -42,6 +52,10 @@ describe('filtros da vitrine', () => {
 })
 
 describe('pontuação', () => {
+  test('sem opiniões leva penalidade: fica atrás de um avaliado parecido', () => {
+    expect(pontuar(item({ n_reviews: null, avg_rating: null, is_full: true }), 50).total)
+      .toBeLessThan(pontuar(item({ n_reviews: 5, is_full: true }), 50).total)
+  })
   test('mais opiniões com a mesma nota pesam mais (bayesiana)', () => {
     expect(pontuar(item({ rating: 5, n_reviews: 15 }), 50).nota).toBeGreaterThan(pontuar(item({ rating: 5, n_reviews: 3 }), 50).nota)
   })
@@ -62,21 +76,21 @@ describe('pontuação', () => {
 describe('montarVitrine: cupos, marca e histerese', () => {
   test('cupos por seção e raquetes fora', () => {
     const its = [
-      ...Array.from({ length: 8 }, () => item({ categoria: 'bola' })),
-      ...Array.from({ length: 9 }, () => item({ categoria: 'raqueteira', name: `Raqueteira X${seq}`, price: 300, regular_price: 450 })),
+      ...Array.from({ length: CUPOS.bola + 4 }, () => item({ categoria: 'bola' })),
+      ...Array.from({ length: CUPOS.raqueteira + 3 }, () => item({ categoria: 'raqueteira', name: `Raqueteira X${seq}`, price: 300, regular_price: 450 })),
       item({ categoria: 'raquete' }),
     ]
     const r = montarVitrine(its, [])
     expect(r.porSecao.bola).toBe(CUPOS.bola)
     expect(r.porSecao.raqueteira).toBe(CUPOS.raqueteira)
     expect(r.cortes.raquete).toBe(1)
-    expect(r.vitrine.filter(v => v.secao === 'bola').map(v => v.rank)).toEqual([1, 2, 3, 4])
+    expect(r.vitrine.filter(v => v.secao === 'bola').map(v => v.rank)).toEqual(Array.from({ length: CUPOS.bola }, (_, i) => i + 1))
   })
-  test('máx. 2 por marca na seção', () => {
-    const its = Array.from({ length: 5 }, (_, i) => item({ name: `Kit ${i + 2} Bolas Penalty Modelo${i}`, price: 40 + i * 7 }))
+  test('máx. 3 por marca na seção', () => {
+    const its = Array.from({ length: 6 }, (_, i) => item({ name: `Kit ${i + 2} Bolas Penalty Modelo${i}`, price: 40 + i * 7 }))
     const r = montarVitrine(its, ['Penalty'])
-    expect(r.porSecao.bola).toBe(2)
-    expect(r.cortes.marca).toBe(3)
+    expect(r.porSecao.bola).toBe(POR_MARCA)
+    expect(r.cortes.marca).toBe(6 - POR_MARCA)
   })
   test('parecidos colapsam (mesma foto): fica um', () => {
     const r = montarVitrine([item({ image_url: 'https://img/igual.jpg' }), item({ image_url: 'https://img/igual.jpg', price: 55 })], [])
@@ -84,8 +98,8 @@ describe('montarVitrine: cupos, marca e histerese', () => {
     expect(r.cortes.similar).toBe(1)
   })
   test('histerese: quem já está fica enquanto estiver no top cupo+3; abaixo disso sai', () => {
-    // 4 itens melhores (Full + oficial) e um incumbente pior
-    const melhores = Array.from({ length: 4 }, () => item({ is_full: true, is_official_store: true }))
+    // cupo itens melhores (Full + oficial) e um incumbente pior
+    const melhores = Array.from({ length: CUPOS.bola }, () => item({ is_full: true, is_official_store: true }))
     const incumbente = item({ vitrine_secao: 'bola' })
     const r = montarVitrine([...melhores, incumbente], [])
     expect(r.vitrine.map(v => v.item.item_id)).toContain(incumbente.item_id)

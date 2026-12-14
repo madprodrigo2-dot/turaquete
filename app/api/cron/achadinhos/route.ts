@@ -16,7 +16,7 @@ import { sendTelegram } from '@/lib/telegram'
 // Custo por corrida: 8 créditos (páginas) + 0 a 25 (fichas novas de marcas não confiáveis, só anúncios ainda não verificados): ~8-10 no dia a dia, teto 33.
 // + opiniões do ML (lib/achadinhos-reviews.ts): 1 crédito por achadinho candidato (acessórios de qualquer desconto, primeiro;
 //   raquetes com desconto >= 30%) sem opiniões ou com mais de 15 dias (erro: 1 dia), máx. 40 por corrida. Não começa consulta nova depois de t0 + 225 s.
-// + vitrine curada (lib/achadinhos-vitrine.ts): escolhe 6 raqueteiras, 4 grips e 4 bolas e escreve até 10 frases da Tury
+// + vitrine curada (lib/achadinhos-vitrine.ts): escolhe até 12 raqueteiras, 9 grips e 9 bolas e escreve até 10 frases da Tury
 //   (Claude Haiku, validadas contra os fatos) por corrida. Se falhar, a vitrine anterior fica e o Telegram avisa.
 // Telegram (mesmo padrão do sync-precos): resumo curto após cada corrida e alerta imediato se a corrida falhar ou se
 // sobrarem menos de 4 achadinhos elegíveis (com menos que isso a seção da home some).

@@ -1,10 +1,12 @@
 // Vitrine curada dos achadinhos: o CÓDIGO escolhe o que aparece em /achadinhos e no carrossel da home, sem revisão manual.
 // Puro (sem IO): o cron lê as linhas, chama montarVitrine() e grava vitrine_* (ver lib/achadinhos-vitrine.ts).
 //
-//   1. Filtros (gates): nota boa no ML, visto em 2+ corridas, desconto crível. Raquetes ficam fora (o catálogo cobre).
+//   1. Filtros (gates): nota boa no ML (com opiniões) OU, sem opiniões ainda, loja oficial / Full / preço no terço mais barato
+//      (com nota da busca >= 4,0 se houver); visto em 2+ corridas (loja oficial: 1 basta); desconto crível. Raquetes ficam fora.
+//      Itens sem opiniões levam uma penalidade na pontuação: os com opiniões vêm primeiro.
 //   2. Pontuação: nota ajustada pelo nº de opiniões (bayesiana) + preço vs. mediana REAL da categoria (não vs. a referência
 //      do ML) + confiança (loja oficial, Full) + cliques próprios dos últimos 30 dias.
-//   3. Seções e cupos: 6 raqueteiras, 4 grips/overgrips, 4 bolas; máx. 2 por marca em cada seção; anúncios muito parecidos
+//   3. Seções e cupos: 12 raqueteiras, 9 grips/overgrips, 9 bolas; máx. 3 por marca em cada seção; anúncios muito parecidos
 //      colapsados (fica o mais barato).
 //   4. Histerese: quem já está na vitrine fica enquanto estiver entre os (cupo + 3) primeiros da seção e passar nos filtros.
 //      Assim a vitrine não "pisca" de uma corrida para a outra.
@@ -14,13 +16,14 @@ import type { AchadinhoCategoria } from './achadinhos'
 
 export type SecaoVitrine = 'raqueteira' | 'overgrip' | 'bola'
 export const SECOES: SecaoVitrine[] = ['raqueteira', 'overgrip', 'bola']
-export const CUPOS: Record<SecaoVitrine, number> = { raqueteira: 6, overgrip: 4, bola: 4 }
-export const POR_MARCA = 2
+// 2026-12-14: 6/4/4 e 2 por marca deixavam a vitrine com 14 itens, pouco (pedido do Rodrigo: ~30)
+export const CUPOS: Record<SecaoVitrine, number> = { raqueteira: 12, overgrip: 9, bola: 9 }
+export const POR_MARCA = 3
 export const FOLGA_HISTERESE = 3
 
 // Filtros
-export const NOTA_MIN = 4.3
-export const OPINIOES_MIN = 3
+export const NOTA_MIN = 4.0
+export const OPINIOES_MIN = 2
 export const NOTA_MIN_OFICIAL = 4.0
 export const VISTO_MIN = 2
 export const REF_MAX_VS_MEDIANA = 1.8      // referência > 1,8x a mediana de preço da categoria = referência inflada...
@@ -31,6 +34,7 @@ export const DESCONTO_BADGE_MIN = 30       // a tela só mostra o selo de descon
 export const PESOS = { nota: 0.45, preco: 0.2, confianca: 0.15, cliques: 0.2 }
 export const BAYES_M = 5        // "opiniões fantasmas" com a nota a priori: poucas opiniões puxam para a média
 export const BAYES_PRIOR = 4.5
+export const PENALIDADE_SEM_OPINIOES = 0.25   // sem opiniões lidas: entra (se passar nos filtros), mas atrás dos avaliados
 export const CLIQUES_SATURA = 10
 
 export interface ItemCuradoria {
@@ -96,19 +100,28 @@ export function descontoCrivel(
   return 'ok'
 }
 
-// Primeiro filtro que o item não passa (null = passa em todos).
-export function motivoCorte(it: ItemCuradoria, medianaCat: number | null | undefined): MotivoCorte | null {
+export function semOpinioes(it: Pick<ItemCuradoria, 'n_reviews'>): boolean {
+  return it.n_reviews == null || it.n_reviews === 0
+}
+
+// Primeiro filtro que o item não passa (null = passa em todos). `tercoCat` = preço-limite do terço mais barato da categoria.
+export function motivoCorte(it: ItemCuradoria, medianaCat: number | null | undefined, tercoCat?: number | null): MotivoCorte | null {
   if (it.categoria === 'raquete') return 'raquete'
   if (!it.ativo) return 'inativo'
-  if (it.seen_count < VISTO_MIN) return 'poucas_vezes'
+  if (it.seen_count < VISTO_MIN && !it.is_official_store) return 'poucas_vezes'
   const d = descontoCrivel(it, medianaCat)
   if (d !== 'ok') return d
   const nota = notaDe(it)
-  const n = it.n_reviews ?? 0
-  const boaNota = nota != null && nota >= NOTA_MIN && n >= OPINIOES_MIN
-  const oficial = it.is_official_store && nota != null && nota >= NOTA_MIN_OFICIAL
-  if (boaNota || oficial) return null
-  return it.n_reviews == null && !(nota != null && nota < NOTA_MIN) ? 'sem_opinioes' : 'nota'
+  if (!semOpinioes(it)) {
+    const n = it.n_reviews ?? 0
+    const boaNota = nota != null && nota >= NOTA_MIN && n >= OPINIOES_MIN
+    const oficial = it.is_official_store && nota != null && nota >= NOTA_MIN_OFICIAL
+    return boaNota || oficial ? null : 'nota'
+  }
+  // Sem opiniões lidas: a nota da busca do ML (se houver) precisa ser >= 4,0, e algum sinal de confiança ou de preço.
+  if (nota != null && nota < NOTA_MIN) return 'nota'
+  const barato = tercoCat != null && it.price <= tercoCat
+  return it.is_official_store || it.is_full || barato ? null : 'sem_opinioes'
 }
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x))
@@ -123,6 +136,7 @@ export function pontuar(it: ItemCuradoria, medianaCat: number | null | undefined
   const sConf = (it.is_official_store ? 0.6 : 0) + (it.is_full ? 0.4 : 0)
   const sCliques = clamp01(Math.log1p(Math.max(0, it.cliques30d)) / Math.log1p(CLIQUES_SATURA))
   const total = PESOS.nota * sNota + PESOS.preco * sPreco + PESOS.confianca * sConf + PESOS.cliques * sCliques
+    - (semOpinioes(it) ? PENALIDADE_SEM_OPINIOES : 0)
   return { total: Math.round(total * 10000) / 10000, nota: sNota, preco: sPreco, confianca: sConf, cliques: sCliques }
 }
 
@@ -139,10 +153,11 @@ export interface ResultadoVitrine {
 
 export function montarVitrine(items: ItemCuradoria[], marcas: string[]): ResultadoVitrine {
   const medianas = medianasPorCategoria(items)
+  const tercos = tercosPorCategoria(items)
   const cortes = Object.fromEntries([...MOTIVOS, 'similar', 'marca', 'fora_do_cupo'].map(m => [m, 0])) as ResultadoVitrine['cortes']
   const aprovados = new Map<SecaoVitrine, ItemCuradoria[]>(SECOES.map(s => [s, []]))
   for (const it of items) {
-    const m = motivoCorte(it, medianas[it.categoria])
+    const m = motivoCorte(it, medianas[it.categoria], tercos[it.categoria])
     if (m) { cortes[m]++; continue }
     aprovados.get(it.categoria as SecaoVitrine)!.push(it)
   }
@@ -188,9 +203,22 @@ export function montarVitrine(items: ItemCuradoria[], marcas: string[]): Resulta
   }
 }
 
-// Preço no terço mais barato da categoria (entre os ativos)? Usado como fato para a frase da Tury.
+// Preço-limite do terço mais barato de uma lista de preços (null com menos de 3 preços).
+export function limiteTerco(precos: number[]): number | null {
+  const v = [...precos].sort((a, b) => a - b)
+  return v.length < 3 ? null : v[Math.floor((v.length - 1) / 3)]
+}
+
+export function tercosPorCategoria(items: Array<Pick<ItemCuradoria, 'categoria' | 'price' | 'ativo'>>): Partial<Record<AchadinhoCategoria, number>> {
+  const por = new Map<AchadinhoCategoria, number[]>()
+  for (const it of items) if (it.ativo) { if (!por.has(it.categoria)) por.set(it.categoria, []); por.get(it.categoria)!.push(it.price) }
+  const out: Partial<Record<AchadinhoCategoria, number>> = {}
+  for (const [c, xs] of por) { const t = limiteTerco(xs); if (t != null) out[c] = t }
+  return out
+}
+
+// Preço no terço mais barato da categoria (entre os ativos)? Usado como fato para a frase da Tury e como filtro.
 export function noTercoMaisBarato(price: number, precosCategoria: number[]): boolean {
-  const v = [...precosCategoria].sort((a, b) => a - b)
-  if (v.length < 3) return false
-  return price <= v[Math.floor((v.length - 1) / 3)]
+  const t = limiteTerco(precosCategoria)
+  return t != null && price <= t
 }
