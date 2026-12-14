@@ -7,6 +7,7 @@ import { getSupabaseAdmin } from './supabase'
 import { montarRanking, type CatalogoRaquete } from './achadinhos-ranking'
 import type { AchadinhoCategoria } from './achadinhos'
 import type { ReviewCard } from './achadinhos-reviews'
+import { SECOES, DESCONTO_BADGE_MIN, type SecaoVitrine } from './achadinhos-curadoria'
 
 export interface AchadinhoCard {
   item_id: string
@@ -28,6 +29,16 @@ export interface AchadinhoCard {
   n_reviews: number            // opiniões lidas (página 0 do ML, até 15); 0 = sem linha ou sem opiniões
   has_more: boolean            // o ML tem mais páginas: a tela mostra "15+"
   reviews: ReviewCard[]
+  // Vitrine curada (lib/achadinhos-curadoria.ts): título limpo, frase da Tury e se o desconto passou no filtro de credibilidade.
+  titulo_curto: string | null
+  blurb: string | null
+  secao: SecaoVitrine | null
+  desconto_credivel: boolean    // a tela só mostra preço riscado e selo de % quando true (e >= 30%)
+}
+
+export interface VitrineAchadinhos {
+  secoes: Record<SecaoVitrine, AchadinhoCard[]>
+  total: number
 }
 
 const TOP = 20
@@ -39,10 +50,18 @@ export const DESCONTO_BASE_MIN = 30
 export function atendeCriterioBase(r: { discount_pct: number }): boolean {
   return r.discount_pct >= DESCONTO_BASE_MIN
 }
+// Quem precisa de opiniões do ML: os candidatos à vitrine curada (acessórios, qualquer desconto: a nota é filtro da vitrine,
+// então vêm primeiro) e as raquetes exibíveis do ranking antigo (fallback).
+export function alvoDeReviews(r: { categoria: string; discount_pct: number }): { entra: boolean; prioridade: number } {
+  const vitrine = r.categoria !== 'raquete'
+  return { entra: vitrine || atendeCriterioBase(r), prioridade: vitrine ? 1 : 0 }
+}
 const IDADE_MAXIMA_DIAS = 3        // se o cron parar, dados com mais de 3 dias deixam de aparecer
 
 // Marcas extras (não estão na tabela brands) que aparecem em achadinhos de bolas/overgrips/bolsas.
-const MARCAS_EXTRAS = ['Camewin', 'Wilson', 'Penalty', 'Odissey', 'Yonex', 'Titan', 'Head', 'Emit', 'Xcalante', 'Robin Soderling', 'Ramboo']
+export const MARCAS_EXTRAS = ['Camewin', 'Wilson', 'Penalty', 'Odissey', 'Yonex', 'Titan', 'Head', 'Emit', 'Xcalante', 'Robin Soderling', 'Ramboo',
+  'Zarsia', 'Noene', 'Pro Spin', 'Brasport', 'Pro Balls', 'Wave', 'Babolat', 'Pro Beach',
+  'Alma']   // "Alma" sozinho = Alma Genius em títulos de acessórios ("Raqueteira ... Alma Preto")
 
 type LinhaCatalogo = { name: string; nome_base: string | null; slug: string; affiliate_url: string | null; brands: { name: string } | { name: string }[] | null }
 
@@ -92,13 +111,69 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
       n_reviews: opinioes.get(c.item_id)?.n_reviews ?? 0,
       has_more: opinioes.get(c.item_id)?.has_more ?? false,
       reviews: opinioes.get(c.item_id)?.reviews ?? [],
+      titulo_curto: null,
+      blurb: null,
+      secao: null,
+      desconto_credivel: true,   // comportamento antigo (sem vitrine): sempre mostra o % calculado
     }))
   } catch {
     return []
   }
 }
 
+async function lerOpinioes(sb: ReturnType<typeof getSupabaseAdmin>, ids: string[]) {
+  const opinioes = new Map<string, { n_reviews: number; has_more: boolean; reviews: ReviewCard[] }>()
+  for (let i = 0; i < ids.length; i += 200) {
+    const { data: rv } = await sb.from('achadinho_reviews').select('item_id, n_reviews, has_more, reviews').in('item_id', ids.slice(i, i + 200))
+    for (const x of rv ?? []) opinioes.set(x.item_id as string, { n_reviews: Number(x.n_reviews) || 0, has_more: x.has_more === true, reviews: Array.isArray(x.reviews) ? x.reviews as ReviewCard[] : [] })
+  }
+  return opinioes
+}
+
+// Vitrine curada gravada pelo cron (vitrine_secao/vitrine_rank). Só itens ativos e vistos nos últimos 3 dias.
+export async function getVitrine(): Promise<VitrineAchadinhos> {
+  const vazia: VitrineAchadinhos = { secoes: { raqueteira: [], overgrip: [], bola: [] }, total: 0 }
+  try {
+    const sb = getSupabaseAdmin()
+    const corte = new Date(Date.now() - IDADE_MAXIMA_DIAS * 86_400_000).toISOString()
+    const { data: rows, error } = await sb.from('achadinhos').select('*').not('vitrine_secao', 'is', null).eq('ativo', true)
+      .gte('last_seen_at', corte).order('vitrine_rank', { ascending: true })
+    if (error || !rows?.length) return vazia
+    const opinioes = await lerOpinioes(sb, rows.map(r => r.item_id as string))
+    for (const r of rows) {
+      const secao = r.vitrine_secao as SecaoVitrine
+      if (!SECOES.includes(secao)) continue
+      const op = opinioes.get(r.item_id as string)
+      vazia.secoes[secao].push({
+        item_id: r.item_id, categoria: r.categoria, name: r.name, href: `/ir/achadinho/${r.item_id}`, image_url: r.image_url ?? null,
+        price: Number(r.price), regular_price: Number(r.regular_price), discount_pct: Number(r.discount_pct),
+        last_seen_at: r.last_seen_at ?? '', first_seen_at: r.first_seen_at ?? '', is_official_store: r.is_official_store === true,
+        free_shipping: r.free_shipping === true, is_full: r.is_full === true, seller_name: r.seller_name ?? null,
+        rating: r.rating == null ? null : Number(r.rating), n_reviews: op?.n_reviews ?? 0, has_more: op?.has_more ?? false, reviews: op?.reviews ?? [],
+        titulo_curto: r.titulo_curto ?? null, blurb: r.blurb ?? null, secao,
+        // passou nos filtros da curadoria (inclui o de credibilidade do desconto); o selo só a partir de 30%
+        desconto_credivel: Number(r.discount_pct) >= DESCONTO_BADGE_MIN,
+      })
+      vazia.total++
+    }
+    return vazia
+  } catch {
+    return vazia
+  }
+}
+
+// Carrossel da home: a vitrine intercalada por seção (raqueteira, grip, bola, raqueteira...). Com menos de 4 itens na
+// vitrine, volta ao ranking antigo (maior desconto), para a seção nunca sumir.
+export function intercalarVitrine(v: VitrineAchadinhos): AchadinhoCard[] {
+  const out: AchadinhoCard[] = []
+  const max = Math.max(...SECOES.map(s => v.secoes[s].length))
+  for (let i = 0; i < max; i++) for (const s of SECOES) { const it = v.secoes[s][i]; if (it) out.push(it) }
+  return out
+}
+
 export async function getAchadinhosTop(): Promise<AchadinhoCard[]> {
+  const v = await getVitrine()
+  if (v.total >= MINIMO_PARA_EXIBIR) return intercalarVitrine(v)
   const r = await carregarRanking(TOP, POR_MARCA, true)
   return r.length < MINIMO_PARA_EXIBIR ? [] : r
 }

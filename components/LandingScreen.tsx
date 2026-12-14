@@ -1474,7 +1474,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             <div id="achadinhos" className="flex flex-col gap-3 scroll-mt-20 md:scroll-mt-28">
               <div className="flex flex-col gap-0.5">
                 <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">
-                  Achadinhos de beach tennis <AchadinhosInfo />
+                  Achadinhos de beach tennis <AchadinhosInfo curada={achadinhos.some(a => a.secao)} />
                 </p>
                 <p className="text-tinta/50 text-xs lg:text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>
               </div>

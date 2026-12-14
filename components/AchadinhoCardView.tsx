@@ -47,7 +47,8 @@ function Opinioes({ it, origem, children }: { it: AchadinhoCard; origem: 'home' 
   }
   const qtd = it.n_reviews > 0 ? `${it.n_reviews}${it.has_more ? '+' : ''} ${it.n_reviews === 1 && !it.has_more ? 'opinião' : 'opiniões'} no Mercado Livre` : 'no Mercado Livre'
   // home: sem citação. O carrossel iguala as alturas e só alguns cartões tinham citação: sobrava um vão acima do botão nos outros.
-  const destaque = origem === 'lista' ? it.reviews.find(r => r.comment)?.comment : undefined
+  // No máximo uma citação, só na lista e só de opinião positiva num item bem avaliado (citação negativa num cartão de vitrine confunde).
+  const destaque = origem === 'lista' && it.rating >= 4 ? it.reviews.find(r => r.comment && r.rating >= 4)?.comment : undefined
   const abrir = () => {
     sendGAEvent('event', 'ver_opinioes_achadinho', { item: it.item_id, categoria: it.categoria, origem })
     dlg.current?.showModal()
@@ -141,17 +142,23 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
       </a>
       <div className="p-4 lg:p-5 flex flex-col gap-2 flex-1">
         <a href={href} target="_blank" rel="noopener noreferrer sponsored" className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
-          {it.name}
+          {it.titulo_curto || it.name}
         </a>
+        {it.blurb && (
+          <p className="text-[11px] lg:text-xs text-tinta/70 leading-snug line-clamp-3">{it.blurb}</p>
+        )}
         <Opinioes it={it} origem={origem}>
         <div className="flex flex-col gap-1 mt-1">
           <p className="font-heading text-coral font-bold text-xl lg:text-2xl leading-none">{brl(it.price)}</p>
-          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 lg:gap-x-2 text-xs lg:text-sm text-tinta/50">
-            <s>{brl(it.regular_price)}</s>
-            <span className="text-[10px] lg:text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-coral/10 text-coral leading-none whitespace-nowrap" title="Calculado a partir do preço de referência que o próprio anúncio informa">
-              −{it.discount_pct}% vs. ref.
-            </span>
-          </p>
+          {/* preço riscado e selo só quando o desconto passou no filtro de credibilidade (vitrine) e é de 30% ou mais */}
+          {it.desconto_credivel && it.discount_pct >= 30 && (
+            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 lg:gap-x-2 text-xs lg:text-sm text-tinta/50">
+              <s>{brl(it.regular_price)}</s>
+              <span className="text-[10px] lg:text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-coral/10 text-coral leading-none whitespace-nowrap" title="Calculado a partir do preço de referência que o próprio anúncio informa">
+                −{it.discount_pct}% vs. ref.
+              </span>
+            </p>
+          )}
           <p className="text-[9px] lg:text-[10px] text-tinta/30 leading-snug">
             preço no Mercado Livre{dia(it.last_seen_at) ? `, visto em ${dia(it.last_seen_at)}` : ''}
           </p>

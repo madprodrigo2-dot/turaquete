@@ -1,0 +1,172 @@
+import { describe, test, expect } from 'vitest'
+import {
+  motivoCorte, descontoCrivel, pontuar, montarVitrine, mediana, noTercoMaisBarato, CUPOS, FOLGA_HISTERESE,
+  type ItemCuradoria,
+} from '../achadinhos-curadoria'
+import { tituloCurto, palavrasNovas } from '../achadinhos-titulo'
+import { validarBlurb, hashFatos, type FatosBlurb } from '../achadinhos-blurb'
+
+let seq = 0
+const item = (o: Partial<ItemCuradoria> = {}): ItemCuradoria => ({
+  item_id: `MLB${++seq}`, categoria: 'bola', name: `Kit 3 Bolas Beach Tennis Marca${seq}`, price: 50, regular_price: 80,
+  discount_pct: 38, seller_name: `VENDEDOR${seq}`, is_official_store: false, is_full: false, rating: 4.8, seen_count: 5, ativo: true,
+  image_url: `https://img/${seq}.jpg`, image_hash: null, image_sig: null, n_reviews: 15, avg_rating: 4.8, cliques30d: 0,
+  vitrine_secao: null, ...o,
+})
+
+describe('filtros da vitrine', () => {
+  test('raquete, inativo e visto uma vez só ficam fora', () => {
+    expect(motivoCorte(item({ categoria: 'raquete' }), 50)).toBe('raquete')
+    expect(motivoCorte(item({ ativo: false }), 50)).toBe('inativo')
+    expect(motivoCorte(item({ seen_count: 1 }), 50)).toBe('poucas_vezes')
+    expect(motivoCorte(item(), 50)).toBeNull()
+  })
+  test('nota: >= 4,3 com 3+ opiniões, ou loja oficial com >= 4,0', () => {
+    expect(motivoCorte(item({ rating: 4.2, avg_rating: 4.2 }), 50)).toBe('nota')
+    expect(motivoCorte(item({ n_reviews: 2 }), 50)).toBe('nota')
+    expect(motivoCorte(item({ rating: 4.1, is_official_store: true, n_reviews: 0 }), 50)).toBeNull()
+    expect(motivoCorte(item({ rating: 3.9, is_official_store: true }), 50)).toBe('nota')
+    // sem linha de opiniões ainda (o cron consulta primeiro os candidatos à vitrine)
+    expect(motivoCorte(item({ n_reviews: null, avg_rating: null }), 50)).toBe('sem_opinioes')
+    // a nota da busca falta mas a média das opiniões lidas existe
+    expect(motivoCorte(item({ rating: null, avg_rating: 4.9 }), 50)).toBeNull()
+  })
+  test('desconto crível: > 60% só de loja oficial; referência inflada em item barato cai', () => {
+    expect(descontoCrivel({ price: 37, regular_price: 99.99, discount_pct: 63, is_official_store: false }, 43)).toBe('desconto_alto')
+    expect(descontoCrivel({ price: 24, regular_price: 69.99, discount_pct: 65, is_official_store: true }, 57)).toBe('ok')
+    // referência 2x a mediana num item que custa menos que a mediana
+    expect(descontoCrivel({ price: 40, regular_price: 90, discount_pct: 55, is_official_store: false }, 43)).toBe('desconto_inflado')
+    // mochila premium: referência alta, mas o preço também é alto (item caro de verdade)
+    expect(descontoCrivel({ price: 1163, regular_price: 1999, discount_pct: 42, is_official_store: false }, 439)).toBe('ok')
+  })
+})
+
+describe('pontuação', () => {
+  test('mais opiniões com a mesma nota pesam mais (bayesiana)', () => {
+    expect(pontuar(item({ rating: 5, n_reviews: 15 }), 50).nota).toBeGreaterThan(pontuar(item({ rating: 5, n_reviews: 3 }), 50).nota)
+  })
+  test('preço abaixo da mediana real da categoria, loja oficial, Full e cliques somam', () => {
+    const base = pontuar(item(), 50).total
+    expect(pontuar(item({ price: 25 }), 50).total).toBeGreaterThan(base)
+    expect(pontuar(item({ is_official_store: true, is_full: true }), 50).total).toBeGreaterThan(base)
+    expect(pontuar(item({ cliques30d: 8 }), 50).total).toBeGreaterThan(base)
+  })
+  test('mediana e terço mais barato', () => {
+    expect(mediana([3, 1, 2])).toBe(2)
+    expect(mediana([1, 2, 3, 4])).toBe(2.5)
+    expect(noTercoMaisBarato(10, [10, 20, 30, 40, 50, 60])).toBe(true)
+    expect(noTercoMaisBarato(40, [10, 20, 30, 40, 50, 60])).toBe(false)
+  })
+})
+
+describe('montarVitrine: cupos, marca e histerese', () => {
+  test('cupos por seção e raquetes fora', () => {
+    const its = [
+      ...Array.from({ length: 8 }, () => item({ categoria: 'bola' })),
+      ...Array.from({ length: 9 }, () => item({ categoria: 'raqueteira', name: `Raqueteira X${seq}`, price: 300, regular_price: 450 })),
+      item({ categoria: 'raquete' }),
+    ]
+    const r = montarVitrine(its, [])
+    expect(r.porSecao.bola).toBe(CUPOS.bola)
+    expect(r.porSecao.raqueteira).toBe(CUPOS.raqueteira)
+    expect(r.cortes.raquete).toBe(1)
+    expect(r.vitrine.filter(v => v.secao === 'bola').map(v => v.rank)).toEqual([1, 2, 3, 4])
+  })
+  test('máx. 2 por marca na seção', () => {
+    const its = Array.from({ length: 5 }, (_, i) => item({ name: `Kit ${i + 2} Bolas Penalty Modelo${i}`, price: 40 + i * 7 }))
+    const r = montarVitrine(its, ['Penalty'])
+    expect(r.porSecao.bola).toBe(2)
+    expect(r.cortes.marca).toBe(3)
+  })
+  test('parecidos colapsam (mesma foto): fica um', () => {
+    const r = montarVitrine([item({ image_url: 'https://img/igual.jpg' }), item({ image_url: 'https://img/igual.jpg', price: 55 })], [])
+    expect(r.porSecao.bola).toBe(1)
+    expect(r.cortes.similar).toBe(1)
+  })
+  test('histerese: quem já está fica enquanto estiver no top cupo+3; abaixo disso sai', () => {
+    // 4 itens melhores (Full + oficial) e um incumbente pior
+    const melhores = Array.from({ length: 4 }, () => item({ is_full: true, is_official_store: true }))
+    const incumbente = item({ vitrine_secao: 'bola' })
+    const r = montarVitrine([...melhores, incumbente], [])
+    expect(r.vitrine.map(v => v.item.item_id)).toContain(incumbente.item_id)
+    expect(r.porSecao.bola).toBe(CUPOS.bola)
+    // agora com cupo + 3 itens melhores: o incumbente fica na posição cupo+3 (fora da folga) e sai
+    const muitos = Array.from({ length: CUPOS.bola + FOLGA_HISTERESE }, () => item({ is_full: true, is_official_store: true }))
+    const inc2 = item({ vitrine_secao: 'bola' })
+    const r2 = montarVitrine([...muitos, inc2], [])
+    expect(r2.vitrine.map(v => v.item.item_id)).not.toContain(inc2.item_id)
+    expect(r2.sairam).toContain(inc2.item_id)
+  })
+  test('quem reprova nos filtros sai da vitrine', () => {
+    const inc = item({ vitrine_secao: 'bola', ativo: false })
+    const r = montarVitrine([inc, item()], [])
+    expect(r.sairam).toEqual([inc.item_id])
+    expect(r.entraram.length).toBe(1)
+  })
+})
+
+describe('título curto', () => {
+  const marcas = ['Shark', 'Penalty', 'Wilson', 'Odissey', 'Zarsia', "Heroe's", 'Zand', 'Robin Soderling', 'Alma Genius']
+  const casos: Array<[string, string]> = [
+    ['Kit 5 Un Overgrip Raquete Beach Furado Wilson - Env Imediato', 'Wilson · Overgrip Furado (5 un.)'],
+    ['Kit 3 Bolas De Beach Tennis - Penalty Bolinhas Stage 2 Areia', 'Penalty · Bolas Stage 2 Areia (3 un.)'],
+    ['Bola Estágio 2 Beach Tennis Odissey 60 Unidades Amarelo Laranja', 'Odissey · Bola Estágio 2 Amarelo Laranja (60 un.)'],
+    ['10 Zarsia Power Overgrip Liso Pegajoso Raquete Beach Padel', 'Zarsia · Overgrip Power Liso Pegajoso (10 un.)'],
+    ['Raqueteira Zand Jump Pro 2026 Para Beach Tennis', 'Zand · Raqueteira Jump Pro 2026'],
+    ['Capa Para Raquete De Beach Tennis Robin Söderling', 'Robin Söderling · Capa'],
+    ['Raqueteira De Beach Tennis Shark Térmica Com Nota Brindes Original Promoção', 'Shark · Raqueteira Térmica'],
+    ['Overgrip Kit 60 Unidades Raquete Beach Tennis Tênis Padel Cor Branco', 'Overgrip Branco (60 un.)'],
+  ]
+  test.each(casos)('%s', (orig, esperado) => {
+    expect(tituloCurto(orig, marcas)).toBe(esperado)
+  })
+  test('nunca acrescenta palavra que não está no título (só "un.")', () => {
+    for (const [orig] of casos) expect(palavrasNovas(tituloCurto(orig, marcas), orig)).toEqual([])
+    // vendedor não entra: marca só se está no título
+    expect(tituloCurto('Kit 3 Bolinhas Beach Tennis Areia', ['Shark'])).toBe('Bolinhas Areia (3 un.)')
+  })
+})
+
+describe('validador da frase da Tury', () => {
+  const f: FatosBlurb = {
+    categoria: 'bola', produto: 'Bolas Stage 2 Areia', marca: 'Penalty', quantidade: 3, nota_ml: 4.8, opinioes_ml: 15,
+    opinioes_ml_mais: true, preco_no_terco_mais_barato: true, loja_oficial: true, envio_full: false,
+  }
+  const marcas = ['Penalty', 'Wilson', 'Shark', 'Total']
+  test('aceita frase só com fatos', () => {
+    expect(validarBlurb('Kit com 3 bolas Penalty de loja oficial, nota 4,8 em mais de 15 opiniões no Mercado Livre.', f, marcas).ok).toBe(true)
+    // "total" é marca ambígua (palavra comum): não reprova
+    expect(validarBlurb('Conforto total para treinar: nota 4,8 no Mercado Livre e preço entre os mais em conta da vitrine.', f, marcas).ok).toBe(true)
+  })
+  test('rejeita número fora dos fatos, outra marca, palavras proibidas, preço e travessão', () => {
+    expect(validarBlurb('Kit com 6 bolas Penalty, nota 4,8 no Mercado Livre e boa durabilidade.', f, marcas)).toMatchObject({ ok: false })
+    expect(validarBlurb('Bolas Penalty com nota 4,8 no Mercado Livre, parecidas com as da Wilson.', f, marcas)).toMatchObject({ ok: false })
+    expect(validarBlurb('A melhor escolha para o seu treino na areia, nota 4,8 no Mercado Livre.', f, marcas)).toMatchObject({ ok: false })
+    expect(validarBlurb('Uma promoção real para quem treina na areia com bolas Penalty.', f, marcas)).toMatchObject({ ok: false })
+    expect(validarBlurb('Bolas Penalty por R$ 24 com nota 4,8 no Mercado Livre, boas para treino.', f, marcas)).toMatchObject({ ok: false })
+    expect(validarBlurb('Bolas Penalty — nota 4,8 no Mercado Livre, ótimas para treinar na areia.', f, marcas)).toMatchObject({ ok: false })
+    expect(validarBlurb('Menor preço garantido em bolas Penalty, nota 4,8 no Mercado Livre.', f, marcas)).toMatchObject({ ok: false })
+  })
+  test('hash dos fatos muda quando um fato muda e não depende da ordem', () => {
+    expect(hashFatos(f)).toBe(hashFatos({ ...f }))
+    expect(hashFatos(f)).not.toBe(hashFatos({ ...f, opinioes_ml: 14 }))
+  })
+})
+
+describe('título curto: conectores', () => {
+  test('conector some quando o vizinho do título original foi removido', () => {
+    expect(tituloCurto('Raqueteira Bolsa Capa Proteção Mochila De Beach Tennis Alma Preto', ['Alma Genius', 'Alma'])).toBe('Alma · Raqueteira Proteção Preto')
+    expect(tituloCurto('Raqueteira De Beach Tennis Shark Térmica Forte Com Alça', ['Shark'])).toBe('Shark · Raqueteira Térmica Forte Com Alça')
+  })
+})
+
+describe('validador: números do nome do produto', () => {
+  test('"Stage 2" do título pode ser citado; outro número não', () => {
+    const f: FatosBlurb = {
+      categoria: 'bola', produto: 'Bolas Stage 2', marca: null, quantidade: 3, nota_ml: 4.9, opinioes_ml: 15,
+      opinioes_ml_mais: false, preco_no_terco_mais_barato: false, loja_oficial: true, envio_full: true,
+    }
+    expect(validarBlurb('Bolas Stage 2 com nota 4,9 no Mercado Livre e 15 opiniões, de loja oficial.', f, []).ok).toBe(true)
+    expect(validarBlurb('Bolas Stage 3 com nota 4,9 no Mercado Livre e 15 opiniões, de loja oficial.', f, []).ok).toBe(false)
+  })
+})

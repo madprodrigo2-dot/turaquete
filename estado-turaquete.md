@@ -1,7 +1,7 @@
 # Estado Turaquete
 
 > Documento de contexto del proyecto. Actualizar al final de cada sesión de trabajo.
-> Última actualización: 2026-08-20 (reconstruido tras gap de handoff — ver metodología al final)
+> Última actualización: 2026-12-14 (vitrine curada de achadinhos). Reconstrucción base: 2026-08-20, ver metodología al final.
 
 ---
 
@@ -107,6 +107,21 @@ Esto es lo que motivó la sesión de hoy. Resumen para el registro:
 ## HOME / LANDING — iteración continua durante todo agosto
 
 Muchos commits chicos de diseño (no un rediseño único): paleta pasó de mint a creme (#F7F3EC), migración de íconos a Phosphor, ilustraciones nuevas en "Explorar por perfil", sección "Novidades 2026" (carousel de altas recientes), embed de un Reel ISEA como bloque de credibilidad científica, carrossel mobile en "Como funciona", hero mobile/desktop rehecho con fotos nuevas (`new_hero_mobile.jpg`/`new_hero_desktop.jpg` en `/public`, agregados 19-20/08). Bajo impacto individual, alto volumen — no hace falta detalle commit a commit acá, ver `git log` si hace falta el detalle de algún cambio puntual.
+
+---
+
+## ACHADINHOS — vitrine curada automática (2026-12-14, v0.4.454)
+
+/achadinhos y el carrusel de la home ya no son un feed de ofertas por % de descuento: muestran una **vitrine curada por código**, sin revisión manual, recalculada por el mismo cron (`/api/cron/achadinhos`, 2x/día).
+- **Filtros** (`lib/achadinhos-curadoria.ts`): nota ML >= 4,3 con 3+ opiniones (o loja oficial con >= 4,0), visto en 2+ corridas, descuento creíble (>60% solo loja oficial; referencia > 1,8x la mediana de precio de la categoría en un ítem que cuesta hasta la mediana = referencia inflada). **Raquetas fuera** (el catálogo las cubre).
+- **Puntaje**: nota bayesiana por nº de opiniones + precio vs. mediana real de la categoría + confianza (oficial, Full) + clics propios 30 días. Pesos como constantes arriba del archivo.
+- **Cupos**: 6 raqueteiras, 4 grips/overgrips, 4 bolas; máx. 2 por marca; parecidos colapsados. **Histéresis**: quien ya está sigue mientras esté en el top cupo+3.
+- **Título limpio** (`lib/achadinhos-titulo.ts`): "Marca · Tipo modelo (N un.)", solo quita palabras del título del ML (nunca agrega).
+- **Frase de Tury** (`lib/achadinhos-blurb.ts`): Haiku escribe 1-2 frases SOLO desde un JSON de hechos calculados; validador rechaza números/marcas fuera de los hechos y "melhor/promoção/menor preço/garantido/desconto"; reintenta 1 vez, si no queda null. Solo cuando entra o cambian los hechos; máx. 10 por corrida.
+- Columnas nuevas en `achadinhos`: titulo_curto, blurb, blurb_facts_hash, blurb_at, curadoria_score, vitrine_secao, vitrine_rank, vitrine_desde (migración `20261214_achadinhos_vitrine.sql`, aplicada).
+- Opiniones ML: el cron ahora consulta primero los accesorios (candidatos a la vitrine), cualquier descuento.
+- Fail-safe: si la curaduría falla queda la vitrine anterior y avisa por Telegram (línea 🛍️ entraron/salieron y ✍️ frases). Si la vitrine tiene < 4 ítems, la página y la home vuelven al ranking viejo por descuento.
+- Prévia sin grabar: `npx tsx scripts/achadinhos-vitrine-preview.ts [--blurbs] [--gravar]`.
 
 ---
 

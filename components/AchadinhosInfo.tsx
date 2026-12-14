@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 
 // Aviso legal dos achadinhos num ⓘ ao lado do título: hover (desktop) ou toque/clique (mobile) abre o popover.
-export default function AchadinhosInfo({ incluiCatalogo = false }: { incluiCatalogo?: boolean }) {
+export default function AchadinhosInfo({ incluiCatalogo = false, curada = false }: { incluiCatalogo?: boolean; curada?: boolean }) {
   const [aberto, setAberto] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
   const botao = useRef<HTMLButtonElement>(null)
@@ -53,7 +53,9 @@ export default function AchadinhosInfo({ incluiCatalogo = false }: { incluiCatal
         >
           O percentual é calculado a partir do preço de referência informado em cada anúncio; não verificamos o histórico de preços.
           Preços e estoque mudam a toda hora, confira no anúncio antes de comprar. Links de afiliado.
-          {incluiCatalogo && ' As raquetes que já têm análise no Turaquete ficam fora desta lista.'}
+          {curada
+            ? ' A vitrine é escolhida automaticamente: boa nota no Mercado Livre, anúncio que se mantém na lista e preço de referência que faz sentido para a categoria. Raquetes ficam no catálogo do Turaquete.'
+            : incluiCatalogo && ' As raquetes que já têm análise no Turaquete ficam fora desta lista.'}
         </span>
       )}
     </span>

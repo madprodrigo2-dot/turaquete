@@ -152,12 +152,12 @@ export function linhaDeResultado(
 
 export interface ResumoReviews { consultados: number; creditos: number; ok: number; vazio: number; erro: number; pendentes: number; erroGravar: string | null }
 
-// Atualiza as opiniões dos achadinhos que precisam (sem linha, ok/vazio com 15+ dias, erro com 1+ dia), do maior desconto para o
-// menor. `limite` = máx. de anúncios por corrida; `hasta` (epoch ms) = não começa consulta nova depois disso (orçamento da função).
+// Atualiza as opiniões dos achadinhos que precisam (sem linha, ok/vazio com 15+ dias, erro com 1+ dia), por `prioridade` (maior
+// primeiro; candidatos à vitrine) e depois do maior desconto para o menor. `limite` = máx. de anúncios por corrida; `hasta` (epoch ms) = não começa consulta nova depois disso (orçamento da função).
 // `sb` = cliente service_role (writes sempre com a chave admin; a tabela não tem policies).
 export async function atualizarReviews(
   sb: SupabaseClient,
-  itens: Array<{ item_id: string; url: string; discount_pct: number }>,
+  itens: Array<{ item_id: string; url: string; discount_pct: number; prioridade?: number }>,
   geckoKey: string,
   opts: { limite?: number; pausaMs?: number; hasta?: number; agora?: Date } = {},
 ): Promise<ResumoReviews> {
@@ -167,7 +167,7 @@ export async function atualizarReviews(
   if (error) { resumo.erroGravar = String(error.message ?? error); return resumo }
   const porId = new Map(((existentes ?? []) as LinhaReviews[]).map(e => [e.item_id, e]))
   const agora = opts.agora ?? new Date()
-  const alvo = [...itens].sort((a, b) => b.discount_pct - a.discount_pct).filter(i => precisaAtualizar(porId.get(i.item_id), agora))
+  const alvo = [...itens].sort((a, b) => (b.prioridade ?? 0) - (a.prioridade ?? 0) || b.discount_pct - a.discount_pct).filter(i => precisaAtualizar(porId.get(i.item_id), agora))
   const limite = opts.limite ?? 40
   for (const it of alvo) {
     if (resumo.consultados >= limite || (opts.hasta && Date.now() > opts.hasta)) { resumo.pendentes++; continue }

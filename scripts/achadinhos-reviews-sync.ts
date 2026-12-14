@@ -4,7 +4,7 @@
 import { readFileSync } from 'fs'
 import { createClient } from '@supabase/supabase-js'
 import { atualizarReviews } from '../lib/achadinhos-reviews'
-import { atendeCriterioBase } from '../lib/achadinhos-home'
+import { alvoDeReviews } from '../lib/achadinhos-home'
 
 const env: Record<string, string> = {}
 readFileSync('.env.local', 'utf8').split('\n').forEach(l => { const i = l.indexOf('='); if (i > 0) env[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^["']|["']$/g, '') })
@@ -13,9 +13,9 @@ const LIMITE = Number(process.argv.find(a => /^\d+$/.test(a))) || 5
 
 async function main() {
   const corte = new Date(Date.now() - 3 * 86_400_000).toISOString()   // igual ao IDADE_MAXIMA_DIAS da tela
-  const { data, error } = await sb.from('achadinhos').select('item_id, url, discount_pct').eq('ativo', true).gte('last_seen_at', corte)
+  const { data, error } = await sb.from('achadinhos').select('item_id, url, discount_pct, categoria').eq('ativo', true).gte('last_seen_at', corte)
   if (error || !data) { console.error('erro ao ler achadinhos:', error?.message); process.exit(1) }
-  const alvo = data.map(e => ({ item_id: e.item_id as string, url: e.url as string, discount_pct: Number(e.discount_pct) })).filter(atendeCriterioBase)
+  const alvo = data.map(e => ({ item_id: e.item_id as string, url: e.url as string, discount_pct: Number(e.discount_pct), ...alvoDeReviews({ categoria: e.categoria as string, discount_pct: Number(e.discount_pct) }) })).filter(e => e.entra)
   const r = await atualizarReviews(sb, alvo, env.GECKOAPI_KEY, { limite: LIMITE, pausaMs: 1200 })
   console.log(`exibíveis: ${alvo.length} | consultados: ${r.consultados} (ok ${r.ok}, vazio ${r.vazio}, erro ${r.erro}) | créditos: ${r.creditos} | pendentes: ${r.pendentes}${r.erroGravar ? ` | ERRO tabela: ${r.erroGravar}` : ''}`)
 }
