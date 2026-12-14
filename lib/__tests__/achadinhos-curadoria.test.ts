@@ -184,3 +184,15 @@ describe('validador: números do nome do produto', () => {
     expect(validarBlurb('Bolas Stage 7 com nota 4,9 no Mercado Livre e 15 opiniões, de loja oficial.', f, []).ok).toBe(false)
   })
 })
+
+describe('estabilidade com parecidos', () => {
+  test('num grupo de parecidos, o que já está na vitrine segue como representante', () => {
+    const a = item({ image_url: 'https://img/mesma.jpg', price: 27.9, regular_price: 40 })
+    const b = item({ image_url: 'https://img/mesma.jpg', price: 27.9, regular_price: 40, vitrine_secao: 'bola' })
+    for (const ordem of [[a, b], [b, a]]) {
+      const r = montarVitrine(ordem, [])
+      expect(r.vitrine.map(v => v.item.item_id)).toEqual([b.item_id])
+      expect(r.sairam).toEqual([])
+    }
+  })
+})

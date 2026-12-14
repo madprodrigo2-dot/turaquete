@@ -165,7 +165,13 @@ export function montarVitrine(items: ItemCuradoria[], marcas: string[]): Resulta
   const vitrine: ItemVitrine[] = []
   const porSecao = { raqueteira: 0, overgrip: 0, bola: 0 } as Record<SecaoVitrine, number>
   for (const secao of SECOES) {
-    const grupos = agruparSimilares(aprovados.get(secao)!)
+    // Ordem estável (o banco não garante ordem) e, num grupo de parecidos, quem já está na vitrine continua sendo o representante:
+    // sem isso, dois anúncios iguais de mesmo preço se revezavam a cada corrida.
+    const grupos = agruparSimilares([...aprovados.get(secao)!].sort((x, y) => x.item_id.localeCompare(y.item_id)))
+      .map(g => {
+        const inc = [g.principal, ...g.similares].find(m => m.vitrine_secao === secao)
+        return inc ? { principal: inc, similares: [g.principal, ...g.similares].filter(m => m !== inc) } : g
+      })
     cortes.similar += grupos.reduce((s, g) => s + g.similares.length, 0)
     const pontuados = grupos.map(g => ({ it: g.principal, score: pontuar(g.principal, medianas[secao]).total, chave: chaveMarca(g.principal, marcas) }))
       .sort((a, b) => b.score - a.score || a.it.price - b.it.price || a.it.item_id.localeCompare(b.it.item_id))
