@@ -54,7 +54,7 @@ export default function AchadinhosInfo({ incluiCatalogo = false, curada = false 
           O percentual é calculado a partir do preço de referência informado em cada anúncio; não verificamos o histórico de preços.
           Preços e estoque mudam a toda hora, confira no anúncio antes de comprar. Links de afiliado.
           {curada
-            ? ' A vitrine é escolhida automaticamente: boa nota no Mercado Livre, anúncio que se mantém na lista e preço de referência que faz sentido para a categoria. Raquetes ficam no catálogo do Turaquete.'
+            ? ' A vitrine é escolhida automaticamente: boa nota no Mercado Livre, anúncio que se mantém na lista e preço de referência que faz sentido para a categoria. Raquetes só de marcas do catálogo; as que têm análise no Turaquete levam à ficha.'
             : incluiCatalogo && ' As raquetes que já têm análise no Turaquete ficam fora desta lista.'}
         </span>
       )}

@@ -15,8 +15,9 @@ const item = (o: Partial<ItemCuradoria> = {}): ItemCuradoria => ({
 })
 
 describe('filtros da vitrine', () => {
-  test('raquete, inativo e visto uma vez só ficam fora (loja oficial: uma vez basta)', () => {
-    expect(motivoCorte(item({ categoria: 'raquete' }), 50)).toBe('raquete')
+  test('raquete fora do catálogo de marcas, inativo e visto uma vez só ficam fora (loja oficial: uma vez basta)', () => {
+    expect(motivoCorte(item({ categoria: 'raquete', marca_catalogo: false }), 50)).toBe('raquete_fora_catalogo')
+    expect(motivoCorte(item({ categoria: 'raquete', marca_catalogo: true }), 50)).toBeNull()
     expect(motivoCorte(item({ ativo: false }), 50)).toBe('inativo')
     expect(motivoCorte(item({ seen_count: 1 }), 50)).toBe('poucas_vezes')
     expect(motivoCorte(item({ seen_count: 1, is_official_store: true }), 50)).toBeNull()
@@ -74,16 +75,17 @@ describe('pontuação', () => {
 })
 
 describe('montarVitrine: cupos, marca e histerese', () => {
-  test('cupos por seção e raquetes fora', () => {
+  test('cupos por seção; raquete de marca fora do catálogo não entra', () => {
     const its = [
       ...Array.from({ length: CUPOS.bola + 4 }, () => item({ categoria: 'bola' })),
       ...Array.from({ length: CUPOS.raqueteira + 3 }, () => item({ categoria: 'raqueteira', name: `Raqueteira X${seq}`, price: 300, regular_price: 450 })),
-      item({ categoria: 'raquete' }),
+      item({ categoria: 'raquete', marca_catalogo: false }),
     ]
     const r = montarVitrine(its, [])
     expect(r.porSecao.bola).toBe(CUPOS.bola)
     expect(r.porSecao.raqueteira).toBe(CUPOS.raqueteira)
-    expect(r.cortes.raquete).toBe(1)
+    expect(r.cortes.raquete_fora_catalogo).toBe(1)
+    expect(r.cortesPorSecao.raquete.raquete_fora_catalogo).toBe(1)
     expect(r.vitrine.filter(v => v.secao === 'bola').map(v => v.rank)).toEqual(Array.from({ length: CUPOS.bola }, (_, i) => i + 1))
   })
   test('máx. 3 por marca na seção', () => {
@@ -194,5 +196,47 @@ describe('estabilidade com parecidos', () => {
       expect(r.vitrine.map(v => v.item.item_id)).toEqual([b.item_id])
       expect(r.sairam).toEqual([])
     }
+  })
+})
+
+describe('seção de raquetes', () => {
+  const raq = (o: Partial<ItemCuradoria> = {}) => item({ categoria: 'raquete', name: `Raquete Beach Tennis Modelo${seq}`, price: 900, regular_price: 1300, marca_catalogo: true, ...o })
+  test('cupo 6 e no máx. 2 por marca', () => {
+    const its = [
+      ...Array.from({ length: 4 }, (_, i) => raq({ name: `Raquete Shark Modelo${i}x`, price: 800 + i * 60 })),
+      ...Array.from({ length: 8 }, (_, i) => raq({ name: `Raquete Zand Linha${i}y Beach`, seller_name: `LOJA${i}`, price: 850 + i * 55 })),
+    ]
+    const r = montarVitrine(its, ['Shark', 'Zand'])
+    const sec = r.vitrine.filter(v => v.secao === 'raquete')
+    expect(sec.filter(v => v.item.name.includes('Shark'))).toHaveLength(2)
+    expect(sec.filter(v => v.item.name.includes('Zand'))).toHaveLength(2)
+    expect(r.porSecao.raquete).toBe(4)
+  })
+  test('raquete com ficha no catálogo ganha bônus na pontuação', () => {
+    expect(pontuar(raq({ ficha_slug: 'shark-x' }), 900).total).toBeGreaterThan(pontuar(raq(), 900).total)
+  })
+  test('título curto de raquete', () => {
+    expect(tituloCurto('Raquete Beach Tennis Shark Attack 2024 Carbono 3K Envio Imediato', ['Shark'], 'raquete')).toBe('Shark · Raquete Attack 2024 Carbono 3K')
+  })
+  test('frase pode citar números da ficha do Turaquete', () => {
+    const f: FatosBlurb = {
+      categoria: 'raquete', produto: 'Raquete Attack 2024', marca: 'Shark', quantidade: null, nota_ml: 4.8, opinioes_ml: 12,
+      opinioes_ml_mais: false, preco_no_terco_mais_barato: false, loja_oficial: false, envio_full: true,
+      ficha_turaquete: { peso_g: 325, face: 'Carbono 12K', nucleo: 'EVA Soft', notas_0_a_10: { potencia: 7, controle: 8, conforto: 5 } },
+    }
+    expect(validarBlurb('Raquete Shark de 325 g com face Carbono 12K e controle 8 de 10 no Turaquete. Nota 4,8 no Mercado Livre.', f, ['Shark']).ok).toBe(true)
+    expect(validarBlurb('Raquete Shark de 330 g, nota 4,8 no Mercado Livre e envio Full.', f, ['Shark']).ok).toBe(false)
+  })
+})
+
+describe('raquetes: ficha única e título', () => {
+  test('duas raquetes com a mesma ficha: fica uma', () => {
+    const a = item({ categoria: 'raquete', name: 'Raquete Shark Jaws Pro Azul', price: 900, regular_price: 1300, marca_catalogo: true, ficha_slug: 'shark-jaws' })
+    const b = item({ categoria: 'raquete', name: 'Raquete Shark Jaws Pro Rosa', price: 1000, regular_price: 1400, marca_catalogo: true, ficha_slug: 'shark-jaws' })
+    const r = montarVitrine([a, b], ['Shark'])
+    expect(r.porSecao.raquete).toBe(1)
+  })
+  test('raquete com capa: o tipo é Raquete', () => {
+    expect(tituloCurto('Raquete Beach Tennis Shark On Court 2022 + Capa', ['Shark'], 'raquete')).toBe('Shark · Raquete On Court 2022 Capa')
   })
 })

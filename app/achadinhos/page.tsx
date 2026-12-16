@@ -14,11 +14,11 @@ export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Achadinhos de beach tennis no Mercado Livre',
-  description: 'Raqueteiras, grips e bolinhas de beach tennis bem avaliados no Mercado Livre, escolhidos automaticamente pelo Turaquete.',
+  description: 'Raquetes, raqueteiras, grips e bolinhas de beach tennis bem avaliados no Mercado Livre, escolhidos automaticamente pelo Turaquete.',
   robots: { index: false, follow: true },
 }
 
-const TITULO_SECAO: Record<SecaoVitrine, string> = { raqueteira: 'Raqueteiras', overgrip: 'Grips e overgrips', bola: 'Bolinhas' }
+const TITULO_SECAO: Record<SecaoVitrine, string> = { raquete: 'Raquetes', raqueteira: 'Raqueteiras', overgrip: 'Grips e overgrips', bola: 'Bolinhas' }
 
 export default async function AchadinhosPage() {
   const vitrine = await getVitrine()
@@ -34,7 +34,7 @@ export default async function AchadinhosPage() {
           </h1>
           <p className="text-tinta/60 text-sm md:text-base">
             {curada
-              ? 'Acessórios com boa nota no Mercado Livre. Preço atual do anúncio; confira no Mercado Livre antes de comprar.'
+              ? 'Raquetes e acessórios com boa nota no Mercado Livre. Preço atual do anúncio; confira no Mercado Livre antes de comprar.'
               : 'Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa.'}
           </p>
         </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, type ReactNode } from 'react'
+import Link from 'next/link'
 import { sendGAEvent } from '@next/third-parties/google'
 import type { AchadinhoCard } from '@/lib/achadinhos-home'
 
@@ -125,6 +126,7 @@ function Opinioes({ it, origem, children }: { it: AchadinhoCard; origem: 'home' 
 export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; origem: 'home' | 'lista' }) {
   const href = `${it.href}?o=${origem}`   // o clique passa por /ir/achadinho/[item_id] (tabela e aviso próprios)
   const clique = () => sendGAEvent('event', 'clique_achadinho', { item: it.item_id, categoria: it.categoria, origem })
+  const fichaClique = () => sendGAEvent('event', 'achadinho_ver_ficha', { item: it.item_id, ficha: it.ficha_slug, origem })
   // `relative` é obrigatório: os `sr-only` (position:absolute) do cartão precisam de um ancestral posicionado DENTRO do
   // trilho com overflow-x do carrossel. Sem isso eles se ancoravam no wrapper `relative` de fora do trilho, escapavam do
   // recorte e alargavam a página no mobile (~4000px de largura, faixa branca à direita). v0.4.447
@@ -141,9 +143,17 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
         </span>
       </a>
       <div className="p-4 lg:p-5 flex flex-col gap-2 flex-1">
-        <a href={href} target="_blank" rel="noopener noreferrer sponsored" className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
-          {it.titulo_curto || it.name}
-        </a>
+        {/* raquete com ficha no Turaquete: o título leva à nossa análise (a foto e o botão seguem indo ao anúncio) */}
+        {it.ficha_slug ? (
+          <Link href={`/raquetes/${it.ficha_slug}`} onClick={fichaClique}
+            className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
+            {it.titulo_curto || it.name}
+          </Link>
+        ) : (
+          <a href={href} target="_blank" rel="noopener noreferrer sponsored" className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
+            {it.titulo_curto || it.name}
+          </a>
+        )}
         {it.blurb && (
           <p className="text-[11px] lg:text-xs text-tinta/70 leading-snug line-clamp-3">{it.blurb}</p>
         )}
@@ -165,8 +175,15 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
         </div>
         </Opinioes>
         {/* mt-auto só no CTA: a sobra de altura (vizinhos com citação) fica logo acima do botão, não entre nota e preço */}
+        <div className="mt-auto flex flex-col gap-1.5">
+        {it.ficha_slug && (
+          <Link href={`/raquetes/${it.ficha_slug}`} onClick={fichaClique}
+            className="text-center text-[11px] lg:text-xs font-semibold text-aqua underline decoration-aqua/40 underline-offset-2 hover:decoration-aqua">
+            Ver ficha na Turaquete
+          </Link>
+        )}
         <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
-          className="mt-auto w-full text-center border border-coral/50 text-coral text-xs lg:text-sm font-semibold py-2 lg:py-2.5 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight">
+          className="w-full text-center border border-coral/50 text-coral text-xs lg:text-sm font-semibold py-2 lg:py-2.5 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight">
           {/* na grade de 2 colunas do mobile (cartão de ~160px) o texto longo quebrava a seta numa 2ª linha */}
           {origem === 'lista' ? (
             <>
@@ -177,6 +194,7 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
             'Ver no Mercado Livre →'
           )}
         </a>
+        </div>
       </div>
     </div>
   )

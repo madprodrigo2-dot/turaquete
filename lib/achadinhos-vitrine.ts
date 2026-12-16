@@ -9,6 +9,57 @@ import { tituloCurto } from './achadinhos-titulo'
 import { gerarBlurb, hashFatos, type FatosBlurb } from './achadinhos-blurb'
 import { MARCAS_EXTRAS } from './achadinhos-home'
 import { PRICING } from './agent/pricing'
+import { criarMatcherMarcas } from './achadinhos-marcas'
+import { jaNoCatalogo, type CatalogoRaquete } from './achadinhos-ranking'
+import { tokensModelo } from './achadinhos-similares'
+
+type FichaCatalogo = CatalogoRaquete & {
+  weight_g: number | null; face_material: string | null; core: string | null
+  notas: { potencia: number | null; controle: number | null; conforto: number | null }
+}
+type LinhaRacket = {
+  name: string; nome_base: string | null; slug: string; affiliate_url: string | null; weight_g: number | null
+  face_material: string | null; core: string | null; brands: { name: string } | { name: string }[] | null
+  racket_insights: { power: number | null; control: number | null; comfort: number | null } | Array<{ power: number | null; control: number | null; comfort: number | null }> | null
+}
+
+const anos = (s: string) => new Set(s.match(/(?<!\d)20[1-3]\d(?!\d)/g) ?? [])
+export function anoConflita(tituloAnuncio: string, fichaTexto: string): boolean {
+  const a = anos(tituloAnuncio)
+  const f = anos(fichaTexto)
+  return a.size > 0 && f.size > 0 && ![...a].some(x => f.has(x))
+}
+
+// Para LIGAR à ficha a regra é mais estrita que jaNoCatalogo (que só exclui): além do ano, toda palavra de modelo do anúncio
+// precisa estar no nome/slug da ficha ("Jaws Tour" não liga à ficha "Tour"). Na dúvida, o cartão fica sem ficha.
+// Adjetivos de anúncio que não identificam o modelo.
+const DESCRITIVAS = new Set(['equilibrada', 'equilibrado', 'macia', 'macio', 'resistente', 'iniciantes', 'intermediario', 'avancado',
+  'unissex', 'masculina', 'feminina', 'adulto', 'esportiva', 'treino', 'lazer'])
+export function fichaConfere(tituloAnuncio: string, ficha: Pick<CatalogoRaquete, 'name' | 'nome_base' | 'slug' | 'brand'>): boolean {
+  const texto = `${ficha.name} ${ficha.nome_base ?? ''} ${ficha.slug} ${ficha.brand ?? ''}`
+  if (anoConflita(tituloAnuncio, texto)) return false
+  const daFicha = new Set(texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean))
+  const doAnuncio = [...tokensModelo(tituloAnuncio)].filter(t => !/^\d+(mm|cm|g)?$/.test(t) && t.length > 1 && !DESCRITIVAS.has(t))
+  return doAnuncio.length > 0 && doAnuncio.every(t => daFicha.has(t))
+}
+
+// Raquetes PUBLICADAS do catálogo (só essas têm ficha que abre): para ligar o achadinho à ficha e dar fatos à frase da Tury.
+async function carregarCatalogo(sb: SupabaseClient): Promise<FichaCatalogo[]> {
+  const { data, error } = await sb.from('rackets')
+    .select('name, nome_base, slug, affiliate_url, weight_g, face_material, core, brands(name), racket_insights(power, control, comfort)')
+    .eq('publicada', true)
+  if (error) throw new Error(`rackets: ${error.message}`)
+  const num = (x: unknown) => (x == null || !Number.isFinite(Number(x)) ? null : Number(x))
+  return ((data ?? []) as unknown as LinhaRacket[]).map(r => {
+    const ins = Array.isArray(r.racket_insights) ? r.racket_insights[0] : r.racket_insights
+    return {
+      name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url,
+      brand: (Array.isArray(r.brands) ? r.brands[0]?.name : r.brands?.name) ?? null,
+      weight_g: num(r.weight_g), face_material: r.face_material ?? null, core: r.core ?? null,
+      notas: { potencia: num(ins?.power), controle: num(ins?.control), conforto: num(ins?.comfort) },
+    }
+  })
+}
 
 export const IDADE_MAXIMA_DIAS = 3
 export const BLURBS_POR_CORRIDA = 10
@@ -20,7 +71,8 @@ export interface ResumoVitrine {
   entraram: number
   sairam: number
   blurbs: { gerados: number; falhas: number; pendentes: number }
-  exemplos: Array<{ secao: SecaoVitrine; rank: number; name: string; titulo: string; blurb: string | null; score: number }>
+  cortesPorSecao: ResultadoVitrine['cortesPorSecao']
+  exemplos: Array<{ secao: SecaoVitrine; rank: number; name: string; titulo: string; blurb: string | null; score: number; ficha_slug: string | null }>
   dry: boolean
 }
 
@@ -53,6 +105,17 @@ export async function atualizarVitrine(
   for (const c of cl ?? []) cliques.set(c.item_id as string, (cliques.get(c.item_id as string) ?? 0) + 1)
 
   const marcas = await marcasConhecidas(sb)
+  const { data: marcasCat, error: me } = await sb.from('brands').select('name, slug')
+  if (me) throw new Error(`brands: ${me.message}`)
+  const matcher = criarMatcherMarcas(marcasCat ?? [])
+  const catalogo = await carregarCatalogo(sb)
+  const fichaDe = new Map<string, FichaCatalogo>()
+  for (const r of linhas) {
+    if (r.categoria !== 'raquete') continue
+    const hit = jaNoCatalogo({ name: r.name, url: r.url ?? '', item_id: r.item_id, user_product_id: r.user_product_id ?? null }, catalogo)
+    // Ano no título diferente do ano da ficha (ex.: anúncio "Jaws 2023" x ficha "Jaws Pro 2025"): não liga, seria outra versão.
+    if (hit && fichaConfere(r.name as string, hit)) fichaDe.set(r.item_id as string, hit as FichaCatalogo)
+  }
   const porId = new Map(linhas.map(r => [r.item_id as string, r]))
   const items: ItemCuradoria[] = linhas.map(r => {
     const rv = reviews.get(r.item_id as string)
@@ -63,6 +126,9 @@ export async function atualizarVitrine(
       ativo: r.ativo === true && new Date(r.last_seen_at).getTime() >= Date.parse(corte), image_url: r.image_url ?? null, image_hash: r.image_hash ?? null,
       image_sig: r.image_sig ?? null, n_reviews: rv ? rv.n : null, avg_rating: rv?.avg ?? null,
       cliques30d: cliques.get(r.item_id as string) ?? 0, vitrine_secao: r.vitrine_secao ?? null,
+      ...(r.categoria === 'raquete'
+        ? { marca_catalogo: matcher.marcaDe(r.name, r.seller_name) !== null, ficha_slug: fichaDe.get(r.item_id as string)?.slug ?? null }
+        : {}),
     }
   })
 
@@ -73,7 +139,7 @@ export async function atualizarVitrine(
   for (const it of items) if (it.ativo) { if (!precosCat.has(it.categoria)) precosCat.set(it.categoria, []); precosCat.get(it.categoria)!.push(it.price) }
   const planos = res.vitrine.map(v => {
     const row = porId.get(v.item.item_id)!
-    const titulo = tituloCurto(v.item.name, marcas)
+    const titulo = tituloCurto(v.item.name, marcas, v.item.categoria)
     const rv = reviews.get(v.item.item_id)
     const marca = titulo.includes(' · ') ? titulo.split(' · ')[0] : null
     const qtd = titulo.match(/\((\d+) un\.\)$/)
@@ -86,6 +152,10 @@ export async function atualizarVitrine(
       opinioes_ml_mais: rv?.mais === true,
       preco_no_terco_mais_barato: noTercoMaisBarato(v.item.price, precosCat.get(v.item.categoria) ?? []),
       loja_oficial: v.item.is_official_store, envio_full: v.item.is_full,
+    }
+    const ficha = fichaDe.get(v.item.item_id)
+    if (v.secao === 'raquete' && ficha) {
+      fatos.ficha_turaquete = { peso_g: ficha.weight_g, face: ficha.face_material, nucleo: ficha.core, notas_0_a_10: ficha.notas }
     }
     const hash = hashFatos(fatos)
     const precisaBlurb = !row.blurb || row.blurb_facts_hash !== hash
@@ -113,6 +183,7 @@ export async function atualizarVitrine(
       const nb = novosBlurbs.get(p.v.item.item_id)
       const upd: Record<string, unknown> = {
         vitrine_secao: p.v.secao, vitrine_rank: p.v.rank, curadoria_score: p.v.score, titulo_curto: p.titulo,
+        ficha_slug: p.v.item.ficha_slug ?? null,
         vitrine_desde: p.row.vitrine_secao === p.v.secao && p.row.vitrine_desde ? p.row.vitrine_desde : agora,
       }
       // Frase nova (ou null se falhou: melhor sem frase do que uma frase com fatos velhos).
@@ -127,10 +198,10 @@ export async function atualizarVitrine(
   }
 
   return {
-    porSecao: res.porSecao, cortes: res.cortes, avaliados: items.length,
+    porSecao: res.porSecao, cortes: res.cortes, cortesPorSecao: res.cortesPorSecao, avaliados: items.length,
     entraram: res.entraram.length, sairam: res.sairam.length, blurbs, dry: !!opts.dry,
     exemplos: planos.map(p => ({
-      secao: p.v.secao, rank: p.v.rank, name: p.v.item.name, titulo: p.titulo, score: p.v.score,
+      secao: p.v.secao, rank: p.v.rank, name: p.v.item.name, titulo: p.titulo, score: p.v.score, ficha_slug: p.v.item.ficha_slug ?? null,
       blurb: novosBlurbs.has(p.v.item.item_id) ? novosBlurbs.get(p.v.item.item_id)!.texto : p.blurb,
     })),
   }

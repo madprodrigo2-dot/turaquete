@@ -14,9 +14,9 @@ import { sendTelegram } from '@/lib/telegram'
 // Custo: 1 crédito GeckoAPI por página (48 itens); PAGINAS = 8 => 8 créditos por execução (~60 s com a pausa de 1,2 s).
 // Agendado 2x/dia em vercel.json (08:30 UTC = 05:30 BRT e 21:00 UTC = 18:00 BRT; duas entradas, cada uma 1x/dia, compatível com o Hobby).
 // Custo por corrida: 8 créditos (páginas) + 0 a 25 (fichas novas de marcas não confiáveis, só anúncios ainda não verificados): ~8-10 no dia a dia, teto 33.
-// + opiniões do ML (lib/achadinhos-reviews.ts): 1 crédito por achadinho candidato (acessórios de qualquer desconto, primeiro;
-//   raquetes com desconto >= 30%) sem opiniões ou com mais de 15 dias (erro: 1 dia), máx. 40 por corrida. Não começa consulta nova depois de t0 + 225 s.
-// + vitrine curada (lib/achadinhos-vitrine.ts): escolhe até 12 raqueteiras, 9 grips e 9 bolas e escreve até 10 frases da Tury
+// + opiniões do ML (lib/achadinhos-reviews.ts): 1 crédito por achadinho candidato (os da vitrine, depois acessórios, depois
+//   raquetes mais perto de entrar; ver alvoDeReviews) sem opiniões ou com mais de 15 dias (erro: 1 dia), máx. 40 por corrida. Não começa consulta nova depois de t0 + 225 s.
+// + vitrine curada (lib/achadinhos-vitrine.ts): escolhe até 6 raquetes, 12 raqueteiras, 9 grips e 9 bolas e escreve até 10 frases da Tury
 //   (Claude Haiku, validadas contra os fatos) por corrida. Se falhar, a vitrine anterior fica e o Telegram avisa.
 // Telegram (mesmo padrão do sync-precos): resumo curto após cada corrida e alerta imediato se a corrida falhar ou se
 // sobrarem menos de 4 achadinhos elegíveis (com menos que isso a seção da home some).
@@ -162,8 +162,8 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   // Opiniões do ML dos achadinhos exibíveis (ativos e com desconto >= 30%) que precisam de refresco. Se falhar, não derruba a corrida.
   let reviews: ResumoReviews | null = null
   try {
-    const { data: exib } = await sb.from('achadinhos').select('item_id, url, discount_pct, categoria').eq('ativo', true).gte('last_seen_at', inicio)
-    const alvo = (exib ?? []).map(e => ({ item_id: e.item_id as string, url: e.url as string, discount_pct: Number(e.discount_pct), ...alvoDeReviews({ categoria: e.categoria as string, discount_pct: Number(e.discount_pct) }) })).filter(e => e.entra)
+    const { data: exib } = await sb.from('achadinhos').select('item_id, url, discount_pct, categoria, is_official_store, is_full, seen_count, vitrine_secao').eq('ativo', true).gte('last_seen_at', inicio)
+    const alvo = (exib ?? []).map(e => ({ item_id: e.item_id as string, url: e.url as string, discount_pct: Number(e.discount_pct), ...alvoDeReviews({ categoria: e.categoria as string, discount_pct: Number(e.discount_pct), is_official_store: e.is_official_store, is_full: e.is_full, seen_count: e.seen_count, vitrine_secao: e.vitrine_secao }) })).filter(e => e.entra)
     reviews = await atualizarReviews(sb, alvo, geckoKey, { limite: REVIEWS_POR_CORRIDA, pausaMs: 1200, hasta: t0 + REVIEWS_ATE_MS })
   } catch (e) {
     console.error('[achadinhos] reviews falhou:', e instanceof Error ? e.message : String(e))
@@ -196,8 +196,8 @@ async function executar(dry: boolean, paginas: number, geckoKey: string) {
   linhasMsg.push(`🏆 ${elegiveis} no carrossel da home${sumiu ? ` (mínimo ${MINIMO_PARA_EXIBIR})` : ''}`)
   if (vitrineErro) linhasMsg.push(`⛔ vitrine: falhou, ficou a anterior (${esc(vitrineErro.slice(0, 120))})`)
   else if (vitrine) {
-    const tot = vitrine.porSecao.raqueteira + vitrine.porSecao.overgrip + vitrine.porSecao.bola
-    linhasMsg.push(`🛍️ vitrine: ${vitrine.porSecao.raqueteira} raqueteiras, ${vitrine.porSecao.overgrip} grips, ${vitrine.porSecao.bola} bolas${tot < MINIMO_PARA_EXIBIR ? ' (abaixo do mínimo: a tela usa o ranking por desconto)' : ''} · +${vitrine.entraram} entraram, −${vitrine.sairam} saíram`)
+    const tot = vitrine.porSecao.raquete + vitrine.porSecao.raqueteira + vitrine.porSecao.overgrip + vitrine.porSecao.bola
+    linhasMsg.push(`🛍️ vitrine: ${vitrine.porSecao.raquete} raquetes, ${vitrine.porSecao.raqueteira} raqueteiras, ${vitrine.porSecao.overgrip} grips, ${vitrine.porSecao.bola} bolas${tot < MINIMO_PARA_EXIBIR ? ' (abaixo do mínimo: a tela usa o ranking por desconto)' : ''} · +${vitrine.entraram} entraram, −${vitrine.sairam} saíram`)
     linhasMsg.push(`✍️ frases da Tury: ${vitrine.blurbs.gerados} escritas, ${vitrine.blurbs.falhas} rejeitadas${vitrine.blurbs.pendentes ? `, ${vitrine.blurbs.pendentes} para a próxima` : ''}`)
   }
   linhasMsg.push(`📦 ${gravados} gravados · ${desativados} desativados`)

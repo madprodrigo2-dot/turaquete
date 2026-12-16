@@ -8,7 +8,7 @@ const palavra = (re: string) => new RegExp(`(?<![${L}])(?:${re})(?![${L}])`, 'gi
 // Lixo de anúncio (removido antes de tudo). Sem acento e com acento.
 const LIXO = palavra([
   'env(?:io)?\\.?\\s+imediato', 'pronta\\s+entrega', 'envio\\s+r[aá]pido', 'frete\\s+gr[aá]tis', 'mais\\s+vendid[oa]s?',
-  'com\\s+nota(?:\\s+fiscal)?', 'nota\\s+fiscal', 'nf-?e', 'nfc', 'original', 'originais', 'promo[cç][aã]o', 'oferta', 'brindes?',
+  'com\\s+nota(?:\\s+fiscal)?', 'nota\\s+fiscal', 'nf-?e', 'nfc', 'nf', 'original', 'originais', 'promo[cç][aã]o', 'oferta', 'brindes?',
   'lan[cç]amento', 'premium', 'super', 'top', 'imperd[ií]vel', 'novo', 'nova',
 ].join('|'))
 
@@ -45,11 +45,13 @@ const TIPOS: Array<{ k: string[]; familia: string }> = [
   { k: ['bolinhas'], familia: 'bola' },
   { k: ['bola'], familia: 'bola' },
   { k: ['bolinha'], familia: 'bola' },
+  { k: ['raquete'], familia: 'raquete' },   // por último: "Capa para raquete" é capa, "Overgrip raquete" é overgrip
 ]
 const FAMILIA: Record<string, Set<string>> = {
   bolsa: new Set(['raqueteira', 'porta', 'bolsa', 'mochila', 'sacola', 'capa']),
   grip: new Set(['overgrip', 'overgrips', 'grip', 'grips', 'undergrip']),
   bola: new Set(['bola', 'bolas', 'bolinha', 'bolinhas']),
+  raquete: new Set(['raquete', 'raquetes']),
 }
 
 interface Tok { orig: string; n: string; usado: boolean }
@@ -93,7 +95,8 @@ function extrairQtd(toks: Tok[]): number | null {
   return null
 }
 
-export function tituloCurto(name: string, marcas: string[]): string {
+// `categoria` = 'raquete': o tipo é sempre "Raquete" ("Raquete X + Capa" é raquete, não capa).
+export function tituloCurto(name: string, marcas: string[], categoria?: string): string {
   const limpo = name.replace(LIXO, ' ')
   const toks = tokenizar(limpo)
   if (toks.length === 0) return name.trim()
@@ -114,7 +117,7 @@ export function tituloCurto(name: string, marcas: string[]): string {
 
   let tipo: string | null = null
   let familia: Set<string> | null = null
-  for (const t of TIPOS) {
+  for (const t of categoria === 'raquete' ? TIPOS.filter(x => x.familia === 'raquete') : TIPOS) {
     const i = acharSeq(toks, t.k)
     if (i >= 0) {
       tipo = toks.slice(i, i + t.k.length).map(x => cap(x.orig)).join(' ')

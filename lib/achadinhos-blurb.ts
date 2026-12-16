@@ -5,7 +5,7 @@ import { createHash } from 'crypto'
 import type Anthropic from '@anthropic-ai/sdk'
 
 export interface FatosBlurb {
-  categoria: 'raqueteira' | 'overgrip' | 'bola'
+  categoria: 'raquete' | 'raqueteira' | 'overgrip' | 'bola'
   produto: string                 // título curto (só palavras do título original)
   marca: string | null
   quantidade: number | null
@@ -15,6 +15,13 @@ export interface FatosBlurb {
   preco_no_terco_mais_barato: boolean   // entre os achadinhos ativos da mesma categoria
   loja_oficial: boolean
   envio_full: boolean
+  // Só para raquete que casa com uma ficha PUBLICADA do catálogo: dados da ficha (copiados do fabricante) e notas do motor (0-10).
+  ficha_turaquete?: {
+    peso_g: number | null
+    face: string | null
+    nucleo: string | null
+    notas_0_a_10: { potencia: number | null; controle: number | null; conforto: number | null }
+  }
 }
 
 export function hashFatos(f: FatosBlurb): string {
@@ -46,7 +53,12 @@ const MARCAS_AMBIGUAS = new Set(['total', 'flow', 'alma', 'ama', 'vision', 'pro'
 export function numerosPermitidos(f: FatosBlurb): number[] {
   // + números do próprio nome do produto ("Stage 2", "2026"), que vêm do título original
   const doProduto = [...f.produto.matchAll(/\d+(?:[.,]\d+)?/g)].map(m => Number(m[0].replace(',', '.')))
-  return [f.quantidade, f.nota_ml, f.opinioes_ml, ...doProduto].filter((x): x is number => typeof x === 'number' && Number.isFinite(x))
+  const ficha = f.ficha_turaquete
+  const daFicha = ficha
+    ? [ficha.peso_g, ficha.notas_0_a_10.potencia, ficha.notas_0_a_10.controle, ficha.notas_0_a_10.conforto, 10,
+      ...[ficha.face ?? '', ficha.nucleo ?? ''].flatMap(t => [...t.matchAll(/\d+(?:[.,]\d+)?/g)].map(m => Number(m[0].replace(',', '.'))))]
+    : []
+  return [f.quantidade, f.nota_ml, f.opinioes_ml, ...doProduto, ...daFicha].filter((x): x is number => typeof x === 'number' && Number.isFinite(x))
 }
 
 export function validarBlurb(texto: string, f: FatosBlurb, marcas: string[]): { ok: true } | { ok: false; motivo: string } {
@@ -84,6 +96,7 @@ Regras:
 - Escreva a nota com vírgula (4,8). Nota e opiniões são "no Mercado Livre".
 - Não repita o nome inteiro do produto (ele já está no título do cartão). Se "envio_full" for true, pode dizer "envio Full"; não fale de prazo nem velocidade de entrega. Nunca use: melhor, promoção, menor preço, garantido, imperdível, oferta, desconto, travessão.
 - Não cite nenhuma marca além da que está em "marca".
+- Se houver "ficha_turaquete", a raquete tem análise no Turaquete: pode citar o peso, a face, o núcleo e uma ou duas notas do Turaquete (ex.: "controle 8 de 10 no Turaquete"). Não deduza nível de jogador nem perfil a partir disso.
 Responda só com o texto, sem aspas.`
 
 export async function gerarBlurb(

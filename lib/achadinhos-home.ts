@@ -34,6 +34,7 @@ export interface AchadinhoCard {
   blurb: string | null
   secao: SecaoVitrine | null
   desconto_credivel: boolean    // a tela só mostra preço riscado e selo de % quando true (e >= 30%)
+  ficha_slug: string | null     // raquete com ficha publicada no Turaquete: o título leva à ficha (/raquetes/[slug])
 }
 
 export interface VitrineAchadinhos {
@@ -50,11 +51,16 @@ export const DESCONTO_BASE_MIN = 30
 export function atendeCriterioBase(r: { discount_pct: number }): boolean {
   return r.discount_pct >= DESCONTO_BASE_MIN
 }
-// Quem precisa de opiniões do ML: os candidatos à vitrine curada (acessórios, qualquer desconto: a nota é filtro da vitrine,
-// então vêm primeiro) e as raquetes exibíveis do ranking antigo (fallback).
-export function alvoDeReviews(r: { categoria: string; discount_pct: number }): { entra: boolean; prioridade: number } {
-  const vitrine = r.categoria !== 'raquete'
-  return { entra: vitrine || atendeCriterioBase(r), prioridade: vitrine ? 1 : 0 }
+// Quem precisa de opiniões do ML: todos os candidatos à vitrine curada (a nota é filtro). Ordem (o limite por corrida corta
+// o resto): quem já está na vitrine, acessórios, e raquetes mais perto de entrar (loja oficial, Full, vistas 2+ vezes).
+export function alvoDeReviews(r: {
+  categoria: string; discount_pct: number; is_official_store?: boolean | null; is_full?: boolean | null
+  seen_count?: number | null; vitrine_secao?: string | null
+}): { entra: boolean; prioridade: number } {
+  if (r.vitrine_secao) return { entra: true, prioridade: 3 }
+  if (r.categoria !== 'raquete') return { entra: true, prioridade: 2 }
+  const p = 1 + (r.is_official_store ? 0.5 : 0) + (r.is_full ? 0.3 : 0) + ((r.seen_count ?? 0) >= 2 ? 0.1 : 0)
+  return { entra: true, prioridade: p }
 }
 const IDADE_MAXIMA_DIAS = 3        // se o cron parar, dados com mais de 3 dias deixam de aparecer
 
@@ -115,6 +121,7 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
       blurb: null,
       secao: null,
       desconto_credivel: true,   // comportamento antigo (sem vitrine): sempre mostra o % calculado
+      ficha_slug: null,
     }))
   } catch {
     return []
@@ -132,7 +139,7 @@ async function lerOpinioes(sb: ReturnType<typeof getSupabaseAdmin>, ids: string[
 
 // Vitrine curada gravada pelo cron (vitrine_secao/vitrine_rank). Só itens ativos e vistos nos últimos 3 dias.
 export async function getVitrine(): Promise<VitrineAchadinhos> {
-  const vazia: VitrineAchadinhos = { secoes: { raqueteira: [], overgrip: [], bola: [] }, total: 0 }
+  const vazia: VitrineAchadinhos = { secoes: { raquete: [], raqueteira: [], overgrip: [], bola: [] }, total: 0 }
   try {
     const sb = getSupabaseAdmin()
     const corte = new Date(Date.now() - IDADE_MAXIMA_DIAS * 86_400_000).toISOString()
@@ -153,6 +160,7 @@ export async function getVitrine(): Promise<VitrineAchadinhos> {
         titulo_curto: r.titulo_curto ?? null, blurb: r.blurb ?? null, secao,
         // passou nos filtros da curadoria (inclui o de credibilidade do desconto); o selo só a partir de 30%
         desconto_credivel: Number(r.discount_pct) >= DESCONTO_BADGE_MIN,
+        ficha_slug: r.categoria === 'raquete' ? (r.ficha_slug ?? null) : null,
       })
       vazia.total++
     }

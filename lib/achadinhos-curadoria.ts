@@ -2,7 +2,8 @@
 // Puro (sem IO): o cron lê as linhas, chama montarVitrine() e grava vitrine_* (ver lib/achadinhos-vitrine.ts).
 //
 //   1. Filtros (gates): nota boa no ML (com opiniões) OU, sem opiniões ainda, loja oficial / Full / preço no terço mais barato
-//      (com nota da busca >= 4,0 se houver); visto em 2+ corridas (loja oficial: 1 basta); desconto crível. Raquetes ficam fora.
+//      (com nota da busca >= 4,0 se houver); visto em 2+ corridas (loja oficial: 1 basta); desconto crível. Raquetes só de marcas
+//      do catálogo (tabela brands); a que já tem ficha no Turaquete ganha um bônus e o cartão leva à ficha (2026-12-16).
 //      Itens sem opiniões levam uma penalidade na pontuação: os com opiniões vêm primeiro.
 //   2. Pontuação: nota ajustada pelo nº de opiniões (bayesiana) + preço vs. mediana REAL da categoria (não vs. a referência
 //      do ML) + confiança (loja oficial, Full) + cliques próprios dos últimos 30 dias.
@@ -14,11 +15,13 @@ import { agruparSimilares } from './achadinhos-similares'
 import { chaveMarca } from './achadinhos-ranking'
 import type { AchadinhoCategoria } from './achadinhos'
 
-export type SecaoVitrine = 'raqueteira' | 'overgrip' | 'bola'
-export const SECOES: SecaoVitrine[] = ['raqueteira', 'overgrip', 'bola']
+export type SecaoVitrine = 'raquete' | 'raqueteira' | 'overgrip' | 'bola'
+export const SECOES: SecaoVitrine[] = ['raquete', 'raqueteira', 'overgrip', 'bola']
 // 2026-12-14: 6/4/4 e 2 por marca deixavam a vitrine com 14 itens, pouco (pedido do Rodrigo: ~30)
-export const CUPOS: Record<SecaoVitrine, number> = { raqueteira: 12, overgrip: 9, bola: 9 }
-export const POR_MARCA = 3
+// 2026-12-16: raquetes de volta (pedido do Rodrigo), 6 com no máx. 2 por marca.
+export const CUPOS: Record<SecaoVitrine, number> = { raquete: 6, raqueteira: 12, overgrip: 9, bola: 9 }
+export const POR_MARCA_SECAO: Record<SecaoVitrine, number> = { raquete: 2, raqueteira: 3, overgrip: 3, bola: 3 }
+export const POR_MARCA = 3   // acessórios (ver POR_MARCA_SECAO)
 export const FOLGA_HISTERESE = 3
 
 // Filtros
@@ -36,6 +39,7 @@ export const BAYES_M = 5        // "opiniões fantasmas" com a nota a priori: po
 export const BAYES_PRIOR = 4.5
 export const PENALIDADE_SEM_OPINIOES = 0.25   // sem opiniões lidas: entra (se passar nos filtros), mas atrás dos avaliados
 export const CLIQUES_SATURA = 10
+export const BONUS_CATALOGO = 0.05   // raquete que já tem ficha publicada no Turaquete (o cartão leva à nossa análise)
 
 export interface ItemCuradoria {
   item_id: string
@@ -57,12 +61,14 @@ export interface ItemCuradoria {
   avg_rating: number | null    // média das opiniões lidas
   cliques30d: number
   vitrine_secao: string | null // seção atual (antes desta corrida)
+  marca_catalogo?: boolean     // raquete: a marca está na tabela brands (false = fora)
+  ficha_slug?: string | null   // raquete: slug da ficha publicada no Turaquete que casa com o anúncio
 }
 
 export type MotivoCorte =
-  | 'raquete' | 'inativo' | 'poucas_vezes' | 'desconto_alto' | 'desconto_inflado' | 'sem_opinioes' | 'nota'
+  | 'raquete_fora_catalogo' | 'inativo' | 'poucas_vezes' | 'desconto_alto' | 'desconto_inflado' | 'sem_opinioes' | 'nota'
 
-export const MOTIVOS: MotivoCorte[] = ['raquete', 'inativo', 'poucas_vezes', 'desconto_alto', 'desconto_inflado', 'sem_opinioes', 'nota']
+export const MOTIVOS: MotivoCorte[] = ['raquete_fora_catalogo', 'inativo', 'poucas_vezes', 'desconto_alto', 'desconto_inflado', 'sem_opinioes', 'nota']
 
 export function notaDe(it: Pick<ItemCuradoria, 'rating' | 'avg_rating'>): number | null {
   return it.rating ?? it.avg_rating ?? null
@@ -106,7 +112,7 @@ export function semOpinioes(it: Pick<ItemCuradoria, 'n_reviews'>): boolean {
 
 // Primeiro filtro que o item não passa (null = passa em todos). `tercoCat` = preço-limite do terço mais barato da categoria.
 export function motivoCorte(it: ItemCuradoria, medianaCat: number | null | undefined, tercoCat?: number | null): MotivoCorte | null {
-  if (it.categoria === 'raquete') return 'raquete'
+  if (it.categoria === 'raquete' && it.marca_catalogo === false) return 'raquete_fora_catalogo'
   if (!it.ativo) return 'inativo'
   if (it.seen_count < VISTO_MIN && !it.is_official_store) return 'poucas_vezes'
   const d = descontoCrivel(it, medianaCat)
@@ -136,7 +142,7 @@ export function pontuar(it: ItemCuradoria, medianaCat: number | null | undefined
   const sConf = (it.is_official_store ? 0.6 : 0) + (it.is_full ? 0.4 : 0)
   const sCliques = clamp01(Math.log1p(Math.max(0, it.cliques30d)) / Math.log1p(CLIQUES_SATURA))
   const total = PESOS.nota * sNota + PESOS.preco * sPreco + PESOS.confianca * sConf + PESOS.cliques * sCliques
-    - (semOpinioes(it) ? PENALIDADE_SEM_OPINIOES : 0)
+    - (semOpinioes(it) ? PENALIDADE_SEM_OPINIOES : 0) + (it.ficha_slug ? BONUS_CATALOGO : 0)
   return { total: Math.round(total * 10000) / 10000, nota: sNota, preco: sPreco, confianca: sConf, cliques: sCliques }
 }
 
@@ -146,6 +152,7 @@ export interface ResultadoVitrine {
   vitrine: ItemVitrine[]
   porSecao: Record<SecaoVitrine, number>
   cortes: Record<MotivoCorte | 'similar' | 'marca' | 'fora_do_cupo', number>
+  cortesPorSecao: Record<SecaoVitrine, Partial<Record<MotivoCorte | 'similar' | 'marca' | 'fora_do_cupo', number>>>
   entraram: string[]
   sairam: string[]
   medianas: Partial<Record<AchadinhoCategoria, number>>
@@ -156,14 +163,20 @@ export function montarVitrine(items: ItemCuradoria[], marcas: string[]): Resulta
   const tercos = tercosPorCategoria(items)
   const cortes = Object.fromEntries([...MOTIVOS, 'similar', 'marca', 'fora_do_cupo'].map(m => [m, 0])) as ResultadoVitrine['cortes']
   const aprovados = new Map<SecaoVitrine, ItemCuradoria[]>(SECOES.map(s => [s, []]))
+  const cortesPorSecao = Object.fromEntries(SECOES.map(s => [s, {}])) as ResultadoVitrine['cortesPorSecao']
+  const conta = (s: SecaoVitrine, m: keyof ResultadoVitrine['cortes'], n = 1) => {
+    if (n <= 0) return
+    cortes[m] += n
+    cortesPorSecao[s][m] = (cortesPorSecao[s][m] ?? 0) + n
+  }
   for (const it of items) {
     const m = motivoCorte(it, medianas[it.categoria], tercos[it.categoria])
-    if (m) { cortes[m]++; continue }
+    if (m) { conta(it.categoria as SecaoVitrine, m); continue }
     aprovados.get(it.categoria as SecaoVitrine)!.push(it)
   }
 
   const vitrine: ItemVitrine[] = []
-  const porSecao = { raqueteira: 0, overgrip: 0, bola: 0 } as Record<SecaoVitrine, number>
+  const porSecao = { raquete: 0, raqueteira: 0, overgrip: 0, bola: 0 } as Record<SecaoVitrine, number>
   for (const secao of SECOES) {
     // Ordem estável (o banco não garante ordem) e, num grupo de parecidos, quem já está na vitrine continua sendo o representante:
     // sem isso, dois anúncios iguais de mesmo preço se revezavam a cada corrida.
@@ -172,15 +185,21 @@ export function montarVitrine(items: ItemCuradoria[], marcas: string[]): Resulta
         const inc = [g.principal, ...g.similares].find(m => m.vitrine_secao === secao)
         return inc ? { principal: inc, similares: [g.principal, ...g.similares].filter(m => m !== inc) } : g
       })
-    cortes.similar += grupos.reduce((s, g) => s + g.similares.length, 0)
+    conta(secao, 'similar', grupos.reduce((s, g) => s + g.similares.length, 0))
     const pontuados = grupos.map(g => ({ it: g.principal, score: pontuar(g.principal, medianas[secao]).total, chave: chaveMarca(g.principal, marcas) }))
       .sort((a, b) => b.score - a.score || a.it.price - b.it.price || a.it.item_id.localeCompare(b.it.item_id))
     // Lista com o limite de marca aplicado: as posições desta lista são o "rank" usado pela histerese.
     const usados = new Map<string, number>()
+    const fichasUsadas = new Set<string>()
     const lista: typeof pontuados = []
     for (const p of pontuados) {
+      // duas raquetes que levam à MESMA ficha do Turaquete: fica só a melhor
+      if (p.it.ficha_slug) {
+        if (fichasUsadas.has(p.it.ficha_slug)) { conta(secao, 'similar'); continue }
+        fichasUsadas.add(p.it.ficha_slug)
+      }
       const n = usados.get(p.chave) ?? 0
-      if (n >= POR_MARCA) { cortes.marca++; continue }
+      if (n >= POR_MARCA_SECAO[secao]) { conta(secao, 'marca'); continue }
       usados.set(p.chave, n + 1)
       lista.push(p)
     }
@@ -192,7 +211,7 @@ export function montarVitrine(items: ItemCuradoria[], marcas: string[]): Resulta
     })
     // 2) completa com os melhores
     for (const p of lista) { if (escolhidos.size >= cupo) break; escolhidos.add(p.it.item_id) }
-    cortes.fora_do_cupo += lista.length - escolhidos.size
+    conta(secao, 'fora_do_cupo', lista.length - escolhidos.size)
     const finais = lista.filter(p => escolhidos.has(p.it.item_id))
     finais.forEach((p, i) => vitrine.push({ item: p.it, secao, rank: i + 1, score: p.score }))
     porSecao[secao] = finais.length
@@ -203,6 +222,7 @@ export function montarVitrine(items: ItemCuradoria[], marcas: string[]): Resulta
     vitrine,
     porSecao,
     cortes,
+    cortesPorSecao,
     entraram: vitrine.filter(v => v.item.vitrine_secao !== v.secao).map(v => v.item.item_id),
     sairam: items.filter(i => i.vitrine_secao && !naVitrine.has(i.item_id)).map(i => i.item_id),
     medianas,
