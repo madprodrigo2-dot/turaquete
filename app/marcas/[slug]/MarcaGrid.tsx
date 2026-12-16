@@ -55,7 +55,7 @@ function RacketGridCard({ racket, topPickIds }: { racket: RacketWithInsights; to
       href={`/raquetes/${racket.slug}`}
       className={`group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col ${isTopPick ? 'border-2 border-gold-deep' : 'border border-aqua/20 hover:border-aqua/40'}`}
     >
-      <RacketImageTile src={racket.image_url} alt={racket.name} athlete={athlete} hoverScale topBadges={getTopAttributeBadges(racket.racket_insights)} />
+      <RacketImageTile src={racket.image_url} alt={racket.name} athlete={athlete} hoverScale imageFill="large" topBadges={getTopAttributeBadges(racket.racket_insights)} />
       <div className="p-3 flex flex-col gap-1 flex-1">
         <p className="text-tinta text-xs font-semibold leading-snug line-clamp-2 min-h-[33px]">{getDisplayName(racket)}</p>
         {price && <p className="text-coral font-bold text-sm">{price}</p>}

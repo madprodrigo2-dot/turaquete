@@ -14,6 +14,11 @@ interface Props {
   badgeSize?: 'card' | 'detail'
   // Passthrough to RacketBadgeOverlay — só os 3 callers aprovados devem passar isso.
   topBadges?: AttributeBadge[]
+  // 'large' = cards das grades de listagem (categoria, marca, carrosséis da
+  // home): menos respiro em volta da foto pra raquete aparecer maior, mais
+  // ainda no desktop. As fotos padronizadas (800x1020) já trazem ~13% de
+  // margem branca em cima/embaixo, então o padding padrão de 13% sobrava.
+  imageFill?: 'default' | 'large'
 }
 
 function Placeholder() {
@@ -28,9 +33,9 @@ function Placeholder() {
 // Single source of truth for the racket image tile + badge overlay.
 // Always uses relative + overflow-hidden so the badges are clipped to the tile
 // and can never escape card bounds or bleed over a sticky header (z-10 < z-30).
-export default function RacketImageTile({ src, alt, athlete, brandLogo, brandName, hoverScale, loading = 'lazy', badgeSize = 'card', topBadges }: Props) {
+export default function RacketImageTile({ src, alt, athlete, brandLogo, brandName, hoverScale, loading = 'lazy', badgeSize = 'card', topBadges, imageFill = 'default' }: Props) {
   return (
-    <div className="relative aspect-[800/1020] bg-white rounded-xl border border-tinta/8 overflow-hidden shrink-0 p-[13%]">
+    <div className={`relative aspect-[800/1020] bg-white rounded-xl border border-tinta/8 overflow-hidden shrink-0 ${imageFill === 'large' ? 'p-[8%] lg:p-[4%]' : 'p-[13%]'}`}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
