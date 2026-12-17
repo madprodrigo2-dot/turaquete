@@ -68,6 +68,7 @@ async function sendGa4ClickEvent(opts: {
   categoria: string
   cardOrigem: 'lista' | 'home'
   price: number | null
+  debug: boolean
 }) {
   const measurementId = process.env.NEXT_PUBLIC_GA_ID
   const apiSecret = process.env.GA4_API_SECRET
@@ -90,6 +91,8 @@ async function sendGa4ClickEvent(opts: {
     eventParams.value = opts.price
     eventParams.currency = 'BRL'
   }
+  // Cookie turaquete_ga_debug=1 => o evento aparece no DebugView do GA4 (eventos MP não aparecem lá sem debug_mode).
+  if (opts.debug) eventParams.debug_mode = true
 
   await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${measurementId}&api_secret=${apiSecret}`, {
     method: 'POST',
@@ -192,6 +195,7 @@ export default async function IrAchadinhoPage({
           categoria: String(ach.categoria),
           cardOrigem: origem,
           price,
+          debug: cookieStore.get('turaquete_ga_debug')?.value === '1',
         }).catch((e: unknown) => console.error('[achadinho] ga4 falhou:', e instanceof Error ? e.message : String(e)))
       : Promise.resolve(),
   ])
