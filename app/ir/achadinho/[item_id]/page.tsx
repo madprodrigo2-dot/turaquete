@@ -24,6 +24,80 @@ function destinoMl(url: string): string | null {
 }
 const brl = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
+// Helpers de GA copiados de /ir/[slug] (mesma lógica; lá não foram tocados). Manter em sincronia se mudar um deles.
+// _ga: GA1.X.<a>.<b> — client_id = "<a>.<b>". Sem cookie => UUID (mas o envio exige o cookie, ver abaixo).
+function gaClientId(raw: string | undefined): string {
+  if (raw) {
+    const parts = raw.split('.')
+    if (parts.length >= 4) return `${parts[2]}.${parts[3]}`
+  }
+  return crypto.randomUUID()
+}
+
+// _ga_STREAM_ID: GS1.1.<session_id>.<session_number>... (legado) ou GS2.1.s<session_id>$o<session_number>$... (atual).
+function gaSessionInfo(raw: string | undefined): { session_id: string; session_number: number } | null {
+  if (!raw) return null
+  const parts = raw.split('.')
+  if (parts.length < 3) return null
+  if (parts[0] === 'GS1') {
+    if (parts.length < 4) return null
+    const session_id = parts[2]
+    const session_number = parseInt(parts[3], 10)
+    if (!session_id || isNaN(session_number)) return null
+    return { session_id, session_number }
+  }
+  if (parts[0] === 'GS2') {
+    const fields = parts[2].split('$')
+    const session_id = fields.find(f => f.startsWith('s'))?.slice(1)
+    const oField = fields.find(f => f.startsWith('o'))
+    const session_number = oField ? parseInt(oField.slice(1), 10) : NaN
+    if (!session_id || isNaN(session_number)) return null
+    return { session_id, session_number }
+  }
+  return null
+}
+
+// "click_comprar" via Measurement Protocol, igual ao /ir/[slug] + origem="achadinhos" para separar no GA4.
+// Com o mesmo client_id/session_id do navegador, o evento cai na sessão da visita (e herda utm/gclid dela).
+// Erros são engolidos: nunca podem afetar o redirect.
+async function sendGa4ClickEvent(opts: {
+  clientId: string
+  sessionInfo: { session_id: string; session_number: number } | null
+  itemId: string
+  name: string
+  categoria: string
+  cardOrigem: 'lista' | 'home'
+  price: number | null
+}) {
+  const measurementId = process.env.NEXT_PUBLIC_GA_ID
+  const apiSecret = process.env.GA4_API_SECRET
+  if (!measurementId || !apiSecret) return
+
+  const eventParams: Record<string, unknown> = {
+    origem: 'achadinhos',
+    link_type: 'achadinho',
+    item_id: opts.itemId,
+    item_name: opts.name.slice(0, 100),
+    categoria: opts.categoria,
+    card_origem: opts.cardOrigem,
+    engagement_time_msec: 1,
+  }
+  if (opts.sessionInfo) {
+    eventParams.session_id = opts.sessionInfo.session_id
+    eventParams.session_number = opts.sessionInfo.session_number
+  }
+  if (opts.price) {
+    eventParams.value = opts.price
+    eventParams.currency = 'BRL'
+  }
+
+  await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${measurementId}&api_secret=${apiSecret}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ client_id: opts.clientId, events: [{ name: 'click_comprar', params: eventParams }] }),
+  })
+}
+
 export default async function IrAchadinhoPage({
   params,
   searchParams,
@@ -65,6 +139,9 @@ export default async function IrAchadinhoPage({
   const hasGaCookie = !!cookieStore.get('_ga')?.value
   const hasSessionCookie = !!(streamCookieName && cookieStore.get(streamCookieName)?.value)
   const noHumanSignal = !hasGaCookie && !hasSessionCookie
+  const clientId = gaClientId(cookieStore.get('_ga')?.value)
+  const sessionInfo = gaSessionInfo(streamCookieName ? cookieStore.get(streamCookieName)?.value : undefined)
+  const price = ach.price != null && Number(ach.price) > 0 ? Number(ach.price) : null
 
   const ipHash = rawIp && process.env.IP_HASH_SALT
     ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rawIp + process.env.IP_HASH_SALT))))
@@ -104,6 +181,18 @@ export default async function IrAchadinhoPage({
       .then(({ error }) => { if (error) console.error('[achadinho_clicks] insert falhou:', error.message) }),
     !isTest && !noHumanSignal
       ? sendTelegram(texto).catch((e: unknown) => console.error('[achadinho] telegram falhou:', e instanceof Error ? e.message : String(e)))
+      : Promise.resolve(),
+    // Mesma condição do /ir/[slug]: sem teste/bot, com sinal humano e com cookie _ga (client_id real).
+    !isTest && !noHumanSignal && hasGaCookie
+      ? sendGa4ClickEvent({
+          clientId,
+          sessionInfo,
+          itemId: item_id,
+          name: String(ach.name),
+          categoria: String(ach.categoria),
+          cardOrigem: origem,
+          price,
+        }).catch((e: unknown) => console.error('[achadinho] ga4 falhou:', e instanceof Error ? e.message : String(e)))
       : Promise.resolve(),
   ])
 
