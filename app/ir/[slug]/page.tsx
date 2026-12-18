@@ -12,6 +12,8 @@ import { getSupabaseAdmin } from '@/lib/supabase'
 import { headers } from 'next/headers'
 import { auth } from '@/auth'
 import { checkClickRateLimit } from '@/lib/rate-limit'
+import { linkAfiliadoPermitido } from '@/lib/preco'
+import { semParametrosMatt } from '@/lib/ml-afiliado'
 
 export const dynamic = 'force-dynamic'
 
@@ -228,8 +230,8 @@ export default async function IrPage({
   if (!racket) notFound()
 
   // Priority:
-  // a. affiliate_url + is_active !== false → afiliado ML
-  // b. affiliate_url + is_active === false → busca ML (fallback search)
+  // a. affiliate_url + ativa e em linha → afiliado ML
+  // b. affiliate_url + is_active === false ou fora_de_linha → busca ML (fallback search, sem tag)
   // c. no affiliate_url + SEARCH_FALLBACK_UNCOVERED → busca ML
   // d. source_url → oficial
   // e. nothing → 404
@@ -237,11 +239,11 @@ export default async function IrPage({
   let tipo: 'afiliado' | 'oficial' | 'busca'
   let destination_type: string
 
-  if (racket.affiliate_url && racket.is_active !== false) {
+  if (racket.affiliate_url && linkAfiliadoPermitido(racket)) {
     ctaUrl = racket.affiliate_url
     tipo = 'afiliado'
     destination_type = 'ml'
-  } else if (racket.affiliate_url && racket.is_active === false) {
+  } else if (racket.affiliate_url) {
     ctaUrl = buildMlSearchUrl(racket)
     tipo = 'busca'
     destination_type = 'ml'
@@ -274,6 +276,14 @@ export default async function IrPage({
   // passam pelo regex de UA e pelo rate-limit por IP, mas nunca têm esses sinais.
   // O clique continua registrado em link_clicks; só não dispara Telegram/GA4.
   const noHumanSignal = !hasGaCookie && !hasSessionCookie && !sessionId
+
+  // Regra de suspensão do programa ML Afiliados: tráfego não orgânico (robôs, cliques automatizados) no link de
+  // afiliado pode suspender a conta. Clique de bot (UA) ou sem nenhum sinal humano NÃO vai ao link de afiliado:
+  // vai ao anúncio limpo (ml_url, sem parâmetros de afiliado) ou, sem ml_url, à ficha da raquete no site.
+  // O clique continua registrado em link_clicks (destination_url = destino real).
+  if (tipo === 'afiliado' && (isBot || noHumanSignal)) {
+    ctaUrl = racket.ml_url ? semParametrosMatt(racket.ml_url) : `/raquetes/${racket.slug}`
+  }
 
   const ipHash = rawIp && process.env.IP_HASH_SALT
     ? Array.from(

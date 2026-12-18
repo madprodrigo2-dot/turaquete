@@ -17,6 +17,7 @@ import SearchBar from './SearchBar'
 import AchadinhosCarousel from './AchadinhosCarousel'
 import AchadinhosInfo from './AchadinhosInfo'
 import type { AchadinhoCard } from '@/lib/achadinhos-home'
+import { linkAfiliadoPermitido } from '@/lib/preco'
 
 interface Props {
   onStart: () => void
@@ -417,7 +418,7 @@ function FeaturedCard({ racket }: { racket: RacketWithInsights }) {
     : typeof _athleteRaw2 === 'string' ? _athleteRaw2 : undefined
   const hasLink  = !!(racket.affiliate_url ?? racket.source_url)
   const ctaHref  = hasLink ? `/ir/${racket.slug}` : null
-  const linkTipo = racket.affiliate_url ? 'afiliado' : 'oficial'
+  const linkTipo = linkAfiliadoPermitido(racket) ? 'afiliado' : 'oficial'
 
   return (
     <>
@@ -447,6 +448,7 @@ function FeaturedCard({ racket }: { racket: RacketWithInsights }) {
           {/* lg+: preço + botões descem juntos (mt-auto) para todas as cards da fila terminarem alinhadas */}
           {price && <p className="font-heading text-coral font-bold text-sm lg:text-xl lg:mt-auto">{price}</p>}
           {ctaHref ? (
+            <>
             <a
               href={ctaHref}
               target="_blank"
@@ -454,8 +456,12 @@ function FeaturedCard({ racket }: { racket: RacketWithInsights }) {
               onClick={() => sendGAEvent('event', linkTipo === 'afiliado' ? 'clique_afiliado' : 'clique_loja_oficial', { racket: racket.slug })}
               className={`mt-auto ${price ? 'lg:mt-0' : ''} w-full text-center border border-coral/50 text-coral text-xs font-semibold py-2 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight`}
             >
-              Ver na loja →
+              Ver no Mercado Livre →
             </a>
+            {linkTipo === 'afiliado' && (
+              <p className="text-center text-[9px] text-tinta/40 -mt-1.5 leading-none">Link de afiliado</p>
+            )}
+            </>
           ) : (
             <span className="mt-auto w-full text-center rounded-xl bg-tinta/5 text-tinta/35 text-xs font-semibold py-2 cursor-not-allowed select-none block">
               Em breve nas lojas

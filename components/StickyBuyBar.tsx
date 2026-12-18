@@ -61,8 +61,11 @@ export default function StickyBuyBar({ price, href, racketName, racketSlug, link
         linkTipo={linkTipo}
         className="pointer-events-auto w-full bg-coral text-white font-semibold text-base py-3 rounded-2xl shadow-cta active:scale-[0.98] transition-all text-center block"
       >
-        {price ? `Ver na loja → ${price}` : 'Ver na loja →'}
+        {price ? `Ver no Mercado Livre → ${price}` : 'Ver preço no Mercado Livre →'}
       </BuyButton>
+      {linkTipo === 'afiliado' && (
+        <p className="pointer-events-auto text-center text-[9px] text-tinta/45 mt-1 leading-none">Link de afiliado</p>
+      )}
     </div>
   )
 }

@@ -142,8 +142,11 @@ export default function RankingPageLayout({ title, subtitle, entries, updatedAtL
                     rel="noopener noreferrer sponsored"
                     className="mt-auto w-fit text-center rounded-full bg-coral text-white text-xs font-heading font-semibold py-2 px-4 shadow-cta hover:scale-[1.02] active:scale-[0.98] transition-all"
                   >
-                    Ver na loja →
+                    Ver no Mercado Livre →
                   </Link>
+                  {r.affiliate_url && (
+                    <span className="text-[9px] text-tinta/40 leading-none -mt-1">Link de afiliado</span>
+                  )}
                 </div>
               </div>
             )

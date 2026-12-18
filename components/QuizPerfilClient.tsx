@@ -383,9 +383,8 @@ function Question({
 // ── Raquetes Section ──────────────────────────────────────────────────────────
 
 function RaquetesMiniCard({ card, winner }: { card: QuizRaqueteCard; winner: ArquetipoSlug }) {
-  const price = card.price
-    ? `R$ ${card.price.toLocaleString('pt-BR', { minimumFractionDigits: 0 })}`
-    : null
+  // card.price vem de lib/quiz-raquetes.ts, gerado estaticamente (data do arquivo): não é preço atual do anúncio,
+  // então não é exibido (regra de preço desatualizado, ver lib/preco.ts).
 
   const handleClick = () => {
     track('quiz_raquete_click', { arquetipo: winner, racket_slug: card.slug })
@@ -426,9 +425,6 @@ function RaquetesMiniCard({ card, winner }: { card: QuizRaqueteCard; winner: Arq
           <p className="text-xs" style={{ color: 'rgba(14,58,64,0.45)' }}>{card.marca}</p>
         </div>
 
-        {price && (
-          <p className="font-heading font-bold text-xs" style={{ color: '#FF5E3A' }}>{price}</p>
-        )}
 
         {card.destaques.length > 0 && (
           <div className="flex flex-wrap gap-1">
@@ -450,8 +446,9 @@ function RaquetesMiniCard({ card, winner }: { card: QuizRaqueteCard; winner: Arq
           className="mt-auto block text-center rounded-xl text-xs font-heading font-semibold py-2 transition-all hover:opacity-90 active:scale-[0.98]"
           style={{ background: '#FF5E3A', color: 'white' }}
         >
-          Ver na loja →
+          Ver no Mercado Livre →
         </a>
+        <p className="text-[9px] text-center leading-none -mt-0.5" style={{ color: 'rgba(14,58,64,0.4)' }}>Link de afiliado</p>
       </div>
     </div>
   )

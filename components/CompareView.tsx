@@ -316,8 +316,11 @@ export default function CompareView({ rackets, topPickIds }: Props) {
                     className="mt-1 text-[11px] font-medium px-2.5 py-1 rounded-lg w-fit transition-colors"
                     style={{ backgroundColor: `${color}15`, color }}
                   >
-                    Ver na loja →
+                    Ver no Mercado Livre →
                   </a>
+                )}
+                {r.affiliate_url && (
+                  <span className="text-[9px] text-tinta/40 leading-none">Link de afiliado</span>
                 )}
                 <div className="flex flex-wrap gap-1 mt-0.5">
                   {nivel && (

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getSupabase } from '@/lib/supabase'
 import { athletesFromSpecs } from '@/lib/racketSearch'
+import { precoExibivel } from '@/lib/preco'
 
 export const revalidate = 300
 
@@ -8,6 +9,10 @@ type Row = {
   name: string
   slug: string
   price: number | null
+  price_updated_at: string | null
+  last_sync_status: string | null
+  is_active: boolean | null
+  fora_de_linha: boolean | null
   nome_base: string | null
   model_year: number | null
   specs_extra: Record<string, unknown> | null
@@ -18,7 +23,7 @@ export async function GET() {
   const sb = getSupabase()
   const { data, error } = await sb
     .from('rackets')
-    .select('name, slug, price, nome_base, model_year, specs_extra, brands(name)')
+    .select('name, slug, price, price_updated_at, last_sync_status, is_active, fora_de_linha, nome_base, model_year, specs_extra, brands(name)')
     .eq('publicada', true)
     .order('name')
 
@@ -27,7 +32,7 @@ export async function GET() {
   const items = ((data ?? []) as Row[]).map(r => ({
     name: r.name,
     slug: r.slug,
-    price: r.price,
+    price: precoExibivel(r) ? r.price : null, // preço velho/falho não aparece (lib/preco.ts)
     nome_base: r.nome_base,
     model_year: r.model_year,
     atletas: athletesFromSpecs(r.specs_extra),

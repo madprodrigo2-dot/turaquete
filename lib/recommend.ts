@@ -3,6 +3,7 @@ import { getSupabase } from './supabase'
 import { scoreRacket } from './scorer'
 import { getSaidaDeBola } from './saidaBola'
 import { classifyCore } from './motor'
+import { precoExibivel } from './preco'
 import type { FilterStep } from './debug-types'
 
 // Inline para evitar dependência circular com nivel.ts (que importa RacketWithInsights daqui).
@@ -108,6 +109,8 @@ export interface RacketWithInsights {
   specs_extra: Record<string, unknown> | null
   publicada: boolean
   is_active: boolean | null
+  fora_de_linha?: boolean | null
+  ml_url?: string | null
   racket_insights: Insights | null
   brands?: { name: string; slug?: string; logo_url?: string | null } | null
 }
@@ -120,10 +123,15 @@ export interface RecommendedRacket {
 }
 
 // Supabase returns one-to-many joins as arrays — normalise to single object
+// Também esconde preço desatualizado/falho/de raquete fora de linha (ver lib/preco.ts): todo caminho público
+// passa por aqui, então price=null basta para a UI mostrar "ver preço no Mercado Livre" em vez de um valor velho.
 function normalizeRacket(raw: unknown): RacketWithInsights {
   const r = raw as RacketWithInsights & { racket_insights: unknown }
+  const mostraPreco = precoExibivel(r)
   return {
     ...r,
+    price: mostraPreco ? r.price : null,
+    price_previous: mostraPreco ? r.price_previous : null,
     racket_insights: Array.isArray(r.racket_insights)
       ? ((r.racket_insights[0] as Insights) ?? null)
       : (r.racket_insights as Insights | null),
@@ -133,7 +141,7 @@ function normalizeRacket(raw: unknown): RacketWithInsights {
 const SELECT_FIELDS = `
   id, name, slug, nome_base, model_year, racket_family_count, weight_g, balance, format,
   face_material, core, price, price_previous, price_updated_at, last_sync_status, updated_at, created_at, currency, affiliate_url, source_url, image_url, technologies,
-  specs_extra, publicada, is_active,
+  specs_extra, publicada, is_active, fora_de_linha, ml_url,
   brands ( name, slug, logo_url ),
   racket_insights (
     power, control, comfort, maneuverability, stability, spin, forgiveness,
@@ -962,7 +970,8 @@ export async function getRaquetasPorOrcamento(max: number): Promise<RacketWithIn
     .not('price', 'is', null)
     .order('price')
   if (error) throw new Error(`Supabase: ${error.message}`)
-  return ((data as unknown[]) ?? []).map(normalizeRacket)
+  // Preço escondido (desatualizado) não pode figurar numa lista "até R$ X".
+  return ((data as unknown[]) ?? []).map(normalizeRacket).filter(r => r.price != null)
 }
 
 // ── "Melhor custo-benefício" ─────────────────────────────────────────────────

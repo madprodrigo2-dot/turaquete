@@ -31,6 +31,7 @@ import PdpNivelBar from '@/components/pdp/PdpNivelBar'
 import PdpAdnRapido from '@/components/pdp/PdpAdnRapido'
 import PdpComportamento from '@/components/pdp/PdpComportamento'
 import { PdpSpecs, PdpTecnologias } from '@/components/pdp/PdpSpecs'
+import { linkAfiliadoPermitido } from '@/lib/preco'
 
 // Ficha redesenhada (PDP), ativa para o catálogo inteiro. Para voltar ao piloto
 // (só as marcas de PDP_NOVO_MARCAS, resto com a ficha antiga): PDP_NOVO_TODAS = false.
@@ -113,7 +114,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
   const buyUrl   = racket.affiliate_url ?? racket.source_url
   const hasLink  = !!(buyUrl || SEARCH_FALLBACK_UNCOVERED)
   const irUrl    = hasLink ? `/ir/${racket.slug}` : null
-  const linkTipo: 'afiliado' | 'oficial' = racket.affiliate_url ? 'afiliado' : 'oficial'
+  const linkTipo: 'afiliado' | 'oficial' = linkAfiliadoPermitido(racket) ? 'afiliado' : 'oficial'
 
   const product = {
     '@context': 'https://schema.org',
@@ -281,8 +282,11 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                       : 'shadow-md'
                   }`}
                 >
-                  {price ? `Ver na loja → ${price}` : 'Ver na loja →'}
+                  {price ? `Ver no Mercado Livre → ${price}` : 'Ver preço no Mercado Livre →'}
                 </BuyButton>
+                {linkTipo === 'afiliado' && (
+                  <p className="text-center text-[10px] text-tinta/40 mt-1.5 leading-none">Link de afiliado</p>
+                )}
                 </div>
               ) : (
                 <Link

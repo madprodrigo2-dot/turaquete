@@ -20,7 +20,7 @@ export default function SiteFooter() {
       }`}
     >
       <p>
-        Alguns links neste site são de afiliado. Podemos receber comissão sobre compras realizadas por esses links,
+        Alguns links neste site são de afiliado (publicidade). Podemos receber comissão sobre compras realizadas por esses links,
         sem custo adicional para você. Isso não influencia nossas recomendações.{' '}
         <a href="/termos" className="underline underline-offset-2 hover:text-tinta/60 transition-colors">
           Política de afiliados

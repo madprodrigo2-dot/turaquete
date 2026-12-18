@@ -9,6 +9,7 @@ import { NIVEL_LABEL } from './SpecsGrid'
 import { derivarNivel } from '@/lib/nivel'
 import { getDisplayName } from '@/lib/displayName'
 import { Hexagon } from '@phosphor-icons/react'
+import { linkAfiliadoPermitido } from '@/lib/preco'
 
 interface Props {
   racket: RacketWithInsights
@@ -72,7 +73,7 @@ export default function RacketCard({ racket, razao, sessionId, calce, custoBenef
   const ctaHref  = hasLink
     ? `/ir/${racket.slug}${sessionId ? `?s=${sessionId}` : ''}`
     : null
-  const linkTipo = racket.affiliate_url ? 'afiliado' : 'oficial'
+  const linkTipo = linkAfiliadoPermitido(racket) ? 'afiliado' : 'oficial'
 
   const price = racket.price
     ? `R$ ${racket.price.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`
@@ -219,6 +220,7 @@ export default function RacketCard({ racket, razao, sessionId, calce, custoBenef
           )}
 
           {ctaHref ? (
+            <>
             <a
               href={ctaHref}
               target="_blank"
@@ -232,8 +234,12 @@ export default function RacketCard({ racket, razao, sessionId, calce, custoBenef
               }}
               className="mt-auto w-full text-center rounded-full bg-coral text-white text-xs font-heading font-semibold py-2 px-3 shadow-cta hover:scale-[1.02] hover:shadow-[0_6px_20px_rgba(255,94,58,0.38)] active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CC0BE] focus-visible:ring-offset-1"
             >
-              Ver na loja →
+              Ver no Mercado Livre →
             </a>
+            {linkTipo === 'afiliado' && (
+              <p className="text-center text-[9px] text-tinta/40 mt-1 leading-none">Link de afiliado</p>
+            )}
+            </>
           ) : (
             <span className="mt-auto w-full text-center rounded-full bg-tinta/5 text-tinta/30 text-xs font-heading font-semibold py-2 px-3 cursor-not-allowed select-none block">
               Em breve nas lojas
