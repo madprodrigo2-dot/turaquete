@@ -10,7 +10,7 @@ describe('precoExibivel', () => {
     expect(precoExibivel(base, AGORA)).toBe(true)
     expect(precoExibivel({ ...base, price_updated_at: diasAtras(PRECO_MAX_DIAS) }, AGORA)).toBe(true)
   })
-  it('esconde preço com mais de 7 dias ou sem data', () => {
+  it('esconde preço com mais de 10 dias ou sem data', () => {
     expect(precoExibivel({ ...base, price_updated_at: diasAtras(PRECO_MAX_DIAS + 0.1) }, AGORA)).toBe(false)
     expect(precoExibivel({ ...base, price_updated_at: null }, AGORA)).toBe(false)
   })

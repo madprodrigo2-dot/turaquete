@@ -3,13 +3,13 @@
 // Por que existe (2026-12-18, aviso do programa ML Afiliados): mostrar um preço que já não é o do anúncio é
 // propaganda enganosa aos olhos do programa, e mandar ao link de afiliado uma raquete que saiu de linha leva
 // o usuário a um anúncio morto. Então:
-//  - Preço só aparece se o sync (cron sync-precos) confirmou o valor nos últimos PRECO_MAX_DIAS dias, o último
+//  - Preço só aparece se o sync (cron sync-precos) confirmou o valor nos últimos PRECO_MAX_DIAS (10) dias, o último
 //    sync não falhou e a raquete está ativa e em linha. Fora disso o site mostra "ver preço no Mercado Livre".
 //  - Link de afiliado só para raquete ativa (is_active !== false) e em linha (fora_de_linha !== true).
 //
-// O cron roda 1x/dia com ~60 raquetes por execução (ciclo de ~5 dias), então 7 dias deixa folga de um ciclo.
+// O cron roda 1x/dia com ~60 raquetes por execução (ciclo de ~5 dias); 10 dias = janela de elegibilidade do cron (TEN_DAYS_MS).
 
-export const PRECO_MAX_DIAS = 7
+export const PRECO_MAX_DIAS = 10
 const DIA_MS = 24 * 60 * 60 * 1000
 
 type RacketPreco = {
