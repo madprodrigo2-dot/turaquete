@@ -1,4 +1,3 @@
-const AFFILIATE_TAG = 'matt_word=turaquete&matt_tool=94105833'
 
 export const SEARCH_FALLBACK_UNCOVERED = true
 
@@ -26,5 +25,6 @@ export function buildMlSearchUrl(racket: {
     ? racket.name.slice(brand.length).trim()
     : racket.name
   const term = slugify(`raquete beach tennis ${brand} ${racketPart}`)
-  return `https://lista.mercadolivre.com.br/${term}?${AFFILIATE_TAG}`
+  // Sem tag de afiliado: o programa ML só aceita links gerados nas ferramentas oficiais (aviso de 2026-12-18).
+  return `https://lista.mercadolivre.com.br/${term}`
 }

@@ -2,7 +2,7 @@
  * Filtro de achadinhos: só raquetes/overgrips/bolas/raqueteiras de beach tennis. Nomes reais vistos no PLP do ML.
  */
 import { describe, test, expect } from 'vitest'
-import { classificar, normalizarItem, linkAfiliado } from '../achadinhos'
+import { classificar, normalizarItem, linkAnuncioMl } from '../achadinhos'
 
 const R = 'MLB-PADDLE_TENNIS_RACKETS'
 const G = 'MLB-GRIPS_AND_OVERGRIPS'
@@ -60,9 +60,12 @@ describe('normalizarItem', () => {
   })
 })
 
-describe('linkAfiliado', () => {
-  test('acrescenta a tag com ? ou & conforme a URL', () => {
-    expect(linkAfiliado('https://a/b')).toBe('https://a/b?matt_word=turaquete&matt_tool=94105833')
-    expect(linkAfiliado('https://a/b?pdp_filters=item_id%3AMLB1')).toBe('https://a/b?pdp_filters=item_id%3AMLB1&matt_word=turaquete&matt_tool=94105833')
+describe('linkAnuncioMl', () => {
+  test('nunca acrescenta tag de afiliado (regras do programa ML)', () => {
+    expect(linkAnuncioMl('https://a.com/b')).toBe('https://a.com/b')
+    expect(linkAnuncioMl('https://a.com/b?pdp_filters=item_id%3AMLB1')).toBe('https://a.com/b?pdp_filters=item_id%3AMLB1')
+  })
+  test('remove matt_* que já venha na URL', () => {
+    expect(linkAnuncioMl('https://a.com/b?x=1&matt_word=t&matt_tool=9')).toBe('https://a.com/b?x=1')
   })
 })

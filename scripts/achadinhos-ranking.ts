@@ -2,7 +2,7 @@
 // está no catálogo, limita a 2 por marca/vendedor e ordena pelo % CALCULADO. Uso: npx tsx scripts/achadinhos-ranking.ts
 import { readFileSync } from 'fs'
 import { createClient } from '@supabase/supabase-js'
-import { buscarCandidatos, linkAfiliado } from '../lib/achadinhos'
+import { buscarCandidatos, linkAnuncioMl } from '../lib/achadinhos'
 import { montarRanking, type CatalogoRaquete } from '../lib/achadinhos-ranking'
 
 const env: Record<string, string> = {}
@@ -26,7 +26,7 @@ async function main() {
   ranking.forEach((c, i) => {
     console.log(`${String(i + 1).padStart(2)}. ${String(c.discount_pct).padStart(2)}% | ${c.categoria.padEnd(10)} | ${brl(c.price).padStart(11)} (ref ${brl(c.regular_price)}) | [${c.chave}] ${(c.seller_name ?? '-').slice(0, 18)}${c.is_official_store ? ' (loja oficial)' : ''}`)
     console.log(`     ${c.name.slice(0, 100)}`)
-    console.log(`     ${linkAfiliado(c.url)}`)
+    console.log(`     ${linkAnuncioMl(c.url)}`)
   })
   console.log('\n=== EXCLUÍDOS: já estão no catálogo ===')
   excluidosCatalogo.forEach(e => console.log(`  ${e.cand.discount_pct}% ${brl(e.cand.price)} | ${e.cand.name.slice(0, 70)}  ==> ${e.catalogo.name} (${e.catalogo.slug})`))

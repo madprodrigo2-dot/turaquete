@@ -220,8 +220,15 @@ export async function buscarCandidatos(geckoKey: string, paginas = 3, delayMs = 
   return out
 }
 
-// Link de afiliado: o anúncio específico + a tag do Turaquete (mesmo padrão das raquetes do catálogo).
-export function linkAfiliado(url: string): string {
-  const sep = url.includes('?') ? '&' : '?'
-  return `${url}${sep}matt_word=turaquete&matt_tool=94105833`
+// Link do anúncio no ML SEM tag de afiliado. As regras do programa de Afiliados ML só aceitam links gerados nas
+// ferramentas oficiais do ML (proibido montar/editar link ou gerar por método automatizado): aviso do ML em 2026-12-18.
+// Os achadinhos vêm de busca automática, então nunca levam tag; se a URL já vier com matt_*, a tag é removida.
+export function linkAnuncioMl(url: string): string {
+  try {
+    const u = new URL(url)
+    for (const k of [...u.searchParams.keys()]) if (k.startsWith('matt_')) u.searchParams.delete(k)
+    return u.toString()
+  } catch {
+    return url
+  }
 }

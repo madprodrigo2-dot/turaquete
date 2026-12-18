@@ -5,7 +5,7 @@ import { auth } from '@/auth'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { checkClickRateLimit } from '@/lib/rate-limit'
 import { sendTelegram } from '@/lib/telegram'
-import { linkAfiliado } from '@/lib/achadinhos'
+import { linkAnuncioMl } from '@/lib/achadinhos'
 
 // Redireciona para o anúncio do achadinho no Mercado Livre e registra o clique na tabela PRÓPRIA achadinho_clicks
 // (nunca em link_clicks: os achadinhos não entram nas estatísticas das raquetas do catálogo). Mesmo filtro de bots do
@@ -14,10 +14,10 @@ export const metadata: Metadata = { robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-// URL de destino com a tag de afiliado, ou null se o anúncio não for do próprio Mercado Livre.
+// URL do anúncio (sem tag de afiliado, ver linkAnuncioMl), ou null se o anúncio não for do próprio Mercado Livre.
 function destinoMl(url: string): string | null {
   try {
-    return /(^|\.)mercadolivre\.com\.br$/.test(new URL(url).hostname) ? linkAfiliado(url) : null
+    return /(^|\.)mercadolivre\.com\.br$/.test(new URL(url).hostname) ? linkAnuncioMl(url) : null
   } catch {
     return null
   }
