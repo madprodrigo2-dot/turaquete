@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react'
 import AfiliadoRow from './AfiliadoRow'
 import { buildMlSearchUrl } from '@/lib/ml-search'
-import { isLinkOficialMl } from '@/lib/ml-afiliado'
+import { tipoAfiliado } from '@/lib/afiliados-tipo'
 
 export interface RowData {
   id: number
@@ -18,23 +18,19 @@ export interface RowData {
   price_updated_at: string | null
   fallbackUrl: string | null
   model_year: number | null
+  fora_de_linha?: boolean | null
 }
 
-type FilterKey = 'all' | 'afiliado' | 'inativos' | 'sem_preco' | 'montado' | 'source' | 'sem_link'
+type FilterKey = 'all' | 'afiliado' | 'inativos' | 'fora_linha' | 'sem_preco' | 'montado' | 'source' | 'sem_link'
 type SortCol   = 'name' | 'price' | 'tipo' | 'status' | 'year'
 type SortDir   = 'asc' | 'desc'
 
 function getTipo(r: RowData): FilterKey {
-  if (r.is_active === false && r.affiliate_url)                    return 'inativos'
-  if (r.affiliate_url && !isLinkOficialMl(r.affiliate_url))       return 'montado'
-  if (r.affiliate_url && !r.price_updated_at)                      return 'sem_preco'
-  if (r.affiliate_url)                                             return 'afiliado'
-  if (r.source_url)                                                return 'source'
-  return 'sem_link'
+  return tipoAfiliado(r)
 }
 
 const TIPO_ORDER: Record<FilterKey, number> = {
-  inativos: 0, montado: 1, sem_preco: 2, sem_link: 3, source: 4, afiliado: 5, all: 6,
+  inativos: 0, montado: 1, fora_linha: 2, sem_preco: 3, sem_link: 4, source: 5, afiliado: 6, all: 7,
 }
 
 const FILTER_LABELS_DEFAULT: Record<FilterKey, string> = {
@@ -42,7 +38,8 @@ const FILTER_LABELS_DEFAULT: Record<FilterKey, string> = {
   afiliado:  '✓ Link oficial',
   inativos:  '🔍 Inativos',
   sem_preco: '⏰ Sem preço',
-  montado:   '⚠ Link montado (refazer)',
+  montado:   '⚠ Sem link oficial (fallback sem tag): refazer',
+  fora_linha: '⏸ Fora de linha / inativa: não precisa refazer',
   source:    '🔗 Só source',
   sem_link:  '❌ Sem link',
 }
@@ -57,6 +54,7 @@ const FILTER_STYLES: Record<FilterKey, { active: string; inactive: string }> = {
   inativos:  { active: 'bg-amber-500 text-white',   inactive: 'bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200' },
   sem_preco: { active: 'bg-orange-500 text-white',  inactive: 'bg-orange-50 text-orange-600 hover:bg-orange-100 border border-orange-200' },
   montado:   { active: 'bg-orange-500 text-white',  inactive: 'bg-orange-50 text-orange-600 hover:bg-orange-100 border border-orange-200' },
+  fora_linha: { active: 'bg-gray-500 text-white',   inactive: 'bg-gray-50 text-gray-500 hover:bg-gray-100 border border-gray-200' },
   source:    { active: 'bg-gray-500 text-white',    inactive: 'bg-gray-50 text-gray-600 hover:bg-gray-100 border border-gray-200' },
   sem_link:  { active: 'bg-red-500 text-white',     inactive: 'bg-red-50 text-red-600 hover:bg-red-100 border border-red-200' },
 }
@@ -74,7 +72,7 @@ export default function AfiliadoTable({ rows, brands, searchFallbackActive = fal
 
   // Counts per tipo (before brand/q filter, for chips)
   const counts = useMemo(() => {
-    const c: Record<FilterKey, number> = { all: rows.length, afiliado: 0, inativos: 0, sem_preco: 0, montado: 0, source: 0, sem_link: 0 }
+    const c: Record<FilterKey, number> = { all: rows.length, afiliado: 0, inativos: 0, fora_linha: 0, sem_preco: 0, montado: 0, source: 0, sem_link: 0 }
     for (const r of rows) c[getTipo(r)]++
     return c
   }, [rows])
@@ -126,7 +124,7 @@ export default function AfiliadoTable({ rows, brands, searchFallbackActive = fal
 
       {/* Filters row */}
       <div className="flex items-center gap-2 flex-wrap">
-        {(['all', 'afiliado', 'inativos', 'sem_preco', 'montado', 'source', 'sem_link'] as FilterKey[]).map(f => {
+        {(['all', 'afiliado', 'inativos', 'sem_preco', 'montado', 'fora_linha', 'source', 'sem_link'] as FilterKey[]).map(f => {
           const count = counts[f]
           if (f !== 'all' && f !== 'afiliado' && count === 0) return null
           const styles = FILTER_STYLES[f]

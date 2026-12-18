@@ -75,7 +75,7 @@ export default function AfiliadoRow({ id, name, brandName, price, publicada, isA
           ? <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">🔗 oficial</span>
           : <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-500">⚠ sem link</span>
       : !oficial
-        ? <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-orange-50 text-orange-600" title="Link montado à mão (URL + matt_word). Refazer no Gerador de link oficial do ML.">⚠ link montado (refazer)</span>
+        ? <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-orange-50 text-orange-600" title="Sem link do Gerador oficial do ML: o botão leva ao anúncio limpo, sem tag (sem comissão). Gere o link no Gerador para voltar a ganhar.">⚠ sem link oficial (fallback sem tag)</span>
         : <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">✓ link oficial</span>
 
   return (
