@@ -130,7 +130,8 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
         '@type': 'Offer',
         price: racket.price,
         priceCurrency: racket.currency ?? 'BRL',
-        url: buyUrl,
+        // Página da própria raquete, nunca o link de afiliado (crawler no link de afiliado = tráfego não orgânico).
+        url: `${SITE_URL}/raquetes/${racket.slug}`,
         availability: 'https://schema.org/InStock',
       },
     }),

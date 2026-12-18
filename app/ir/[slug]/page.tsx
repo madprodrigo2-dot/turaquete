@@ -230,7 +230,9 @@ export default async function IrPage({
   if (!racket) notFound()
 
   // Priority:
-  // a. affiliate_url + ativa e em linha → afiliado ML
+  // a. affiliate_url do Gerador oficial + ativa e em linha → afiliado ML (lib/preco.ts linkAfiliadoPermitido)
+  // a2. ativa e em linha, mas sem link oficial (link antigo montado à mão com ?matt_, ou o Gerador recusou o anúncio)
+  //     → anúncio limpo (ml_url, ou o affiliate_url antigo sem os parâmetros matt_), SEM tag. Nunca o link montado.
   // b. affiliate_url + is_active === false ou fora_de_linha → busca ML (fallback search, sem tag)
   // c. no affiliate_url + SEARCH_FALLBACK_UNCOVERED → busca ML
   // d. source_url → oficial
@@ -242,6 +244,10 @@ export default async function IrPage({
   if (racket.affiliate_url && linkAfiliadoPermitido(racket)) {
     ctaUrl = racket.affiliate_url
     tipo = 'afiliado'
+    destination_type = 'ml'
+  } else if ((racket.ml_url || racket.affiliate_url) && racket.is_active !== false && racket.fora_de_linha !== true) {
+    ctaUrl = semParametrosMatt((racket.ml_url ?? racket.affiliate_url) as string)
+    tipo = 'oficial'
     destination_type = 'ml'
   } else if (racket.affiliate_url) {
     ctaUrl = buildMlSearchUrl(racket)

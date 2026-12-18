@@ -5,9 +5,13 @@
 // o usuário a um anúncio morto. Então:
 //  - Preço só aparece se o sync (cron sync-precos) confirmou o valor nos últimos PRECO_MAX_DIAS (10) dias, o último
 //    sync não falhou e a raquete está ativa e em linha. Fora disso o site mostra "ver preço no Mercado Livre".
-//  - Link de afiliado só para raquete ativa (is_active !== false) e em linha (fora_de_linha !== true).
+//  - Link de afiliado só se for link do Gerador oficial do ML (isLinkOficialMl) e a raquete estiver ativa
+//    (is_active !== false) e em linha (fora_de_linha !== true). affiliate_url antigo montado à mão (?matt_...) nunca é
+//    usado: o /ir/[slug] leva ao anúncio limpo (fallback) até o Rodrigo gerar o link oficial.
 //
 // O cron roda 1x/dia com ~60 raquetes por execução (ciclo de ~5 dias); 10 dias = janela de elegibilidade do cron (TEN_DAYS_MS).
+
+import { isLinkOficialMl } from './ml-afiliado'
 
 export const PRECO_MAX_DIAS = 10
 const DIA_MS = 24 * 60 * 60 * 1000
@@ -37,5 +41,5 @@ export function linkAfiliadoPermitido(r: {
   is_active?: boolean | null
   fora_de_linha?: boolean | null
 }): boolean {
-  return !!r.affiliate_url && r.is_active !== false && r.fora_de_linha !== true
+  return isLinkOficialMl(r.affiliate_url) && r.is_active !== false && r.fora_de_linha !== true
 }

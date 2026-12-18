@@ -10,6 +10,7 @@ import TermoGlossario from './TermoGlossario'
 import type { GlossarioEntry } from '@/lib/glossario'
 import { Star, Sparkle } from '@phosphor-icons/react'
 import { buildCompareInsight, type CompareInsightLine } from '@/lib/compareInsight'
+import { linkAfiliadoPermitido } from '@/lib/preco'
 
 const SCORES = [
   { key: 'power',           label: 'Potência'     },
@@ -312,14 +313,14 @@ export default function CompareView({ rackets, topPickIds }: Props) {
                   <a
                     href={`/ir/${r.slug}`}
                     target="_blank"
-                    rel="noopener noreferrer sponsored"
+                    rel={`noopener noreferrer${linkAfiliadoPermitido(r) ? ' sponsored' : ''}`}
                     className="mt-1 text-[11px] font-medium px-2.5 py-1 rounded-lg w-fit transition-colors"
                     style={{ backgroundColor: `${color}15`, color }}
                   >
                     Ver no Mercado Livre →
                   </a>
                 )}
-                {r.affiliate_url && (
+                {linkAfiliadoPermitido(r) && (
                   <span className="text-[9px] text-tinta/40 leading-none">Link de afiliado</span>
                 )}
                 <div className="flex flex-wrap gap-1 mt-0.5">

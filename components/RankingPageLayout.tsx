@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { RankingEntry } from '@/lib/ranking'
 import { gerarExplicacoes } from '@/lib/explicador'
 import { getDisplayName } from '@/lib/displayName'
+import { linkAfiliadoPermitido } from '@/lib/preco'
 import SiteNav from './SiteNav'
 import RacketBadgeOverlay from './RacketBadgeOverlay'
 
@@ -144,7 +145,7 @@ export default function RankingPageLayout({ title, subtitle, entries, updatedAtL
                   >
                     Ver no Mercado Livre →
                   </Link>
-                  {r.affiliate_url && (
+                  {linkAfiliadoPermitido(r) && (
                     <span className="text-[9px] text-tinta/40 leading-none -mt-1">Link de afiliado</span>
                   )}
                 </div>

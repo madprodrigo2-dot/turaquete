@@ -28,6 +28,10 @@ describe('precoExibivel', () => {
 
 describe('linkAfiliadoPermitido', () => {
   const url = 'https://meli.la/abc'
+  it('nunca para link montado à mão', () => {
+    expect(linkAfiliadoPermitido({ affiliate_url: 'https://www.mercadolivre.com.br/x/p/MLB1?matt_word=t&matt_tool=1' })).toBe(false)
+    expect(linkAfiliadoPermitido({ affiliate_url: 'https://www.mercadolivre.com.br/x/p/MLB1' })).toBe(false)
+  })
   it('só para raquete ativa e em linha com link', () => {
     expect(linkAfiliadoPermitido({ affiliate_url: url, is_active: true, fora_de_linha: false })).toBe(true)
     expect(linkAfiliadoPermitido({ affiliate_url: url, is_active: null })).toBe(true)
