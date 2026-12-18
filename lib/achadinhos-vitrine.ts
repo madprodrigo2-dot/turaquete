@@ -18,7 +18,7 @@ type FichaCatalogo = CatalogoRaquete & {
   notas: { potencia: number | null; controle: number | null; conforto: number | null }
 }
 type LinhaRacket = {
-  name: string; nome_base: string | null; slug: string; affiliate_url: string | null; weight_g: number | null
+  name: string; nome_base: string | null; slug: string; affiliate_url: string | null; ml_url: string | null; weight_g: number | null
   face_material: string | null; core: string | null; brands: { name: string } | { name: string }[] | null
   racket_insights: { power: number | null; control: number | null; comfort: number | null } | Array<{ power: number | null; control: number | null; comfort: number | null }> | null
 }
@@ -46,14 +46,14 @@ export function fichaConfere(tituloAnuncio: string, ficha: Pick<CatalogoRaquete,
 // Raquetes PUBLICADAS do catálogo (só essas têm ficha que abre): para ligar o achadinho à ficha e dar fatos à frase da Tury.
 async function carregarCatalogo(sb: SupabaseClient): Promise<FichaCatalogo[]> {
   const { data, error } = await sb.from('rackets')
-    .select('name, nome_base, slug, affiliate_url, weight_g, face_material, core, brands(name), racket_insights(power, control, comfort)')
+    .select('name, nome_base, slug, affiliate_url, ml_url, weight_g, face_material, core, brands(name), racket_insights(power, control, comfort)')
     .eq('publicada', true)
   if (error) throw new Error(`rackets: ${error.message}`)
   const num = (x: unknown) => (x == null || !Number.isFinite(Number(x)) ? null : Number(x))
   return ((data ?? []) as unknown as LinhaRacket[]).map(r => {
     const ins = Array.isArray(r.racket_insights) ? r.racket_insights[0] : r.racket_insights
     return {
-      name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url,
+      name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url, ml_url: r.ml_url,
       brand: (Array.isArray(r.brands) ? r.brands[0]?.name : r.brands?.name) ?? null,
       weight_g: num(r.weight_g), face_material: r.face_material ?? null, core: r.core ?? null,
       notas: { potencia: num(ins?.power), controle: num(ins?.control), conforto: num(ins?.comfort) },

@@ -7,7 +7,7 @@
 
 ## Qué es
 
-Turaquete (turaquete.com.br): recomendador AI conversacional de raquetas de beach tennis para el mercado brasileño. Gratuito. Monetizado con afiliados de Mercado Livre. El usuario conversa con un agente especialista (Tury) que arma su perfil y recomienda 2-3 raquetas explicando el porqué.
+Turaquete (turaquete.com.br): recomendador AI conversacional de raquetas de beach tennis para el mercado brasileño. Gratuito. Monetizado con afiliados de Mercado Livre (desde 2026-12-18 solo links del Gerador de link oficial de ML, generados a mano por Rodrigo; nunca armados en código: ver "Links de afiliado" en CLAUDE.md; `rackets.ml_url` guarda la URL limpia del anuncio para el sync de precios). El usuario conversa con un agente especialista (Tury) que arma su perfil y recomienda 2-3 raquetas explicando el porqué.
 
 **Ya no es solo MVP: está en producción con tráfico real.** 825 conversaciones reales (no test) en los últimos 14 días, ~10% de click-through a la tienda sobre recomendaciones mostradas. Ver "MÉTRICA QUE IMPORTA" abajo.
 

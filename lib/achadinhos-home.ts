@@ -69,7 +69,7 @@ export const MARCAS_EXTRAS = ['Camewin', 'Wilson', 'Penalty', 'Odissey', 'Yonex'
   'Zarsia', 'Noene', 'Pro Spin', 'Brasport', 'Pro Balls', 'Wave', 'Babolat', 'Pro Beach',
   'Alma']   // "Alma" sozinho = Alma Genius em títulos de acessórios ("Raqueteira ... Alma Preto")
 
-type LinhaCatalogo = { name: string; nome_base: string | null; slug: string; affiliate_url: string | null; brands: { name: string } | { name: string }[] | null }
+type LinhaCatalogo = { name: string; nome_base: string | null; slug: string; affiliate_url: string | null; ml_url: string | null; brands: { name: string } | { name: string }[] | null }
 
 async function carregarRanking(top: number, porMarca: number, colapsarSimilares: boolean): Promise<AchadinhoCard[]> {
   try {
@@ -78,9 +78,9 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
     const { data: rows, error } = await sb.from('achadinhos').select('*').eq('ativo', true).gte('last_seen_at', corte)
     if (error || !rows || rows.length === 0) return []
 
-    const { data: cr } = await sb.from('rackets').select('name, nome_base, slug, affiliate_url, brands(name)')
+    const { data: cr } = await sb.from('rackets').select('name, nome_base, slug, affiliate_url, ml_url, brands(name)')
     const catalogo: CatalogoRaquete[] = ((cr ?? []) as unknown as LinhaCatalogo[]).map(r => ({
-      name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url,
+      name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url, ml_url: r.ml_url,
       brand: (Array.isArray(r.brands) ? r.brands[0]?.name : r.brands?.name) ?? null,
     }))
     const { data: br } = await sb.from('brands').select('name')

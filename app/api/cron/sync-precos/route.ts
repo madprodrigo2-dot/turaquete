@@ -158,7 +158,7 @@ export async function GET(req: NextRequest) {
   // Filtragem por URL e janela de elegibilidade feita no cliente — dataset pequeno (~266 linhas).
   const { data: all, error: fetchErr } = await sb
     .from('rackets')
-    .select('id, name, price, price_updated_at, affiliate_url, last_sync_at')
+    .select('id, name, price, price_updated_at, affiliate_url, ml_url, last_sync_at')
     .eq('publicada', true)
     .not('is_active', 'eq', false)
     .not('affiliate_url', 'is', null)
@@ -167,7 +167,11 @@ export async function GET(req: NextRequest) {
 
   if (fetchErr) return NextResponse.json({ error: fetchErr.message }, { status: 500 })
 
-  const pool = (all ?? []).filter(r => isSpecificMlUrl(r.affiliate_url))
+  // URL do produto: ml_url (URL limpa do anúncio). O affiliate_url passa a ser o link curto do Gerador de link oficial do ML
+  // (mercadolivre.com/sec/..., meli.la/...), que o GeckoAPI não lê; fallback ao affiliate_url em linhas antigas sem ml_url.
+  const pool = (all ?? [])
+    .map(r => ({ ...r, product_url: (r.ml_url ?? r.affiliate_url) as string | null }))
+    .filter(r => isSpecificMlUrl(r.product_url))
 
   let items: typeof pool
   let backfilled = 0
@@ -224,7 +228,7 @@ export async function GET(req: NextRequest) {
       if (Date.now() - startTime > BUDGET_MS) { budgetExhausted = true; break }
 
       const racket   = items[i]
-      const cleanUrl = stripParams(racket.affiliate_url!)
+      const cleanUrl = stripParams(racket.product_url!)
 
       // Claim por item, no momento em que entra em processamento — não antes.
       // Se o budget cortar o loop mais adiante, os itens ainda não alcançados ficam
@@ -286,7 +290,7 @@ export async function GET(req: NextRequest) {
                 try {
                   const { error: histErr } = await sb
                     .from('price_history')
-                    .insert(buildHistoryRow(racket.id, racket.affiliate_url!, priceAfter, body))
+                    .insert(buildHistoryRow(racket.id, racket.product_url!, priceAfter, body))
                   if (histErr) console.error(`[sync] price_history falhou (id ${racket.id}): ${histErr.message}`)
                 } catch (e) {
                   console.error(`[sync] price_history excecao (id ${racket.id}): ${e instanceof Error ? e.message : String(e)}`)

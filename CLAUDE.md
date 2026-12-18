@@ -18,11 +18,29 @@ Após `git push`, não mencionar deploy. O Vercel auto-deploya a cada push no `m
 
 ---
 
+## Links de afiliado do Mercado Livre — REGRA CRÍTICA
+
+Desde 2026-12-18 (aviso do programa ML Afiliados): **só valem links gerados nas ferramentas oficiais do ML**
+(afiliados.mercadolivre.com.br > Ferramentas > Gerador de link). É proibido montar ou editar link (ex.: colar
+`?matt_word=turaquete&matt_tool=94105833` numa URL) e proibido gerar links por método automatizado (script, API, robô).
+
+- `rackets.affiliate_url`: **só** o link curto do Gerador oficial (`mercadolivre.com/sec/...`, `mercadolivre.com.br/social/...`,
+  `meli.la/...`). Quem gera é o Rodrigo, à mão. O código e o Claude nunca montam, editam nem geram esse link.
+  Validação em `lib/ml-afiliado.ts` (admin e `scripts/importar-links-oficiais.ts` recusam qualquer outra coisa).
+- `rackets.ml_url`: URL limpa do anúncio (sem `matt_*`). É a que o sync de preços (GeckoAPI) e o casamento com
+  achadinhos usam (`ml_url ?? affiliate_url`).
+- Achadinhos e busca de respaldo (`lib/ml-search.ts`) vão ao ML **sem** tag.
+- Carga em lote dos links oficiais: Rodrigo preenche a coluna `link_oficial` do CSV gerado e roda
+  `npx tsx scripts/importar-links-oficiais.ts <csv>` (dry-run) e depois com `--apply`.
+
+---
+
 ## Fluxo de alta de raquete nova
 
 ### Input do usuário
 - Link da ficha do fabricante (e specs adicionais se o link não bastar)
-- Link ML com tag afiliado: `?matt_word=turaquete&matt_tool=94105833`
+- URL do anúncio no ML (vai para `ml_url`, sem nenhum `matt_*`)
+- Link de afiliado gerado pelo **próprio Rodrigo** no Gerador de link oficial do ML (vai para `affiliate_url`). Ver regra abaixo
 
 ### Extração de specs — REGRA CRÍTICA
 
@@ -82,7 +100,7 @@ Se não identificar atleta em nenhuma das duas fontes, deixar `null`.
 INSERT INTO rackets (
   name, slug, nome_base, brand_id, model_year,
   face_material, core, weight_g, balance,
-  specs_extra, affiliate_url, source_url,
+  specs_extra, ml_url, affiliate_url, source_url,
   publicada, is_active
 ) VALUES (...) RETURNING id;
 ```
@@ -104,8 +122,8 @@ no admin. Quando houver specs, rodar o seed/recalc ou salvar o Bloco A para calc
 
 ### Preço
 
-Não preencher `price` à mão. O cron busca o valor do `affiliate_url` (MLB) no
-próximo ciclo. Se o usuário quiser um preço inicial, ele informa.
+Não preencher `price` à mão. O cron busca o valor do `ml_url` (MLB) no
+próximo ciclo (fallback: `affiliate_url` de linhas antigas). Se o usuário quiser um preço inicial, ele informa.
 
 ### Textos editoriais — rascunho AI automático
 
@@ -167,6 +185,7 @@ raquete não publicada (a URL dá 404).
 | Comando | Quando usar |
 |---------|-------------|
 | `npx tsx scripts/seed-insights.ts <id>` | Alta de raquete nova — obrigatório no mesmo turno do INSERT |
+| `npx tsx scripts/importar-links-oficiais.ts <csv> [--apply]` | Carrega em `affiliate_url` os links do Gerador oficial do ML que o Rodrigo colou na coluna `link_oficial` do CSV. Default dry-run; valida que é link oficial e (se possível) que leva ao mesmo anúncio do `ml_url` |
 | `npm run motor:recalc` | Recalcular scores de todas as raquetes publicadas após mudança de specs |
 | `npx tsx scripts/revalidate.ts <slug...>` (ou `--todas`, `--marcas`, `--catalogo`) | **Depois de editar dados direto no banco** (textos, notas, preço): força a atualização das páginas em produção (ISR de 1h + cache do catálogo). Sem isto a ficha antiga pode aparecer por até 1h. Imprime só contagens |
 | `npx tsx scripts/check-nivel-textos.ts [slug]` | Após alta de raquete ou editar `summary`/`perfil_resumo`: acusa texto que recomenda um nível que o motor marca como "fora" (só lê; sai com 1 se achar) |

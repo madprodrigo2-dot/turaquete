@@ -17,7 +17,7 @@ export default async function PrecosPage() {
   const [{ data: rackets }, { data: brands }, { data: clicks }, { data: lastSyncRow }] = await Promise.all([
     sb
       .from('rackets')
-      .select('id, name, slug, price, price_updated_at, affiliate_url, is_active, brand_id, last_sync_status, last_sync_at, fora_de_linha, model_year, store, seller_level, seller_power_status')
+      .select('id, name, slug, price, price_updated_at, affiliate_url, ml_url, is_active, brand_id, last_sync_status, last_sync_at, fora_de_linha, model_year, store, seller_level, seller_power_status')
       .eq('publicada', true)
       .order('name'),
     sb.from('brands').select('id, name'),
@@ -45,7 +45,7 @@ export default async function PrecosPage() {
 
   type RacketRow = {
     id: number; name: string; slug: string | null; price: number | null
-    price_updated_at: string | null; affiliate_url: string | null
+    price_updated_at: string | null; affiliate_url: string | null; ml_url: string | null
     is_active: boolean | null; brand_id: number | null
     last_sync_status: string | null; last_sync_at: string | null
     fora_de_linha: boolean | null; model_year: number | null
@@ -70,6 +70,7 @@ export default async function PrecosPage() {
       price:            r.price,
       price_updated_at: r.price_updated_at,
       affiliate_url:    r.affiliate_url,
+      ml_url:           r.ml_url,
       is_active:        r.is_active,
       clicks30d,
       group,

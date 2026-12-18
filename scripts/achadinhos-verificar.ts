@@ -22,8 +22,8 @@ async function main() {
     '| seen_count=1', rows.every(r => r.seen_count === 1),
     '| com imagem', rows.filter(r => r.image_url).length,
     '| url https', rows.every(r => /^https:\/\//.test(r.url)))
-  const { data: cr } = await sb.from('rackets').select('name, nome_base, slug, affiliate_url, brands(name)')
-  const catalogo: CatalogoRaquete[] = (cr ?? []).map((r: any) => ({ name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url, brand: r.brands?.name ?? null }))
+  const { data: cr } = await sb.from('rackets').select('name, nome_base, slug, affiliate_url, ml_url, brands(name)')
+  const catalogo: CatalogoRaquete[] = (cr ?? []).map((r: any) => ({ name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url, ml_url: r.ml_url, brand: r.brands?.name ?? null }))
   const { data: br } = await sb.from('brands').select('name')
   const marcas = [...new Set([...(br ?? []).map((b: any) => b.name as string), 'Camewin', 'Wilson', 'Penalty', 'Odissey', 'Yonex', 'Titan', 'Head', 'Emit', 'Xcalante', 'Robin Soderling', 'Ramboo'])]
   const cands = rows.map(r => ({ ...r, price: Number(r.price), regular_price: Number(r.regular_price), rating: r.rating == null ? null : Number(r.rating) }))

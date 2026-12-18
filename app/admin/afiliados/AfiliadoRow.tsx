@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { isLinkOficialMl, validarLinkOficial, normalizarUrlProdutoMl } from '@/lib/ml-afiliado'
 
 interface Props {
   id: number
@@ -10,6 +11,7 @@ interface Props {
   publicada: boolean
   isActive: boolean | null
   affiliateUrl: string | null
+  mlUrl: string | null
   sourceUrl: string | null
   priceUpdatedAt: string | null
   fallbackUrl: string | null
@@ -17,35 +19,44 @@ interface Props {
   searchFallbackActive?: boolean
 }
 
-export default function AfiliadoRow({ id, name, brandName, price, publicada, isActive, affiliateUrl, sourceUrl, priceUpdatedAt, fallbackUrl, modelYear, searchFallbackActive = false }: Props) {
+export default function AfiliadoRow({ id, name, brandName, price, publicada, isActive, affiliateUrl, mlUrl, sourceUrl, priceUpdatedAt, fallbackUrl, modelYear, searchFallbackActive = false }: Props) {
   const [url, setUrl] = useState(affiliateUrl ?? '')
+  const [prodUrl, setProdUrl] = useState(mlUrl ?? '')
+  const [savedAff, setSavedAff] = useState(affiliateUrl ?? '')
+  const [savedProd, setSavedProd] = useState(mlUrl ?? '')
   const [status, setStatus] = useState<null | 'saving' | 'ok' | string>(null)
   const [hasAffiliate, setHasAffiliate] = useState(!!affiliateUrl)
-  const [hasTag, setHasTag] = useState(affiliateUrl?.includes('matt_word') ?? false)
+  const [oficial, setOficial] = useState(isLinkOficialMl(affiliateUrl))
 
-  const dirty = url.trim() !== (affiliateUrl ?? '')
-  const mlSemTag = url.trim().includes('mercadolivre') && !url.trim().includes('matt_word')
+  const dirtyAff  = url.trim() !== savedAff
+  const dirtyProd = prodUrl.trim() !== savedProd
+  const dirty = dirtyAff || dirtyProd
+  // Aviso ao digitar: link que não é do Gerador oficial (ex.: URL com ?matt_word=...) não pode ser salvo.
+  const avisoLink = dirtyAff && url.trim() && !isLinkOficialMl(url.trim()) ? validarLinkOficial(url.trim()) : null
   const isInativo = isActive === false && hasAffiliate
 
   async function save() {
     const trimmed = url.trim()
-    if (trimmed && !trimmed.startsWith('http')) {
-      setStatus('URL inválida — deve começar com http')
-      return
-    }
+    const erroLink = dirtyAff ? validarLinkOficial(trimmed) : null
+    if (erroLink) { setStatus(erroLink); return }
+    const prod = normalizarUrlProdutoMl(prodUrl)
+    if (dirtyProd && !prod.ok) { setStatus(prod.erro); return }
+    const payload: Record<string, unknown> = { id }
+    if (dirtyAff) payload.affiliate_url = trimmed || null
+    if (dirtyProd && prod.ok) payload.ml_url = prod.url
     setStatus('saving')
     try {
       const res = await fetch('/api/admin/afiliado', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, affiliate_url: trimmed || null }),
+        body: JSON.stringify(payload),
       })
       const data = await res.json() as { error?: string }
       if (!res.ok) {
         setStatus(data.error ?? 'Erro ao salvar')
       } else {
-        setHasAffiliate(!!trimmed)
-        setHasTag(trimmed.includes('matt_word'))
+        if (dirtyAff) { setHasAffiliate(!!trimmed); setOficial(isLinkOficialMl(trimmed)); setSavedAff(trimmed) }
+        if (dirtyProd && prod.ok) { setSavedProd(prod.url ?? ''); setProdUrl(prod.url ?? '') }
         setStatus('ok')
         setTimeout(() => setStatus(null), 3000)
       }
@@ -63,9 +74,9 @@ export default function AfiliadoRow({ id, name, brandName, price, publicada, isA
         : sourceUrl
           ? <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">🔗 oficial</span>
           : <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-500">⚠ sem link</span>
-      : !hasTag
-        ? <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-orange-50 text-orange-600">⚠ sem tag</span>
-        : <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">💰 afiliado</span>
+      : !oficial
+        ? <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-orange-50 text-orange-600" title="Link montado à mão (URL + matt_word). Refazer no Gerador de link oficial do ML.">⚠ link montado (refazer)</span>
+        : <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">✓ link oficial</span>
 
   return (
     <tr className={`border-t border-gray-100 ${isInativo ? 'bg-red-50/60 hover:bg-red-50' : 'hover:bg-gray-50/60'}`}>
@@ -106,7 +117,7 @@ export default function AfiliadoRow({ id, name, brandName, price, publicada, isA
             value={url}
             onChange={e => { setUrl(e.target.value); setStatus(null) }}
             onKeyDown={e => { if (e.key === 'Enter' && dirty) save() }}
-            placeholder="https://mercadolivre.com.br/..."
+            placeholder="Link do Gerador oficial: https://mercadolivre.com/sec/... ou https://meli.la/..."
             className={`flex-1 min-w-0 text-[11px] border rounded-lg px-2.5 py-1.5 font-mono focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent ${
               isInativo ? 'border-red-200 bg-red-50' : 'border-gray-200'
             }`}
@@ -125,6 +136,15 @@ export default function AfiliadoRow({ id, name, brandName, price, publicada, isA
             {status === 'saving' ? '...' : 'Salvar'}
           </button>
         </div>
+        <input
+          type="url"
+          value={prodUrl}
+          onChange={e => { setProdUrl(e.target.value); setStatus(null) }}
+          onKeyDown={e => { if (e.key === 'Enter' && dirty) save() }}
+          placeholder="URL do produto no ML (para o sync de preço): https://www.mercadolivre.com.br/.../p/MLB..."
+          title="URL do anúncio (matt_* são removidos ao salvar). O sync de preços usa esta URL."
+          className="mt-1 w-full text-[11px] border border-gray-200 rounded-lg px-2.5 py-1.5 font-mono text-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent"
+        />
         {isInativo && fallbackUrl && (
           <p className="text-[10px] text-red-500 mt-1 font-medium">
             🔴 Anúncio indisponível — cliques vão para:{' '}
@@ -137,8 +157,8 @@ export default function AfiliadoRow({ id, name, brandName, price, publicada, isA
             <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-700 break-all">{fallbackUrl}</a>
           </p>
         )}
-        {mlSemTag && (
-          <p className="text-[10px] text-orange-500 mt-1 font-medium">⚠ Link ML sem tag de afiliado — comissão não rastreada</p>
+        {avisoLink && (
+          <p className="text-[10px] text-orange-600 mt-1 font-medium">⚠ {avisoLink}</p>
         )}
         {affiliateUrl && (
           <p className="text-[10px] text-gray-400 mt-1 overflow-x-auto whitespace-nowrap font-mono" title={affiliateUrl}>

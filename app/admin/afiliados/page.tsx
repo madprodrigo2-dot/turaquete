@@ -14,6 +14,7 @@ interface RacketRow {
   publicada: boolean
   is_active: boolean | null
   affiliate_url: string | null
+  ml_url: string | null
   source_url: string | null
   brand_id: number | null
   price_updated_at: string | null
@@ -37,7 +38,7 @@ export default async function AfiliadosPage() {
   const [{ data: rackets }, { data: brandsData }] = await Promise.all([
     sb
       .from('rackets')
-      .select('id, name, price, currency, publicada, is_active, affiliate_url, source_url, brand_id, price_updated_at, model_year')
+      .select('id, name, price, currency, publicada, is_active, affiliate_url, ml_url, source_url, brand_id, price_updated_at, model_year')
       .eq('publicada', true)
       .order('name'),
     sb
@@ -67,6 +68,7 @@ export default async function AfiliadosPage() {
       publicada:        r.publicada,
       is_active:        r.is_active,
       affiliate_url:    r.affiliate_url,
+      ml_url:           r.ml_url,
       source_url:       r.source_url,
       price_updated_at: r.price_updated_at,
       model_year:       r.model_year,

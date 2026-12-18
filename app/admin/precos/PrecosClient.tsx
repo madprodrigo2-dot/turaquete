@@ -20,6 +20,7 @@ export interface PriceRowData {
   price: number | null
   price_updated_at: string | null
   affiliate_url: string | null
+  ml_url: string | null
   is_active: boolean | null
   clicks30d: number
   group: 'A' | 'B' | 'C'
@@ -172,7 +173,7 @@ function PriceRow({ row }: { row: PriceRowData }) {
         <div className="flex items-center gap-2 mt-0.5">
           {row.affiliate_url && (
             <a
-              href={stripAffiliateParams(row.affiliate_url)}
+              href={stripAffiliateParams(row.ml_url ?? row.affiliate_url)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[10px] text-teal-600 hover:underline"

@@ -10,9 +10,9 @@ readFileSync('.env.local', 'utf8').split('\n').forEach(l => { const i = l.indexO
 
 async function main() {
   const sb = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
-  const { data: rows } = await sb.from('rackets').select('name, nome_base, slug, affiliate_url, brands(name)')
+  const { data: rows } = await sb.from('rackets').select('name, nome_base, slug, affiliate_url, ml_url, brands(name)')
   const catalogo: CatalogoRaquete[] = (rows ?? []).map((r: any) => ({
-    name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url, brand: r.brands?.name ?? null,
+    name: r.name, nome_base: r.nome_base, slug: r.slug, affiliate_url: r.affiliate_url, ml_url: r.ml_url, brand: r.brands?.name ?? null,
   }))
   const { data: marcasRows } = await sb.from('brands').select('name')
   const marcas = [...new Set([...(marcasRows ?? []).map((b: any) => b.name as string), 'Camewin', 'Wilson', 'Penalty', 'Odissey', 'Yonex', 'Titan', 'Head', 'Emit', 'Xcalante', 'Robin Soderling', 'Ramboo'])]

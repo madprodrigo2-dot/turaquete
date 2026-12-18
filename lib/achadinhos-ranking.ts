@@ -8,6 +8,7 @@ export interface CatalogoRaquete {
   nome_base: string | null
   slug: string
   affiliate_url: string | null
+  ml_url?: string | null   // URL limpa do anúncio (o affiliate_url pode ser link curto oficial, sem id MLB)
   brand: string | null
 }
 
@@ -40,14 +41,14 @@ function temPalavra(titulo: string, palavra: string): boolean {
   return new RegExp(`(^|[^a-z0-9])${palavra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`).test(titulo)
 }
 
-// A raquete do ML é a mesma do catálogo? (1) algum id de ML em comum com o affiliate_url, ou
+// A raquete do ML é a mesma do catálogo? (1) algum id de ML em comum com o ml_url/affiliate_url, ou
 // (2) a marca aparece no título e TODAS as palavras que identificam o modelo também. Não olha o ano: a regra de
 // negócio é conservadora (qualquer versão da raquete que já temos fica de fora).
 export function jaNoCatalogo(cand: Pick<AchadinhoCandidato, 'name' | 'url' | 'item_id' | 'user_product_id'>, catalogo: CatalogoRaquete[]): CatalogoRaquete | null {
   const titulo = norm(cand.name)
   const idsCand = new Set<string>([...idsMl(cand.url), cand.item_id, ...(cand.user_product_id ? [cand.user_product_id] : [])])
   for (const r of catalogo) {
-    const idsCat = idsMl(r.affiliate_url)
+    const idsCat = new Set([...idsMl(r.ml_url), ...idsMl(r.affiliate_url)])
     if ([...idsCat].some(i => idsCand.has(i))) return r
     const marca = norm(r.brand ?? '')
     if (!marca || !temPalavra(titulo, marca)) continue
