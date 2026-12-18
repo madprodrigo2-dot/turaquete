@@ -6,6 +6,7 @@ import { getSupabaseAdmin } from '@/lib/supabase'
 import { checkClickRateLimit } from '@/lib/rate-limit'
 import { sendTelegram } from '@/lib/telegram'
 import { linkAnuncioMl } from '@/lib/achadinhos'
+import { isLinkOficialMl } from '@/lib/ml-afiliado'
 
 // Redireciona para o anúncio do achadinho no Mercado Livre e registra o clique na tabela PRÓPRIA achadinho_clicks
 // (nunca em link_clicks: os achadinhos não entram nas estatísticas das raquetas do catálogo). Mesmo filtro de bots do
@@ -125,7 +126,7 @@ export default async function IrAchadinhoPage({
   const sb = getSupabaseAdmin()
   const { data: ach } = await sb
     .from('achadinhos')
-    .select('item_id, categoria, name, url, price, regular_price, discount_pct, seller_name')
+    .select('item_id, categoria, name, url, price, regular_price, discount_pct, seller_name, link_oficial')
     .eq('item_id', item_id)
     .maybeSingle()
 
@@ -152,6 +153,11 @@ export default async function IrAchadinhoPage({
     : null
   const origem = sp.o === 'lista' ? 'lista' : 'home'
 
+  // Link de afiliado só o do Gerador oficial do ML (achadinhos.link_oficial, colado pelo Rodrigo; validado de novo aqui) e só
+  // para clique humano: bot ou clique sem sinal humano vai ao anúncio limpo (regra de suspensão: tráfego não orgânico).
+  const linkOficial = typeof ach.link_oficial === 'string' && isLinkOficialMl(ach.link_oficial) ? ach.link_oficial : null
+  const destinoFinal = linkOficial && !isBot && !noHumanSignal ? linkOficial : destino
+
   const nCat: Record<string, string> = { raquete: 'raquete (anúncio ML)', overgrip: 'overgrip', bola: 'bolas', raqueteira: 'raqueteira' }
   const texto = [
     '🛍️ <b>Clique em ACHADINHO</b> <i>(Mercado Livre, não é raquete do catálogo)</i>',
@@ -171,7 +177,7 @@ export default async function IrAchadinhoPage({
         regular_price: ach.regular_price,
         discount_pct: ach.discount_pct,
         seller_name: ach.seller_name,
-        destination_url: destino,
+        destination_url: destinoFinal,
         origem,
         is_test: isTest,
         referrer: hdrs.get('referer') ?? null,
@@ -200,5 +206,5 @@ export default async function IrAchadinhoPage({
       : Promise.resolve(),
   ])
 
-  redirect(destino)
+  redirect(destinoFinal)
 }

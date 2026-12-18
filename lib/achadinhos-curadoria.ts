@@ -42,6 +42,8 @@ export const CLIQUES_SATURA = 10
 export const BONUS_CATALOGO = 0.05   // raquete que já tem ficha publicada no Turaquete (o cartão leva à nossa análise)
 
 export interface ItemCuradoria {
+  fixo?: boolean              // achadinho fixo (lista escolhida à mão, lib/achadinhos-fixos.ts)
+  fixo_rank?: number | null
   item_id: string
   categoria: AchadinhoCategoria
   name: string

@@ -12,6 +12,7 @@ import { PRICING } from './agent/pricing'
 import { criarMatcherMarcas } from './achadinhos-marcas'
 import { jaNoCatalogo, type CatalogoRaquete } from './achadinhos-ranking'
 import { tokensModelo } from './achadinhos-similares'
+import { haFixos, montarVitrineFixa } from './achadinhos-fixos'
 
 type FichaCatalogo = CatalogoRaquete & {
   weight_g: number | null; face_material: string | null; core: string | null
@@ -86,8 +87,12 @@ export async function atualizarVitrine(
   opts: { dry?: boolean; blurbsNoDry?: boolean; hasta?: number; anthropicKey?: string; limiteBlurbs?: number } = {},
 ): Promise<ResumoVitrine> {
   const corte = new Date(Date.now() - IDADE_MAXIMA_DIAS * 86_400_000).toISOString()
-  // Ativos recentes + quem está na vitrine agora (mesmo velho/inativo: precisa sair).
-  const { data: rows, error } = await sb.from('achadinhos').select('*').or(`and(ativo.eq.true,last_seen_at.gte.${corte}),vitrine_secao.not.is.null`)
+  // Modo fixo (achadinhos.fixo): a vitrine é a lista escolhida à mão, sem ranking automático (lib/achadinhos-fixos.ts).
+  const fixos = await haFixos(sb)
+  // Ativos recentes (ou os fixos) + quem está na vitrine agora (mesmo velho/inativo: precisa sair).
+  const { data: rows, error } = await sb.from('achadinhos').select('*').or(fixos
+    ? 'fixo.eq.true,vitrine_secao.not.is.null'
+    : `and(ativo.eq.true,last_seen_at.gte.${corte}),vitrine_secao.not.is.null`)
   if (error) throw new Error(`achadinhos: ${error.message}`)
   const linhas = rows ?? []
   const ids = linhas.map(r => r.item_id as string)
@@ -126,13 +131,14 @@ export async function atualizarVitrine(
       ativo: r.ativo === true && new Date(r.last_seen_at).getTime() >= Date.parse(corte), image_url: r.image_url ?? null, image_hash: r.image_hash ?? null,
       image_sig: r.image_sig ?? null, n_reviews: rv ? rv.n : null, avg_rating: rv?.avg ?? null,
       cliques30d: cliques.get(r.item_id as string) ?? 0, vitrine_secao: r.vitrine_secao ?? null,
+      fixo: r.fixo === true, fixo_rank: r.fixo_rank == null ? null : Number(r.fixo_rank),
       ...(r.categoria === 'raquete'
         ? { marca_catalogo: matcher.marcaDe(r.name, r.seller_name) !== null, ficha_slug: fichaDe.get(r.item_id as string)?.slug ?? null }
         : {}),
     }
   })
 
-  const res = montarVitrine(items, marcas)
+  const res = fixos ? montarVitrineFixa(items) : montarVitrine(items, marcas)
 
   // Fatos e títulos (código). Frases: só para quem entrou ou cujos fatos mudaram, máx. N por corrida, dentro do prazo.
   const precosCat = new Map<string, number[]>()

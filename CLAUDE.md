@@ -29,7 +29,17 @@ Desde 2026-12-18 (aviso do programa ML Afiliados): **só valem links gerados nas
   Validação em `lib/ml-afiliado.ts` (admin e `scripts/importar-links-oficiais.ts` recusam qualquer outra coisa).
 - `rackets.ml_url`: URL limpa do anúncio (sem `matt_*`). É a que o sync de preços (GeckoAPI) e o casamento com
   achadinhos usam (`ml_url ?? affiliate_url`).
-- Achadinhos e busca de respaldo (`lib/ml-search.ts`) vão ao ML **sem** tag.
+- Busca de respaldo (`lib/ml-search.ts`) vai ao ML **sem** tag.
+- Achadinhos são **fixos** desde 2026-12-18 (`achadinhos.fixo`, ordem `fixo_rank`; `lib/achadinhos-fixos.ts`): a vitrine mostra só
+  a lista escolhida à mão, sem ranking automático. `achadinhos.link_oficial` = link do Gerador oficial (mesma regra do
+  `affiliate_url`); `/ir/achadinho` usa esse link só em clique humano, senão o anúncio limpo sem tag. Carga/troca da lista:
+  `npx tsx scripts/importar-links-achadinhos.ts tmp/achadinhos-estaticos-30.csv` (dry-run) e `--apply`; o CSV define o
+  conjunto inteiro (quem não está nele deixa de ser fixo). O cron `/api/cron/achadinhos` só refresca preço/disponibilidade
+  dos fixos (GeckoAPI pdp, 1x/dia por item, ~30 créditos/dia) e manda Telegram **só em alerta** (falha, fixo indisponível).
+- Cliques de bot ou sem sinal humano em `/ir/[slug]` e `/ir/achadinho` **nunca** vão ao link de afiliado (regra do ML:
+  tráfego não orgânico): vão ao anúncio limpo (`ml_url`) ou à ficha.
+- Preço só aparece se o sync o confirmou nos últimos 10 dias, sem falha, com a raquete ativa e em linha (`lib/preco.ts`,
+  aplicado em `normalizeRacket`); senão "Ver preço no Mercado Livre". Botões dizem "Ver no Mercado Livre" + "Link de afiliado".
 - Carga em lote dos links oficiais: Rodrigo preenche a coluna `link_oficial` do CSV gerado e roda
   `npx tsx scripts/importar-links-oficiais.ts <csv>` (dry-run) e depois com `--apply`.
 

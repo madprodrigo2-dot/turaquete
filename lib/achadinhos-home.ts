@@ -8,6 +8,7 @@ import { montarRanking, type CatalogoRaquete } from './achadinhos-ranking'
 import type { AchadinhoCategoria } from './achadinhos'
 import type { ReviewCard } from './achadinhos-reviews'
 import { SECOES, DESCONTO_BADGE_MIN, type SecaoVitrine } from './achadinhos-curadoria'
+import { haFixos } from './achadinhos-fixos'
 
 export interface AchadinhoCard {
   item_id: string
@@ -179,13 +180,20 @@ export function intercalarVitrine(v: VitrineAchadinhos): AchadinhoCard[] {
   return out
 }
 
+// Modo fixo (achadinhos.fixo, lib/achadinhos-fixos.ts): só os itens escolhidos à mão, nunca o ranking automático.
+async function modoFixo(): Promise<boolean> {
+  try { return await haFixos(getSupabaseAdmin()) } catch { return false }
+}
+
 export async function getAchadinhosTop(): Promise<AchadinhoCard[]> {
   const v = await getVitrine()
   if (v.total >= MINIMO_PARA_EXIBIR) return intercalarVitrine(v)
+  if (await modoFixo()) return v.total ? intercalarVitrine(v) : []
   const r = await carregarRanking(TOP, POR_MARCA, true)
   return r.length < MINIMO_PARA_EXIBIR ? [] : r
 }
 
 export async function getAchadinhosTodos(): Promise<AchadinhoCard[]> {
+  if (await modoFixo()) return intercalarVitrine(await getVitrine())
   return carregarRanking(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, true)
 }

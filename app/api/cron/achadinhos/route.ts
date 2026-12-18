@@ -8,6 +8,7 @@ import { getAchadinhosTop, alvoDeReviews } from '@/lib/achadinhos-home'
 import { atualizarVitrine, type ResumoVitrine } from '@/lib/achadinhos-vitrine'
 import { atualizarReviews, type ResumoReviews } from '@/lib/achadinhos-reviews'
 import { sendTelegram } from '@/lib/telegram'
+import { haFixos, refrescarFixos } from '@/lib/achadinhos-fixos'
 
 // Busca no Mercado Livre (GeckoAPI, tipo plp) os achadinhos de beach tennis (raquetes, overgrips, bolas, raqueteiras)
 // com >= 20% de desconto declarado, e guarda os candidatos na tabela `achadinhos`.
@@ -21,6 +22,10 @@ import { sendTelegram } from '@/lib/telegram'
 // Telegram (mesmo padrão do sync-precos): resumo curto após cada corrida e alerta imediato se a corrida falhar ou se
 // sobrarem menos de 4 achadinhos elegíveis (com menos que isso a seção da home some).
 // ?dry=true  => só devolve os candidatos, não grava nem avisa.   ?paginas=N => sobrescreve o nº de páginas (1 a 10).
+//
+// MODO FIXO (desde 2026-12-18, achadinhos.fixo = true em algum item; ver lib/achadinhos-fixos.ts): NÃO busca nem ranqueia
+// anúncios. Só refresca preço/disponibilidade dos fixos (1 crédito por item, máx. 1x/dia cada), as opiniões deles e as frases
+// da Tury. Telegram só em alerta (pedido do Rodrigo): corrida falhou, um fixo ficou indisponível, ou sobrou menos de 4.
 export const maxDuration = 300
 
 const PAGINAS = 8   // 8 páginas x 48 itens = 8 créditos GeckoAPI por execução (alimenta o carrossel e a página /achadinhos)
@@ -62,9 +67,55 @@ function fichaCampos(f: import('@/lib/achadinhos-ficha').ResultadoFicha | undefi
   return f ? { ficha_ok: f.ok, ficha_motivo: f.motivo, ficha_esp_mm: f.esp_mm, ficha_peso_g: f.peso_g, ficha_comp_cm: f.comp_cm, ficha_checked_at: quando } : {}
 }
 
+async function executarFixos(sb: import('@supabase/supabase-js').SupabaseClient, geckoKey: string, t0: number) {
+  const fixos = await refrescarFixos(sb, geckoKey, { hasta: t0 + REVIEWS_ATE_MS - 60_000 })
+
+  let reviews: ResumoReviews | null = null
+  try {
+    const { data: exib } = await sb.from('achadinhos').select('item_id, url, discount_pct, categoria, is_official_store, is_full, seen_count, vitrine_secao').eq('fixo', true).eq('ativo', true)
+    const alvo = (exib ?? []).map(e => ({ item_id: e.item_id as string, url: e.url as string, discount_pct: Number(e.discount_pct), entra: true, prioridade: 3 }))
+    reviews = await atualizarReviews(sb, alvo, geckoKey, { limite: REVIEWS_POR_CORRIDA, pausaMs: 1200, hasta: t0 + REVIEWS_ATE_MS })
+  } catch (e) {
+    console.error('[achadinhos] reviews (fixos) falhou:', e instanceof Error ? e.message : String(e))
+  }
+
+  let vitrine: ResumoVitrine | null = null
+  let vitrineErro: string | null = null
+  try {
+    vitrine = await atualizarVitrine(sb, { hasta: t0 + BLURBS_ATE_MS })
+  } catch (e) {
+    vitrineErro = e instanceof Error ? e.message : String(e)
+    console.error('[achadinhos] vitrine (fixos) falhou:', vitrineErro)
+  }
+  const naVitrine = vitrine ? vitrine.porSecao.raquete + vitrine.porSecao.raqueteira + vitrine.porSecao.overgrip + vitrine.porSecao.bola : null
+
+  // Sem resumo de rotina: só alerta.
+  const alertas: string[] = []
+  if (fixos.sumiram.length) alertas.push(`🚫 ${fixos.sumiram.length} achadinho(s) fixo(s) indisponível(is) no ML, fora da vitrine até voltar:`, ...fixos.sumiram.map(n => `• ${esc(n.slice(0, 80))}`))
+  if (fixos.erros > 0 && fixos.erros === fixos.consultados) alertas.push(`⚠️ refresco dos fixos: as ${fixos.erros} consultas ao GeckoAPI falharam (preços não atualizados)`)
+  if (vitrineErro) alertas.push(`⛔ vitrine: falhou, ficou a anterior (${esc(vitrineErro.slice(0, 120))})`)
+  if (naVitrine != null && naVitrine < MINIMO_PARA_EXIBIR) alertas.push(`⚠️ só ${naVitrine} achadinhos fixos disponíveis: a seção some da home`)
+  if (alertas.length) {
+    if (fixos.voltaram.length) alertas.push('', `✅ voltaram: ${fixos.voltaram.map(n => esc(n.slice(0, 60))).join(', ')}`)
+    await avisar(['⚠️ <b>Achadinhos fixos</b>', '', ...alertas])
+  }
+
+  return NextResponse.json({ modo: 'fixo', fixos, reviews, vitrine: vitrine && { porSecao: vitrine.porSecao, entraram: vitrine.entraram, sairam: vitrine.sairam, blurbs: vitrine.blurbs }, vitrineErro })
+}
+
 async function executar(dry: boolean, paginas: number, geckoKey: string) {
   const t0 = Date.now()
   const inicio = new Date().toISOString()
+  {
+    const sbFixo = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } })
+    if (await haFixos(sbFixo)) {
+      if (dry) {
+        const { data } = await sbFixo.from('achadinhos').select('item_id, name, ativo, price, fixo_sync_at, fixo_sync_status').eq('fixo', true).order('fixo_rank')
+        return NextResponse.json({ modo: 'fixo', dry: true, itens: data ?? [] })
+      }
+      return executarFixos(sbFixo, geckoKey, t0)
+    }
+  }
   const r = await buscarCandidatos(geckoKey, paginas)
 
   const resumo = {
