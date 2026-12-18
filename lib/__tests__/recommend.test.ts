@@ -68,7 +68,7 @@ function makeRacket(
     price_updated_at: null,
     updated_at: null,
     currency: 'BRL',
-    affiliate_url: null,
+    affiliate_url: 'https://meli.la/teste1',
     source_url: null,
     image_url: null,
     technologies: [],
@@ -282,5 +282,35 @@ describe('filtro de lesão: pool mínimo e relaxamento', () => {
     expect(slugs).toContain('relaxada-7')
     expect(slugs).not.toContain('ruim-cotovelo')
     expect(criteriosRelaxados.length).toBeGreaterThan(0)
+  })
+})
+
+// ── Regra 2026-12-18: sem link do Gerador oficial do ML não é recomendada ────
+
+describe('link oficial do ML: raquete em fallback fica fora da recomendação', () => {
+  test('busca por perfil exclui link montado com matt_ e link vazio', async () => {
+    const oficial = makeRacket('Oficial', { affiliate_url: 'https://meli.la/abc123' })
+    const montado = makeRacket('Montado', { affiliate_url: 'https://www.mercadolivre.com.br/x/p/MLB1?matt_word=turaquete&matt_tool=94105833' })
+    const vazio   = makeRacket('Vazio',   { affiliate_url: null })
+    mockFixtures = [oficial, montado, vazio]
+    const { raquetes } = await buscarRaquetas({})
+    expect(raquetes.map(r => r.name)).toEqual(['Oficial'])
+  })
+
+  test('busca por nome mantém a raquete sem link oficial (modelo pedido explicitamente)', async () => {
+    const montado = makeRacket('Montado X', { affiliate_url: 'https://www.mercadolivre.com.br/x/p/MLB1?matt_word=turaquete&matt_tool=94105833' })
+    mockFixtures = [montado]
+    const { raquetes } = await buscarRaquetas({ nome: 'Montado' })
+    expect(raquetes.map(r => r.name)).toEqual(['Montado X'])
+  })
+
+  test('recomendavel / temLinkEPrecoValidos exigem link do Gerador oficial', async () => {
+    const { recomendavel, temLinkEPrecoValidos } = await import('../recommend')
+    expect(recomendavel({ affiliate_url: 'https://meli.la/abc' })).toBe(true)
+    expect(recomendavel({ affiliate_url: 'https://mercadolivre.com/sec/abc' })).toBe(true)
+    expect(recomendavel({ affiliate_url: 'https://www.mercadolivre.com.br/x/p/MLB1?matt_word=a&matt_tool=1' })).toBe(false)
+    expect(recomendavel({ affiliate_url: null })).toBe(false)
+    expect(temLinkEPrecoValidos(makeRacket('A', { affiliate_url: 'https://meli.la/a', price: 1000 }))).toBe(true)
+    expect(temLinkEPrecoValidos(makeRacket('B', { affiliate_url: 'https://www.mercadolivre.com.br/x?matt_word=a&matt_tool=1', price: 1000 }))).toBe(false)
   })
 })

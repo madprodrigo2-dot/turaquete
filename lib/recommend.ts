@@ -4,6 +4,7 @@ import { scoreRacket } from './scorer'
 import { getSaidaDeBola } from './saidaBola'
 import { classifyCore } from './motor'
 import { precoExibivel } from './preco'
+import { isLinkOficialMl } from './ml-afiliado'
 import type { FilterStep } from './debug-types'
 
 // Inline para evitar dependência circular com nivel.ts (que importa RacketWithInsights daqui).
@@ -29,6 +30,14 @@ function computeNivelFormula(r: RacketWithInsights): 'iniciante' | 'intermediari
 
 // true se pelo menos um dos 7 scores está preenchido. Raquete sem nenhum (ficha recém-criada sem specs
 // técnicos, scores em null) não tem como ser ranqueada por perfil — ver buscarRaquetas.
+// Regra do Rodrigo (2026-12-18): raquete sem link do Gerador oficial do ML (as "em fallback", cujo affiliate_url ainda é o
+// link antigo montado com matt_ ou está vazio) NÃO é recomendada: fica fora da busca por perfil do Tury, Top 3, rankings,
+// carrossel de destaque, novidades, vitrine de atletas e custo-benefício. Continua na ficha, no catálogo, nas páginas de
+// marca e na busca por nome/atleta (quem pede um modelo específico ainda o encontra).
+export function recomendavel(r: { affiliate_url: string | null }): boolean {
+  return isLinkOficialMl(r.affiliate_url)
+}
+
 export function temAlgumScore(ins: RacketWithInsights['racket_insights'] | null | undefined): boolean {
   if (!ins) return false
   return [ins.power, ins.control, ins.comfort, ins.maneuverability, ins.stability, ins.spin, ins.forgiveness].some(v => v != null)
@@ -263,6 +272,12 @@ export async function buscarRaquetas(filtros: RacketFilters): Promise<BuscarResu
     results = results.filter(r => temAlgumScore(r.racket_insights))
     if (antes !== results.length) {
       filterTrace.push({ filtro: 'sem scores (todos null)', antes, depois: results.length, relaxado: false, note: `${antes - results.length} raquete(s) sem dados técnicos fora do ranking por perfil` })
+    }
+    // Sem link oficial do ML = não recomendada (ver recomendavel). Busca por nome/atleta mantém.
+    const antesLink = results.length
+    results = results.filter(recomendavel)
+    if (antesLink !== results.length) {
+      filterTrace.push({ filtro: 'sem link oficial ML', antes: antesLink, depois: results.length, relaxado: false, note: `${antesLink - results.length} raquete(s) sem link do Gerador oficial fora da recomendação` })
     }
   }
 
@@ -557,9 +572,9 @@ export async function getRandomExpensiveRacket(minPrice = 2000): Promise<RacketW
     .select(SELECT_FIELDS)
     .eq('publicada', true)
     .gte('price', minPrice)
-  if (!data || data.length === 0) return null
-  const idx = Math.floor(Math.random() * data.length)
-  return normalizeRacket((data as unknown[])[idx])
+  const pool = ((data as unknown[]) ?? []).map(normalizeRacket).filter(recomendavel)
+  if (pool.length === 0) return null
+  return pool[Math.floor(Math.random() * pool.length)]
 }
 
 export async function getRaquetasPorSlug(slugs: readonly string[]): Promise<RacketWithInsights[]> {
@@ -650,7 +665,7 @@ export async function getTopRaquetas(): Promise<TopRaquetasResult> {
   // carrossel mesmo que tenha clique/recomendação no histórico. Sem o id no mapa, as etapas abaixo
   // (piso, tryAdd, troca por iniciante) já a ignoram e o slot é preenchido pela próxima candidata.
   const racketsById = new Map(
-    (await getRaquetasByIds(allIds)).filter(r => r.is_active !== false).map(r => [r.id, r]),
+    (await getRaquetasByIds(allIds)).filter(r => r.is_active !== false && recomendavel(r)).map(r => [r.id, r]),
   )
 
   // Piso de qualidade: descarta candidatas com scoreGeral abaixo do corte
@@ -779,7 +794,7 @@ export async function getRaquetasComAtleta(): Promise<RacketWithInsights[]> {
     .order('name')
 
   if (error) throw new Error(`Supabase: ${error.message}`)
-  return ((data as unknown[]) ?? []).map(normalizeRacket)
+  return ((data as unknown[]) ?? []).map(normalizeRacket).filter(recomendavel)
 }
 
 export async function getRaquetasPorNivel(
@@ -893,8 +908,9 @@ async function consolidateAndRank(
 // e last_sync_status não é um erro explícito (null conta como ok — nunca
 // passou pelo cron, não é um problema confirmado). Compartilhado por
 // getTopRaquetasPorNivel e getTopRaquetasConforto.
+// Desde 2026-12-18 o link precisa ser do Gerador oficial do ML (recomendavel), não só "não vazio".
 export function temLinkEPrecoValidos(r: RacketWithInsights): boolean {
-  return typeof r.affiliate_url === 'string' && r.affiliate_url.trim() !== ''
+  return recomendavel(r)
     && r.price != null && (r.last_sync_status == null || r.last_sync_status === 'ok')
 }
 
@@ -1010,6 +1026,7 @@ export async function getRaquetasCustoBeneficio(): Promise<RacketWithInsights[]>
   if (error) throw new Error(`Supabase: ${error.message}`)
 
   const candidates = ((data as unknown[]) ?? []).map(normalizeRacket)
+    .filter(recomendavel)
     .map(r => ({ racket: r, score: scoreGeral(r.racket_insights) }))
     .filter((c): c is { racket: RacketWithInsights; score: number } =>
       c.score != null && c.racket.price != null && c.score >= custoBeneficioFloor(c.racket.price)
@@ -1080,7 +1097,7 @@ export async function getNovidadesRaquetas(): Promise<RacketWithInsights[]> {
     .limit(NOVIDADES_POOL)
 
   if (error) throw new Error(`Supabase: ${error.message}`)
-  const candidates = ((data as unknown[]) ?? []).map(normalizeRacket)
+  const candidates = ((data as unknown[]) ?? []).map(normalizeRacket).filter(recomendavel)
 
   // Híbrido (decisão Rodrigo 2026-10-23): dentro da janela "fresh", mantém
   // ordem por data (visibilidade de lançamento garantida, sem depender de
