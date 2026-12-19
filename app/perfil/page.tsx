@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import QuizPerfilClient, { type ComprasQuiz } from '@/components/QuizPerfilClient'
-import { QUIZ_RAQUETES } from '@/lib/quiz-raquetes'
+import { getQuizRaquetes } from '@/lib/quiz-raquetes-server'
 import { getRaquetasPorSlug } from '@/lib/recommend'
+import type { QuizRaquetes } from '@/lib/quiz-raquetes'
 import { destinoCompraRaquete } from '@/lib/compra'
 
-// Destinos dos botões das raquetes do resultado (lib/compra.ts): mesmo ISR de 1h das fichas.
+// Raquetes do resultado (mesmo funil do Tury, lib/quiz-raquetes-server.ts) e destinos dos botões (lib/compra.ts): ISR de 1h como as fichas.
 export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'Qual é o seu perfil de jogador de beach tennis?',
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
 }
 
 export default async function PerfilPage() {
-  const slugs = [...new Set(Object.values(QUIZ_RAQUETES).flat().map(c => c.slug))]
+  const raquetes: QuizRaquetes | null = await getQuizRaquetes().catch(() => null)
+  const slugs = [...new Set(Object.values(raquetes ?? {}).flat().map(c => c.slug))]
   const compras: ComprasQuiz = {}
   for (const r of await getRaquetasPorSlug(slugs).catch(() => [])) {
     const d = destinoCompraRaquete(r)
@@ -33,7 +35,7 @@ export default async function PerfilPage() {
   return (
     <div className="min-h-screen sand-texture">
       <div className="w-full md:max-w-[760px] md:mx-auto min-h-screen">
-        <QuizPerfilClient compras={compras} />
+        <QuizPerfilClient compras={compras} raquetes={raquetes} />
       </div>
     </div>
   )

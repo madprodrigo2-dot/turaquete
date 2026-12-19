@@ -16,7 +16,7 @@ import {
   type ScoreMap,
 } from '@/lib/quiz-perfil'
 import { gerarStoryPNG } from '@/lib/quiz-story'
-import { QUIZ_RAQUETES, type QuizRaqueteCard } from '@/lib/quiz-raquetes'
+import type { QuizRaqueteCard, QuizRaquetes } from '@/lib/quiz-raquetes'
 
 // ── Analytics ─────────────────────────────────────────────────────────────────
 
@@ -385,9 +385,10 @@ function Question({
 // ── Raquetes Section ──────────────────────────────────────────────────────────
 
 // Destino de compra por slug, calculado no servidor (app/perfil/page.tsx, lib/compra.ts): o botão vai direto ao ML como no resto
-// do site (sem /ir/). Slug ausente = raquete despublicada desde a geração de lib/quiz-raquetes.ts: o cartão fica sem botão.
+// do site (sem /ir/). Slug ausente = sem destino de compra: o cartão fica sem botão.
 export type ComprasQuiz = Record<string, Pick<DestinoCompra, 'limpo' | 'humano' | 'tipo'>>
 const ComprasQuizCtx = createContext<ComprasQuiz>({})
+const RaquetesQuizCtx = createContext<QuizRaquetes | null>(null)
 
 function RaquetesMiniCard({ card, winner }: { card: QuizRaqueteCard; winner: ArquetipoSlug }) {
   const compra = useContext(ComprasQuizCtx)[card.slug]
@@ -470,7 +471,7 @@ function RaquetesMiniCard({ card, winner }: { card: QuizRaqueteCard; winner: Arq
 }
 
 function RaquetesSection({ winner }: { winner: ArquetipoSlug }) {
-  const cards = QUIZ_RAQUETES[winner] ?? []
+  const cards = useContext(RaquetesQuizCtx)?.[winner] ?? []
   if (cards.length === 0) return null
 
   const nome = ARQUETIPOS[winner].nome
@@ -506,6 +507,7 @@ function Result({ winner, scores, onReset }: { winner: ArquetipoSlug; scores: Sc
   const [isSharing, setIsSharing] = useState(false)
   const [toast, setToast]         = useState<string | null>(null)
   const blobRef                   = useRef<Blob | null>(null)
+  const cardsStory                = useContext(RaquetesQuizCtx)?.[winner] ?? []
   const [blobReady, setBlobReady] = useState(false)
 
   const acLabel = vis.ac === '#FFC42E' ? '#0E3A40' : vis.ac
@@ -513,7 +515,7 @@ function Result({ winner, scores, onReset }: { winner: ArquetipoSlug; scores: Sc
   // Pré-gera o PNG ao montar — garante que o blob existe ANTES do click (req. Android)
   useEffect(() => {
     let cancelled = false
-    gerarStoryPNG(winner, scores)
+    gerarStoryPNG(winner, scores, cardsStory)
       .then(blob => { if (!cancelled) { blobRef.current = blob; setBlobReady(true) } })
       .catch(() => {})
     return () => { cancelled = true }
@@ -540,7 +542,7 @@ function Result({ winner, scores, onReset }: { winner: ArquetipoSlug; scores: Sc
       let blob = blobRef.current
       if (!blob) {
         blob = await Promise.race<Blob>([
-          gerarStoryPNG(winner, scores),
+          gerarStoryPNG(winner, scores, cardsStory),
           new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 4000)),
         ])
         blobRef.current = blob
@@ -710,11 +712,13 @@ function Result({ winner, scores, onReset }: { winner: ArquetipoSlug; scores: Sc
 
 // ── Root component ────────────────────────────────────────────────────────────
 
-export default function QuizPerfilClient({ compras = {} }: { compras?: ComprasQuiz }) {
+export default function QuizPerfilClient({ compras = {}, raquetes = null }: { compras?: ComprasQuiz; raquetes?: QuizRaquetes | null }) {
   return (
-    <ComprasQuizCtx.Provider value={compras}>
-      <QuizPerfil />
-    </ComprasQuizCtx.Provider>
+    <RaquetesQuizCtx.Provider value={raquetes}>
+      <ComprasQuizCtx.Provider value={compras}>
+        <QuizPerfil />
+      </ComprasQuizCtx.Provider>
+    </RaquetesQuizCtx.Provider>
   )
 }
 

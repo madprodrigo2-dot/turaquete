@@ -1,6 +1,6 @@
 {
   "name": "turaquete",
-  "version": "0.4.472",
+  "version": "0.4.473",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -9,7 +9,6 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "quiz:raquetes": "tsx tools/quiz-raquetes.ts",
     "motor:recalc": "tsx scripts/recalc-motor-v4.ts"
   },
   "dependencies": {

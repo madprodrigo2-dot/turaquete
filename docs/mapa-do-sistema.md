@@ -198,7 +198,7 @@ flowchart TD
 |---|---|---|---|---|
 | **Resumo diário** (`/api/cron/daily-summary`) | Conta sessões, recomendações, cliques e custo de API do dia anterior (BRT). Envia mensagem HTML no Telegram. | Todo dia às **14:00 UTC** (11:00 BRT) via Vercel Cron | Nada (só leitura + Telegram) | Ausência da mensagem diária no Telegram |
 | **Recalc motor** (`scripts/recalc-motor-v4.ts`) | Recalcula os 7 scores de todas as raquetes usando lib/motor.ts. Atualiza `racket_insights` no Supabase. | Manual — `npm run motor:recalc` | `racket_insights`: 7 scores + motor_cache + elbow_friendly | Erros no terminal; raquetes com scores desatualizados |
-| **Quiz pré-calc** (`scripts/quiz-raquetes.ts`) | Pré-calcula o top-3 por arquétipo de quiz usando o scorer real. | Manual | `lib/quiz-raquetes.ts` (commitado no repo) | Arquivo de output desatualizado vs banco |
+| **Quiz** (`lib/quiz-raquetes-server.ts`) | Monta as raquetes por arquétipo na hora com o funil do Tury (buscarRaquetas + elegivelQuiz). Desde 2026-12-19 não há lista pré-calculada. | ISR 1h da /perfil | nada gravado | — |
 
 **⚠️ Não existe sync automático de preços.** Os preços são atualizados manualmente no admin.
 

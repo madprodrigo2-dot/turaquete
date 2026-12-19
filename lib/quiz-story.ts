@@ -3,7 +3,7 @@ import {
   type ArquetipoSlug,
   type ScoreMap,
 } from './quiz-perfil'
-import { QUIZ_RAQUETES } from './quiz-raquetes'
+import type { QuizRaqueteCard } from './quiz-raquetes'
 
 // ── Canvas dims ───────────────────────────────────────────────────────────────
 
@@ -366,11 +366,11 @@ async function loadImage(imageUrl: string): Promise<HTMLImageElement | null> {
 async function drawMinhasRaquetes(
   ctx: CanvasRenderingContext2D,
   ff: string,
-  winner: ArquetipoSlug,
+  cards: QuizRaqueteCard[],
   ac: string,
   topY: number,
 ): Promise<number> {
-  const raquetes = (QUIZ_RAQUETES[winner] ?? []).slice(0, 3)
+  const raquetes = cards.slice(0, 3)
   if (!raquetes.length) return topY
 
   const imgs = await Promise.all(
@@ -483,6 +483,7 @@ function drawFooter(ctx: CanvasRenderingContext2D, ff: string, ac: string) {
 export async function gerarStoryPNG(
   winner: ArquetipoSlug,
   scores: ScoreMap,
+  cards: QuizRaqueteCard[] = [],
 ): Promise<Blob> {
   await document.fonts.ready
 
@@ -523,7 +524,7 @@ export async function gerarStoryPNG(
   y = drawPontosFortres(ctx, ff, arq.pontosFortres, id.ac, y)
   y += 44
 
-  y = await drawMinhasRaquetes(ctx, ff, winner, id.ac, y)
+  y = await drawMinhasRaquetes(ctx, ff, cards, id.ac, y)
   y += 44
 
   drawHook(ctx, ff, y)
