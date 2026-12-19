@@ -1,6 +1,8 @@
 'use client'
 
-import { useState, useCallback, useRef, useEffect, useLayoutEffect } from 'react'
+import { useState, useCallback, useRef, useEffect, useLayoutEffect, createContext, useContext } from 'react'
+import BuyLink from './BuyLink'
+import type { DestinoCompra } from '@/lib/compra'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Check, ShareNetwork } from '@phosphor-icons/react'
@@ -382,7 +384,13 @@ function Question({
 
 // ── Raquetes Section ──────────────────────────────────────────────────────────
 
+// Destino de compra por slug, calculado no servidor (app/perfil/page.tsx, lib/compra.ts): o botão vai direto ao ML como no resto
+// do site (sem /ir/). Slug ausente = raquete despublicada desde a geração de lib/quiz-raquetes.ts: o cartão fica sem botão.
+export type ComprasQuiz = Record<string, Pick<DestinoCompra, 'limpo' | 'humano' | 'tipo'>>
+const ComprasQuizCtx = createContext<ComprasQuiz>({})
+
 function RaquetesMiniCard({ card, winner }: { card: QuizRaqueteCard; winner: ArquetipoSlug }) {
+  const compra = useContext(ComprasQuizCtx)[card.slug]
   // card.price vem de lib/quiz-raquetes.ts, gerado estaticamente (data do arquivo): não é preço atual do anúncio,
   // então não é exibido (regra de preço desatualizado, ver lib/preco.ts).
 
@@ -438,17 +446,24 @@ function RaquetesMiniCard({ card, winner }: { card: QuizRaqueteCard; winner: Arq
           </div>
         )}
 
-        <a
-          href={`/ir/${card.slug}`}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          onClick={handleClick}
-          className="mt-auto block text-center rounded-xl text-xs font-heading font-semibold py-2 transition-all hover:opacity-90 active:scale-[0.98]"
-          style={{ background: '#FF5E3A', color: 'white' }}
-        >
-          Ver no Mercado Livre →
-        </a>
-        <p className="text-[9px] text-center leading-none -mt-0.5" style={{ color: 'rgba(14,58,64,0.4)' }}>Link de afiliado</p>
+        {compra && (
+          <>
+            <BuyLink
+              limpo={compra.limpo}
+              humano={compra.humano}
+              beacon={{ kind: 'raquete', slug: card.slug }}
+              afiliado={compra.tipo === 'afiliado'}
+              onClick={handleClick}
+              className="mt-auto block text-center rounded-xl text-xs font-heading font-semibold py-2 transition-all hover:opacity-90 active:scale-[0.98]"
+              style={{ background: '#FF5E3A', color: 'white' }}
+            >
+              Ver no Mercado Livre →
+            </BuyLink>
+            {compra.tipo === 'afiliado' && (
+              <p className="text-[9px] text-center leading-none -mt-0.5" style={{ color: 'rgba(14,58,64,0.4)' }}>Link de afiliado</p>
+            )}
+          </>
+        )}
       </div>
     </div>
   )
@@ -695,7 +710,15 @@ function Result({ winner, scores, onReset }: { winner: ArquetipoSlug; scores: Sc
 
 // ── Root component ────────────────────────────────────────────────────────────
 
-export default function QuizPerfilClient() {
+export default function QuizPerfilClient({ compras = {} }: { compras?: ComprasQuiz }) {
+  return (
+    <ComprasQuizCtx.Provider value={compras}>
+      <QuizPerfil />
+    </ComprasQuizCtx.Provider>
+  )
+}
+
+function QuizPerfil() {
   const [phase, setPhase]       = useState<'landing' | 'quiz' | 'result'>('landing')
   const [qIdx, setQIdx]         = useState(0)
   const [respostas, setRespostas] = useState<Resposta[]>([])

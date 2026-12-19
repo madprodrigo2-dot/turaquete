@@ -56,7 +56,7 @@ async function main() {
   if (flag('todas')) {
     paths.push(...(await publicadas()).map(s => `/raquetes/${s}`))
     paths.push(...(await marcas()).map(s => `/marcas/${s}`))
-    paths.push('/', '/raquetes/iniciante', '/raquetes/intermediario', '/raquetes/avancado', '/raquetes/conforto', '/comparar', '/busca')
+    paths.push('/', '/raquetes/iniciante', '/raquetes/intermediario', '/raquetes/avancado', '/raquetes/conforto', '/comparar', '/busca', '/perfil')
   } else if (flag('marcas')) {
     paths.push(...(await marcas()).map(s => `/marcas/${s}`))
   }
