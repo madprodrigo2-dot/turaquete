@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from 'react'
 import Link from 'next/link'
 import { sendGAEvent } from '@next/third-parties/google'
 import type { AchadinhoCard } from '@/lib/achadinhos-home'
+import BuyLink from './BuyLink'
 
 const CATEGORIA_LABEL: Record<AchadinhoCard['categoria'], string> = {
   raquete: 'Raquete', overgrip: 'Overgrip', bola: 'Bolas', raqueteira: 'Raqueteira',
@@ -124,7 +125,10 @@ function Opinioes({ it, origem, children }: { it: AchadinhoCard; origem: 'home' 
 // Cartão de um achadinho (usado no carrossel da home e na grade de /achadinhos).
 // Copy honesta: "preço no Mercado Livre" + preço de referência que o PRÓPRIO anúncio informa; nunca "promoção real".
 export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; origem: 'home' | 'lista' }) {
-  const href = `${it.href}?o=${origem}`   // o clique passa por /ir/achadinho/[item_id] (tabela e aviso próprios)
+  // Direto ao anúncio (BuyLink): HTML com o anúncio limpo; link oficial do Gerador só com interação humana. Clique registrado
+  // por beacon em /api/click (tabela achadinho_clicks e aviso próprios).
+  const beacon = { kind: 'achadinho' as const, item_id: it.item_id, o: origem }
+  const afiliado = it.humano !== it.limpo
   const clique = () => sendGAEvent('event', 'clique_achadinho', { item: it.item_id, categoria: it.categoria, origem })
   const fichaClique = () => sendGAEvent('event', 'achadinho_ver_ficha', { item: it.item_id, ficha: it.ficha_slug, origem })
   // `relative` é obrigatório: os `sr-only` (position:absolute) do cartão precisam de um ancestral posicionado DENTRO do
@@ -132,7 +136,7 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
   // recorte e alargavam a página no mobile (~4000px de largura, faixa branca à direita). v0.4.447
   return (
     <div className="relative bg-white rounded-2xl overflow-hidden border border-aqua/20 shadow-arena flex flex-col h-full">
-      <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
+      <BuyLink limpo={it.limpo} humano={it.humano} beacon={beacon} afiliado={afiliado} onClick={clique}
         className="block aspect-square bg-white p-3 lg:p-5 relative">
         {it.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -141,7 +145,7 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
         <span className="absolute top-2.5 left-2.5 lg:top-3 lg:left-3 text-[10px] lg:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-aqua/[0.08] text-aqua border border-aqua/20 leading-none">
           {CATEGORIA_LABEL[it.categoria]}
         </span>
-      </a>
+      </BuyLink>
       <div className="p-4 lg:p-5 flex flex-col gap-2 flex-1">
         {/* raquete com ficha no Turaquete: o título leva à nossa análise (a foto e o botão seguem indo ao anúncio) */}
         {it.ficha_slug ? (
@@ -150,9 +154,9 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
             {it.titulo_curto || it.name}
           </Link>
         ) : (
-          <a href={href} target="_blank" rel="noopener noreferrer sponsored" className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
+          <BuyLink limpo={it.limpo} humano={it.humano} beacon={beacon} afiliado={afiliado} onClick={clique} className="font-heading text-tinta text-xs lg:text-sm font-semibold leading-snug line-clamp-2 min-h-[2rem] lg:min-h-[2.5rem] hover:text-aqua transition-colors">
             {it.titulo_curto || it.name}
-          </a>
+          </BuyLink>
         )}
         {it.blurb && (
           <p className="text-[11px] lg:text-xs text-tinta/70 leading-snug line-clamp-3">{it.blurb}</p>
@@ -182,7 +186,7 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
             Ver ficha na Turaquete
           </Link>
         )}
-        <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={clique}
+        <BuyLink limpo={it.limpo} humano={it.humano} beacon={beacon} afiliado={afiliado} onClick={clique}
           className="w-full text-center border border-coral/50 text-coral text-xs lg:text-sm font-semibold py-2 lg:py-2.5 rounded-xl hover:bg-coral/5 active:bg-coral/10 active:scale-[0.98] transition-all leading-tight">
           {/* na grade de 2 colunas do mobile (cartão de ~160px) o texto longo quebrava a seta numa 2ª linha */}
           {origem === 'lista' ? (
@@ -193,7 +197,10 @@ export default function AchadinhoCardView({ it, origem }: { it: AchadinhoCard; o
           ) : (
             'Ver no Mercado Livre →'
           )}
-        </a>
+        </BuyLink>
+        {afiliado && (
+          <p className="text-center text-[9px] lg:text-[10px] text-tinta/40 -mt-0.5 leading-none">Link de afiliado</p>
+        )}
         </div>
       </div>
     </div>

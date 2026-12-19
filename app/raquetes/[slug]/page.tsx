@@ -8,7 +8,6 @@ import {
   getTopPicksNivelCached, getTopPicksConfortoCached,
 } from '@/lib/recommend'
 import { getDisplayName } from '@/lib/displayName'
-import { SEARCH_FALLBACK_UNCOVERED } from '@/lib/ml-search'
 import { SITE_URL, breadcrumbJsonLd } from '@/lib/site'
 import BuyButton from '@/components/BuyButton'
 import SiteNav from '@/components/SiteNav'
@@ -32,6 +31,7 @@ import PdpAdnRapido from '@/components/pdp/PdpAdnRapido'
 import PdpComportamento from '@/components/pdp/PdpComportamento'
 import { PdpSpecs, PdpTecnologias } from '@/components/pdp/PdpSpecs'
 import { linkAfiliadoPermitido } from '@/lib/preco'
+import { destinoCompraRaquete } from '@/lib/compra'
 
 // Ficha redesenhada (PDP), ativa para o catálogo inteiro. Para voltar ao piloto
 // (só as marcas de PDP_NOVO_MARCAS, resto com a ficha antiga): PDP_NOVO_TODAS = false.
@@ -112,8 +112,8 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
     ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(racket.price)
     : null
   const buyUrl   = racket.affiliate_url ?? racket.source_url
-  const hasLink  = !!(buyUrl || SEARCH_FALLBACK_UNCOVERED)
-  const irUrl    = hasLink ? `/ir/${racket.slug}` : null
+  // Botão direto ao destino (lib/compra.ts): HTML com o anúncio limpo; o BuyLink troca para o link oficial só com interação humana.
+  const compra   = destinoCompraRaquete(racket)
   const linkTipo: 'afiliado' | 'oficial' = linkAfiliadoPermitido(racket) ? 'afiliado' : 'oficial'
 
   const product = {
@@ -235,7 +235,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                     <p className="text-coral text-2xl font-bold">{price}</p>
                     <PriceNote
                       updatedAt={racket.price_updated_at}
-                      affiliateUrl={racket.affiliate_url}
+                      compra={compra}
                       slug={racket.slug}
                       className="mt-0.5"
                     />
@@ -270,10 +270,10 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                   ativa agora (mesmo fundo coral, só o contorno muda). id usado
                   pelo StickyBuyBar (IntersectionObserver) pra saber quando
                   mostrar a barra fixa no mobile. */}
-              {irUrl ? (
+              {compra ? (
                 <div id="main-buy-cta">
                 <BuyButton
-                  href={irUrl}
+                  compra={compra}
                   racketName={racket.name}
                   racketSlug={racket.slug}
                   linkTipo={linkTipo}
@@ -437,7 +437,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
               {/* CTA secundário — peso visual subido (pedido do Rodrigo): era um link
                   sublinhado simples, agora é um botão outline com os tokens aqua,
                   pra ficar visível sem competir com o CTA principal coral. */}
-              {irUrl && (
+              {compra && (
                 <Link
                   href="/?chat=1"
                   className="w-full flex items-center justify-center gap-2 border border-aqua/25 text-aqua font-semibold text-sm py-3 rounded-xl hover:bg-aqua/5 hover:border-aqua/40 active:scale-[0.98] transition-all"
@@ -452,10 +452,10 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
-      {irUrl && (
+      {compra && (
         <StickyBuyBar
           price={price}
-          href={irUrl}
+          compra={compra}
           racketName={racket.name}
           racketSlug={racket.slug}
           linkTipo={linkTipo}

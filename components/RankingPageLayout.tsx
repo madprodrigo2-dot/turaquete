@@ -3,6 +3,8 @@ import type { RankingEntry } from '@/lib/ranking'
 import { gerarExplicacoes } from '@/lib/explicador'
 import { getDisplayName } from '@/lib/displayName'
 import { linkAfiliadoPermitido } from '@/lib/preco'
+import { destinoCompraRaquete } from '@/lib/compra'
+import BuyLink from './BuyLink'
 import SiteNav from './SiteNav'
 import RacketBadgeOverlay from './RacketBadgeOverlay'
 
@@ -137,14 +139,20 @@ export default function RankingPageLayout({ title, subtitle, entries, updatedAtL
                     </ul>
                   )}
 
-                  <Link
-                    href={`/ir/${r.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="mt-auto w-fit text-center rounded-full bg-coral text-white text-xs font-heading font-semibold py-2 px-4 shadow-cta hover:scale-[1.02] active:scale-[0.98] transition-all"
-                  >
-                    Ver no Mercado Livre →
-                  </Link>
+                  {(() => {
+                    const compra = destinoCompraRaquete(r)
+                    return compra ? (
+                      <BuyLink
+                        limpo={compra.limpo}
+                        humano={compra.humano}
+                        beacon={{ kind: 'raquete', slug: r.slug }}
+                        afiliado={compra.tipo === 'afiliado'}
+                        className="mt-auto w-fit text-center rounded-full bg-coral text-white text-xs font-heading font-semibold py-2 px-4 shadow-cta hover:scale-[1.02] active:scale-[0.98] transition-all"
+                      >
+                        Ver no Mercado Livre →
+                      </BuyLink>
+                    ) : null
+                  })()}
                   {linkAfiliadoPermitido(r) && (
                     <span className="text-[9px] text-tinta/40 leading-none -mt-1">Link de afiliado</span>
                   )}

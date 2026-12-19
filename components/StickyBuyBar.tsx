@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import BuyButton from './BuyButton'
+import type { DestinoCompra } from '@/lib/compra'
 
 interface Props {
   price: string | null
-  href: string
+  compra: Pick<DestinoCompra, 'limpo' | 'humano'>
   racketName: string
   racketSlug: string
   linkTipo: 'afiliado' | 'oficial'
@@ -19,7 +20,7 @@ interface Props {
 // ele aparece — mesma lógica do home, que para de mostrar o CTA flutuante ao
 // chegar no fim do conteúdo (lá, mirando o fim do FAQ) pra não tapar o rodapé.
 // Em telas baixas (altura <= 600px) a barra some e nos demais mobiles fica compacta (v0.4.441).
-export default function StickyBuyBar({ price, href, racketName, racketSlug, linkTipo, observeId }: Props) {
+export default function StickyBuyBar({ price, compra, racketName, racketSlug, linkTipo, observeId }: Props) {
   const [mainCtaVisible, setMainCtaVisible] = useState(true)
   const [footerVisible, setFooterVisible] = useState(false)
 
@@ -55,7 +56,7 @@ export default function StickyBuyBar({ price, href, racketName, racketSlug, link
       style={{ background: 'linear-gradient(to top, var(--color-arena) 50%, rgba(247,237,220,0.7) 80%, transparent 100%)' }}
     >
       <BuyButton
-        href={href}
+        compra={compra}
         racketName={racketName}
         racketSlug={racketSlug}
         linkTipo={linkTipo}

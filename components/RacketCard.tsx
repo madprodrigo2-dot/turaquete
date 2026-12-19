@@ -10,6 +10,8 @@ import { derivarNivel } from '@/lib/nivel'
 import { getDisplayName } from '@/lib/displayName'
 import { Hexagon } from '@phosphor-icons/react'
 import { linkAfiliadoPermitido } from '@/lib/preco'
+import { destinoCompraRaquete } from '@/lib/compra'
+import BuyLink from './BuyLink'
 
 interface Props {
   racket: RacketWithInsights
@@ -70,9 +72,7 @@ export default function RacketCard({ racket, razao, sessionId, calce, custoBenef
   const [modalOpen, setModalOpen] = useState(false)
 
   const hasLink  = !!(racket.affiliate_url ?? racket.source_url)
-  const ctaHref  = hasLink
-    ? `/ir/${racket.slug}${sessionId ? `?s=${sessionId}` : ''}`
-    : null
+  const compra   = hasLink ? destinoCompraRaquete(racket) : null
   const linkTipo = linkAfiliadoPermitido(racket) ? 'afiliado' : 'oficial'
 
   const price = racket.price
@@ -219,12 +219,13 @@ export default function RacketCard({ racket, razao, sessionId, calce, custoBenef
             </div>
           )}
 
-          {ctaHref ? (
+          {compra ? (
             <>
-            <a
-              href={ctaHref}
-              target="_blank"
-              rel={`noopener noreferrer${linkTipo === 'afiliado' ? ' sponsored' : ''}`}
+            <BuyLink
+              limpo={compra.limpo}
+              humano={compra.humano}
+              beacon={{ kind: 'raquete', slug: racket.slug, s: sessionId ?? null }}
+              afiliado={linkTipo === 'afiliado'}
               onClick={() => {
                 sendGAEvent('event', linkTipo === 'afiliado' ? 'clique_afiliado' : 'clique_loja_oficial', {
                   racket: racket.slug,
@@ -235,7 +236,7 @@ export default function RacketCard({ racket, razao, sessionId, calce, custoBenef
               className="mt-auto w-full text-center rounded-full bg-coral text-white text-xs font-heading font-semibold py-2 px-3 shadow-cta hover:scale-[1.02] hover:shadow-[0_6px_20px_rgba(255,94,58,0.38)] active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CC0BE] focus-visible:ring-offset-1"
             >
               Ver no Mercado Livre →
-            </a>
+            </BuyLink>
             {linkTipo === 'afiliado' && (
               <p className="text-center text-[9px] text-tinta/40 mt-1 leading-none">Link de afiliado</p>
             )}

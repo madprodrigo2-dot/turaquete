@@ -9,12 +9,20 @@ import type { AchadinhoCategoria } from './achadinhos'
 import type { ReviewCard } from './achadinhos-reviews'
 import { SECOES, DESCONTO_BADGE_MIN, type SecaoVitrine } from './achadinhos-curadoria'
 import { haFixos } from './achadinhos-fixos'
+import { destinoCompraAchadinho } from './compra'
+
+// Destino direto do cartão (sem /ir/): anúncio limpo no HTML; link oficial do Gerador só após interação humana (BuyLink).
+function destinos(url: unknown, linkOficial: unknown): { limpo: string; humano: string } {
+  const d = typeof url === 'string' ? destinoCompraAchadinho({ url, link_oficial: typeof linkOficial === 'string' ? linkOficial : null }) : null
+  return d ?? { limpo: '/achadinhos', humano: '/achadinhos' }
+}
 
 export interface AchadinhoCard {
   item_id: string
   categoria: AchadinhoCategoria
   name: string
-  href: string            // rota de clique própria (/ir/achadinho/[item_id]): registra o clique e redireciona ao anúncio no ML
+  limpo: string           // anúncio no ML sem tag (href no HTML e para robôs)
+  humano: string          // link do Gerador oficial (achadinhos.link_oficial) quando há; senão = limpo. Ver components/BuyLink
   image_url: string | null
   price: number
   regular_price: number
@@ -103,7 +111,7 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
       item_id: c.item_id,
       categoria: c.categoria,
       name: c.name,
-      href: `/ir/achadinho/${c.item_id}`,
+      ...destinos(porId.get(c.item_id)?.url, porId.get(c.item_id)?.link_oficial),
       image_url: c.image_url,
       price: c.price,
       regular_price: c.regular_price,
@@ -130,10 +138,10 @@ async function carregarRanking(top: number, porMarca: number, colapsarSimilares:
 }
 
 async function lerOpinioes(sb: ReturnType<typeof getSupabaseAdmin>, ids: string[]) {
-  const opinioes = new Map<string, { n_reviews: number; has_more: boolean; reviews: ReviewCard[] }>()
+  const opinioes = new Map<string, { n_reviews: number; has_more: boolean; avg_rating: number | null; reviews: ReviewCard[] }>()
   for (let i = 0; i < ids.length; i += 200) {
-    const { data: rv } = await sb.from('achadinho_reviews').select('item_id, n_reviews, has_more, reviews').in('item_id', ids.slice(i, i + 200))
-    for (const x of rv ?? []) opinioes.set(x.item_id as string, { n_reviews: Number(x.n_reviews) || 0, has_more: x.has_more === true, reviews: Array.isArray(x.reviews) ? x.reviews as ReviewCard[] : [] })
+    const { data: rv } = await sb.from('achadinho_reviews').select('item_id, n_reviews, has_more, avg_rating, reviews').in('item_id', ids.slice(i, i + 200))
+    for (const x of rv ?? []) opinioes.set(x.item_id as string, { n_reviews: Number(x.n_reviews) || 0, has_more: x.has_more === true, avg_rating: x.avg_rating == null ? null : Number(x.avg_rating), reviews: Array.isArray(x.reviews) ? x.reviews as ReviewCard[] : [] })
   }
   return opinioes
 }
@@ -153,11 +161,13 @@ export async function getVitrine(): Promise<VitrineAchadinhos> {
       if (!SECOES.includes(secao)) continue
       const op = opinioes.get(r.item_id as string)
       vazia.secoes[secao].push({
-        item_id: r.item_id, categoria: r.categoria, name: r.name, href: `/ir/achadinho/${r.item_id}`, image_url: r.image_url ?? null,
+        item_id: r.item_id, categoria: r.categoria, name: r.name, ...destinos(r.url, r.link_oficial), image_url: r.image_url ?? null,
         price: Number(r.price), regular_price: Number(r.regular_price), discount_pct: Number(r.discount_pct),
         last_seen_at: r.last_seen_at ?? '', first_seen_at: r.first_seen_at ?? '', is_official_store: r.is_official_store === true,
         free_shipping: r.free_shipping === true, is_full: r.is_full === true, seller_name: r.seller_name ?? null,
-        rating: r.rating == null ? null : Number(r.rating), n_reviews: op?.n_reviews ?? 0, has_more: op?.has_more ?? false, reviews: op?.reviews ?? [],
+        // Mesma fonte da frase da Tury (notaDe em achadinhos-vitrine): nota da busca do ML; sem ela, a média das opiniões lidas.
+        // Antes o cartão dizia "Ainda sem opiniões" quando a busca não trazia nota, enquanto a frase citava a média (2026-12-19).
+        rating: r.rating != null ? Number(r.rating) : (op && op.n_reviews > 0 ? op.avg_rating : null), n_reviews: op?.n_reviews ?? 0, has_more: op?.has_more ?? false, reviews: op?.reviews ?? [],
         titulo_curto: r.titulo_curto ?? null, blurb: r.blurb ?? null, secao,
         // passou nos filtros da curadoria (inclui o de credibilidade do desconto); o selo só a partir de 30%
         desconto_credivel: Number(r.discount_pct) >= DESCONTO_BADGE_MIN,

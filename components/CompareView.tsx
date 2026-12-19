@@ -11,6 +11,8 @@ import type { GlossarioEntry } from '@/lib/glossario'
 import { Star, Sparkle } from '@phosphor-icons/react'
 import { buildCompareInsight, type CompareInsightLine } from '@/lib/compareInsight'
 import { linkAfiliadoPermitido } from '@/lib/preco'
+import { destinoCompraRaquete } from '@/lib/compra'
+import BuyLink from './BuyLink'
 
 const SCORES = [
   { key: 'power',           label: 'Potência'     },
@@ -309,17 +311,21 @@ export default function CompareView({ rackets, topPickIds }: Props) {
                 {price && (
                   <span className="text-sm lg:text-lg font-bold mt-0.5" style={{ color }}>{price}</span>
                 )}
-                {r.affiliate_url && (
-                  <a
-                    href={`/ir/${r.slug}`}
-                    target="_blank"
-                    rel={`noopener noreferrer${linkAfiliadoPermitido(r) ? ' sponsored' : ''}`}
-                    className="mt-1 text-[11px] font-medium px-2.5 py-1 rounded-lg w-fit transition-colors"
-                    style={{ backgroundColor: `${color}15`, color }}
-                  >
-                    Ver no Mercado Livre →
-                  </a>
-                )}
+                {r.affiliate_url && (() => {
+                  const compra = destinoCompraRaquete(r)
+                  return compra ? (
+                    <BuyLink
+                      limpo={compra.limpo}
+                      humano={compra.humano}
+                      beacon={{ kind: 'raquete', slug: r.slug }}
+                      afiliado={compra.tipo === 'afiliado'}
+                      className="mt-1 text-[11px] font-medium px-2.5 py-1 rounded-lg w-fit transition-colors"
+                      style={{ backgroundColor: `${color}15`, color }}
+                    >
+                      Ver no Mercado Livre →
+                    </BuyLink>
+                  ) : null
+                })()}
                 {linkAfiliadoPermitido(r) && (
                   <span className="text-[9px] text-tinta/40 leading-none">Link de afiliado</span>
                 )}
