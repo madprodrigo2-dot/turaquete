@@ -187,10 +187,10 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
         <div className="max-w-7xl mx-auto px-5 md:px-10 py-8">
 
           {/* Layout: coluna única mobile, 2 colunas desktop (imagem sticky + conteúdo) */}
-          <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[1fr_1.15fr] lg:gap-10 lg:items-start">
+          <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[400px_1fr] lg:gap-10 lg:items-start">
 
             {/* ── Coluna esquerda: imagem sticky ── */}
-            <div className="lg:sticky lg:top-20">
+            <div className="w-full max-w-[300px] mx-auto lg:max-w-none lg:sticky lg:top-20">
               {racket.image_url ? (
                 <PdpFoto
                   src={racket.image_url}

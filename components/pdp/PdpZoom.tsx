@@ -13,6 +13,10 @@ const MIN_PX = 800
 // Ampliação máxima: até 1,5 px de tela (CSS) por px da foto, para não passar da nitidez que ela tem.
 const ESTICAR = 1.5
 const ARRASTE_PX = 8
+// As fotos padronizadas (800x1020) trazem ~25% de margem branca: na ficha a foto é aproximada para o quadro poder ser
+// menor sem encolher a raquete. Fotos em outro formato ou que já ocupam toda a largura ficam como estão.
+const PROPORCAO = 800 / 1020
+const SEM_MARGEM = /\/total-(evolution-18k-violeta|pro-sunset-12k)\.webp/
 
 type Ponto = { x: number; y: number }
 type Vista = { s: number; x: number; y: number }
@@ -32,13 +36,15 @@ export default function PdpZoom({ src, alt, nome }: Props) {
   const vistaRef = useRef<Vista>(INICIAL)
 
   const [podeAmpliar, setPodeAmpliar] = useState(false)
+  const [temMargem, setTemMargem] = useState(!SEM_MARGEM.test(src))
   const [aberta, setAberta] = useState(false)
   const [vista, setVista] = useState<Vista>(INICIAL)
   const [gesto, setGesto] = useState(false)
 
   const conferir = useCallback((img: HTMLImageElement) => {
     setPodeAmpliar(img.naturalWidth >= MIN_PX && img.naturalHeight >= MIN_PX)
-  }, [])
+    setTemMargem(!SEM_MARGEM.test(src) && Math.abs(img.naturalWidth / img.naturalHeight - PROPORCAO) < 0.02)
+  }, [src])
 
   // Foto que carregou antes da hidratação não dispara onLoad.
   useEffect(() => {
@@ -138,7 +144,7 @@ export default function PdpZoom({ src, alt, nome }: Props) {
 
   return (
     <>
-      <div className="relative h-72 lg:h-auto lg:aspect-[11/12] overflow-hidden">
+      <div className="relative h-64 lg:h-auto lg:aspect-[4/5] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={miniatura}
@@ -146,7 +152,7 @@ export default function PdpZoom({ src, alt, nome }: Props) {
           alt={alt}
           loading="eager"
           onLoad={e => conferir(e.currentTarget)}
-          className="w-full h-full object-contain lg:group-hover:scale-[1.06] transition-transform duration-300"
+          className={`w-full h-full object-contain transition-transform duration-300 ${temMargem ? 'scale-[1.18] lg:group-hover:scale-[1.23]' : ''}`}
         />
         {podeAmpliar && (
           <button
