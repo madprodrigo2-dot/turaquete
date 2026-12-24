@@ -6,7 +6,7 @@ import type { AttributeBadge } from '@/lib/attributeBadge'
 // carry a parenthetical aside not meant for display (e.g. "Edição Ayrton Senna
 // (embaixador: Mattia Spoto)"). Same cleanup AthleteBadge.tsx used to do per
 // pill — needed here too since this badge renders the joined string directly.
-function cleanAthleteLabel(raw: string): string {
+export function cleanAthleteLabel(raw: string): string {
   return raw
     .split(/[&/]/)
     .map(name => name.trim())

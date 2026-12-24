@@ -13,8 +13,6 @@ import BuyButton from '@/components/BuyButton'
 import SiteNav from '@/components/SiteNav'
 import { buildRacketDescription } from '@/lib/metaDescription'
 import { labelVerMaisMarca } from '@/lib/navStack'
-import RacketBadgeOverlay from '@/components/RacketBadgeOverlay'
-import RacketImageTile from '@/components/RacketImageTile'
 import BrandLogo from '@/components/BrandLogo'
 import SpecsGrid, { NIVEL_LABEL } from '@/components/SpecsGrid'
 import ScoreSection from '@/components/ScoreSection'
@@ -26,6 +24,8 @@ import PriceNote from '@/components/PriceNote'
 import ShareButton from '@/components/ShareButton'
 import MegaSpinLink from '@/components/MegaSpinLink'
 import StickyBuyBar from '@/components/StickyBuyBar'
+import PdpFoto from '@/components/pdp/PdpFoto'
+import { CARD } from '@/components/pdp/tom'
 import PdpNivelBar from '@/components/pdp/PdpNivelBar'
 import PdpAdnRapido from '@/components/pdp/PdpAdnRapido'
 import PdpComportamento from '@/components/pdp/PdpComportamento'
@@ -167,7 +167,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      <div className="min-h-screen sand-texture">
+      <div className="min-h-screen bg-creme">
         <SiteNav
           useHistory
           fallbackHref={racket.brands?.slug ? `/marcas/${racket.brands.slug}` : '/'}
@@ -183,36 +183,16 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
             {/* ── Coluna esquerda: imagem sticky ── */}
             <div className="lg:sticky lg:top-20">
               {racket.image_url ? (
-                <>
-                  {/* Mobile: caixa com padding, como sempre foi */}
-                  <div className="lg:hidden bg-white rounded-2xl p-6 flex items-center justify-center shadow-card border border-[rgba(14,58,64,0.06)] min-h-[220px]">
-                    <div className="relative overflow-hidden">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={racket.image_url}
-                        alt={racket.name}
-                        className="object-contain max-h-72 w-auto"
-                      />
-                      <RacketBadgeOverlay athlete={athlete} brandLogo={racket.brands?.logo_url} brandName={racket.brands?.name} size="detail" topBadges={getTopAttributeBadges(racket.racket_insights)} />
-                    </div>
-                  </div>
-                  {/* Desktop: tile edge-to-edge, mesmo padrão usado no resto do site */}
-                  <div className="group hidden lg:block rounded-2xl overflow-hidden shadow-card border border-[rgba(14,58,64,0.06)]">
-                    <RacketImageTile
-                      src={racket.image_url}
-                      alt={racket.name}
-                      athlete={athlete}
-                      brandLogo={racket.brands?.logo_url}
-                      brandName={racket.brands?.name}
-                      badgeSize="detail"
-                      loading="eager"
-                      topBadges={getTopAttributeBadges(racket.racket_insights)}
-                      hoverScale
-                    />
-                  </div>
-                </>
+                <PdpFoto
+                  src={racket.image_url}
+                  alt={racket.name}
+                  athlete={athlete}
+                  brandLogo={racket.brands?.logo_url}
+                  brandName={racket.brands?.name}
+                  topBadges={getTopAttributeBadges(racket.racket_insights)}
+                />
               ) : (
-                <div className="bg-white rounded-2xl p-6 flex items-center justify-center shadow-card border border-[rgba(14,58,64,0.06)] min-h-[220px]">
+                <div className={`${CARD} p-6 flex items-center justify-center min-h-[220px]`}>
                   <div className="flex flex-col items-center gap-3 text-aqua/30">
                     <svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <ellipse cx="12" cy="9.5" rx="6" ry="7.5" fill="currentColor" />
@@ -304,7 +284,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                   veredicto curto + barra de nível → DNA rápido → hexágono +
                   3 cartões de comportamento → ficha técnica + tecnologias */}
               {(ins?.perfil_resumo || ins) && (
-                <div className="bg-white rounded-2xl p-5 shadow-card border border-[rgba(14,58,64,0.06)] flex flex-col gap-4">
+                <div className={`${CARD} p-5 flex flex-col gap-4`}>
                   {ins?.perfil_resumo && (
                     <p className="text-tinta leading-relaxed text-sm">{ins.perfil_resumo}</p>
                   )}
@@ -382,7 +362,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
               <div className="h-px bg-tinta/30" aria-hidden="true" />
 
               {/* Comparar + Compartilhar */}
-              <div className="bg-white rounded-2xl px-5 py-4 shadow-card border border-[rgba(14,58,64,0.06)] flex flex-col gap-4">
+              <div className={`${CARD} px-5 py-4 flex flex-col gap-4`}>
                 <div className="flex gap-2">
                   <Link
                     href={`/comparar?a=${racket.slug}`}
@@ -440,7 +420,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
               {compra && (
                 <Link
                   href="/?chat=1"
-                  className="w-full flex items-center justify-center gap-2 border border-aqua/25 text-aqua font-semibold text-sm py-3 rounded-xl hover:bg-aqua/5 hover:border-aqua/40 active:scale-[0.98] transition-all"
+                  className="w-full flex items-center justify-center gap-2 border border-aqua/25 text-tinta font-semibold text-sm py-3 rounded-xl hover:bg-aqua/5 hover:border-aqua/40 active:scale-[0.98] transition-all"
                 >
                   Não tem certeza? Fale com a especialista →
                 </Link>
