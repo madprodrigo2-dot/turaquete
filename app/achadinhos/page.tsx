@@ -14,7 +14,7 @@ export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Achadinhos de beach tennis no Mercado Livre',
-  description: 'Raquetes, raqueteiras, grips e bolinhas de beach tennis bem avaliados no Mercado Livre, escolhidos automaticamente pelo Turaquete.',
+  description: 'Raquetes, raqueteiras, grips e bolinhas de beach tennis bem avaliados no Mercado Livre, escolhidos pelo Turaquete.',
   robots: { index: false, follow: true },
 }
 
@@ -29,8 +29,8 @@ export default async function AchadinhosPage() {
       <SiteNav maxWidth="max-w-4xl lg:max-w-7xl" />
       <div className="bg-tinta">
         <div className="max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col gap-1.5">
-          <h1 className="font-heading font-bold text-white text-2xl md:text-3xl">
-            Achadinhos de beach tennis <AchadinhosInfo incluiCatalogo curada={curada} claro />
+          <h1 className="flex items-center font-heading font-bold text-white text-[clamp(1.05rem,5.4vw,1.5rem)] md:text-3xl leading-tight">
+            <span>Achadinhos de beach tennis</span> <AchadinhosInfo incluiCatalogo curada={curada} claro />
           </h1>
           <p className="text-white/80 text-sm md:text-base">
             {curada

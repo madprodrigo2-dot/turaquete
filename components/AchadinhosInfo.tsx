@@ -1,5 +1,6 @@
 'use client'
 
+import { Info } from '@phosphor-icons/react'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 
 // Aviso legal dos achadinhos num ⓘ ao lado do título: hover (desktop) ou toque/clique (mobile) abre o popover.
@@ -34,27 +35,27 @@ export default function AchadinhosInfo({ incluiCatalogo = false, curada = false,
   }, [aberto, posicionar])
 
   return (
-    <span ref={ref} className="relative inline-flex align-middle ml-2" onPointerEnter={e => { mouse.current = e.pointerType === 'mouse'; if (mouse.current) setAberto(true) }} onPointerLeave={e => { if (e.pointerType === 'mouse') setAberto(false) }}>
+    <span ref={ref} className="relative inline-flex shrink-0 align-middle ml-2" onPointerEnter={e => { mouse.current = e.pointerType === 'mouse'; if (mouse.current) setAberto(true) }} onPointerLeave={e => { if (e.pointerType === 'mouse') setAberto(false) }}>
       <button
         ref={botao}
         type="button"
         aria-label="Sobre os percentuais e preços dos achadinhos"
         aria-expanded={aberto}
         onClick={() => setAberto(v => (mouse.current ? true : !v))}
-        className={`inline-flex items-center justify-center w-6 h-6 lg:w-6 lg:h-6 rounded-full border ${claro ? 'border-white/40 text-white/80 hover:text-white hover:border-white/70' : 'border-tinta/30 text-tinta/80 hover:text-tinta hover:border-tinta/60'} text-[11px] lg:text-xs font-semibold leading-none italic font-serif transition-colors`}
+        className={`inline-flex items-center justify-center w-6 h-6 rounded-full ${claro ? 'text-white/80 hover:text-white' : 'text-tinta/70 hover:text-tinta'} transition-colors`}
       >
-        i
+        <Info size={22} aria-hidden="true" />
       </button>
       {aberto && (
         <span
           role="tooltip"
           style={pos}
-          className="z-50 rounded-xl border border-tinta/15 bg-white shadow-lg px-3 py-2.5 text-xs font-normal not-italic font-sans text-tinta/70 leading-relaxed text-left"
+          className="fixed z-50 rounded-xl border border-tinta/15 bg-white shadow-lg px-3 py-2.5 text-xs font-normal not-italic font-sans text-tinta/70 leading-relaxed text-left"
         >
           O percentual é calculado a partir do preço de referência informado em cada anúncio; não verificamos o histórico de preços.
           Preços e estoque mudam a toda hora, confira no anúncio antes de comprar. Links de afiliado.
           {curada
-            ? ' A vitrine é escolhida automaticamente: boa nota no Mercado Livre, anúncio que se mantém na lista e preço de referência que faz sentido para a categoria. Raquetes só de marcas do catálogo; as que têm análise no Turaquete levam à ficha.'
+            ? ' A seleção é feita pelo Turaquete: boa nota no Mercado Livre, anúncio que se mantém na lista e preço de referência que faz sentido para a categoria. Raquetes só de marcas do catálogo; as que têm análise no Turaquete levam à ficha.'
             : incluiCatalogo && ' As raquetes que já têm análise no Turaquete ficam fora desta lista.'}
         </span>
       )}
