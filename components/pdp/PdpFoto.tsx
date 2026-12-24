@@ -2,6 +2,7 @@ import { Trophy } from '@phosphor-icons/react/dist/ssr'
 import BrandLogo from '@/components/BrandLogo'
 import { cleanAthleteLabel } from '@/components/RacketBadgeOverlay'
 import type { AttributeBadge } from '@/lib/attributeBadge'
+import PdpZoom from './PdpZoom'
 import { CARD } from './tom'
 
 interface Props {
@@ -42,15 +43,7 @@ export default function PdpFoto({ src, alt, athlete, brandLogo, brandName, topBa
           ) : null}
         </div>
       )}
-      <div className="h-72 lg:h-auto lg:aspect-[11/12] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={alt}
-          loading="eager"
-          className="w-full h-full object-contain lg:group-hover:scale-[1.06] transition-transform duration-300"
-        />
-      </div>
+      <PdpZoom src={src} alt={alt} nome={alt} />
       {athlete && (
         <div className={`${FAIXA} border-t`}>
           <span className="inline-flex items-center gap-1 h-6 px-2 max-w-full rounded-md bg-tinta text-white text-xs font-bold leading-none">
