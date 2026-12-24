@@ -59,7 +59,7 @@ export default function FurosPage() {
 
       <article className="max-w-4xl mx-auto px-5 md:px-8 py-10 md:py-14">
 
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/40 mb-6 flex-wrap">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/80 mb-6 flex-wrap">
           <Link href="/" className="hover:text-aqua transition-colors">Início</Link>
           <span>/</span>
           <Link href="/guia" className="hover:text-aqua transition-colors">Guia da raquete</Link>
@@ -68,7 +68,7 @@ export default function FurosPage() {
         </nav>
 
         <header className="mb-10">
-          <div className="inline-flex items-center bg-aqua/10 text-aqua text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <div className="inline-flex items-center bg-aqua/10 text-tinta text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Fator 6 de 10
           </div>
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-tinta leading-tight mb-4">
@@ -146,7 +146,7 @@ export default function FurosPage() {
             <p className="mb-4">
               Para iniciantes e intermediários, uma trama mais densa costuma ser mais fácil de jogar: o golpe sai mais previsível, e erros de ângulo são menos punidos. Jogadores avançados que querem gerar spin de forma intencional se beneficiam de tramas abertas, mas precisam ter técnica para não perder o controle.
             </p>
-            <p className="text-sm text-tinta/60">
+            <p className="text-sm text-tinta/80">
               Atenção: a trama trabalha em conjunto com a textura da face. Uma trama aberta com superfície areada gera ainda mais spin. Uma trama densa com face lisa entrega o máximo de controle e precisão.
             </p>
           </section>
@@ -176,13 +176,13 @@ export default function FurosPage() {
         </div>
 
         <nav className="mt-10 pt-6 border-t border-tinta/10 flex items-center justify-between text-sm">
-          <Link href="/guia/espessura" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/espessura" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M9 3L4 7l5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             Anterior: Espessura
           </Link>
-          <Link href="/guia/coracao" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/coracao" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             Próximo: Coração
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M5 3l5 4-5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

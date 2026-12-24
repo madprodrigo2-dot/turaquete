@@ -54,7 +54,7 @@ export default function CatalogFilterControls({ rackets, state, onChange, result
       {/* Cor — sempre visível */}
       {swatches.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <p className="text-xs text-tinta/50">
+          <p className="text-xs text-tinta/80">
             Cor{corLabel && <span className="text-tinta/80 font-medium">: {corLabel}</span>}
           </p>
           <div className="-mr-5 md:mr-0 relative">
@@ -70,7 +70,7 @@ export default function CatalogFilterControls({ rackets, state, onChange, result
                     aria-label={c.label}
                     title={c.label}
                     className={`relative shrink-0 w-8 h-8 rounded-full border transition-all ${
-                      on ? 'ring-2 ring-aqua ring-offset-2 ring-offset-[#F7F3EC] border-tinta/20 scale-105' : 'border-tinta/20 hover:scale-105'
+                      on ? 'ring-2 ring-aqua ring-offset-2 ring-offset-creme border-tinta/20 scale-105' : 'border-tinta/20 hover:scale-105'
                     }`}
                     style={{ background: c.bg }}
                   >
@@ -86,7 +86,7 @@ export default function CatalogFilterControls({ rackets, state, onChange, result
                 )
               })}
             </div>
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#F7F3EC] to-transparent md:hidden" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-creme to-transparent md:hidden" />
           </div>
         </div>
       )}
@@ -111,7 +111,7 @@ export default function CatalogFilterControls({ rackets, state, onChange, result
               <button
                 type="button"
                 onClick={() => onChange(EMPTY_CATALOG_FILTERS)}
-                className="text-xs text-aqua hover:underline font-medium"
+                className="text-xs text-tinta hover:underline font-medium"
               >
                 Limpar cor e filtros técnicos
               </button>

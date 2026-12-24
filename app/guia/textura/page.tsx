@@ -59,7 +59,7 @@ export default function TexturaPage() {
 
       <article className="max-w-4xl mx-auto px-5 md:px-8 py-10 md:py-14">
 
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/40 mb-6 flex-wrap">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/80 mb-6 flex-wrap">
           <Link href="/" className="hover:text-aqua transition-colors">Início</Link>
           <span>/</span>
           <Link href="/guia" className="hover:text-aqua transition-colors">Guia da raquete</Link>
@@ -68,7 +68,7 @@ export default function TexturaPage() {
         </nav>
 
         <header className="mb-10">
-          <div className="inline-flex items-center bg-aqua/10 text-aqua text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <div className="inline-flex items-center bg-aqua/10 text-tinta text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Fator 8 de 10
           </div>
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-tinta leading-tight mb-4">
@@ -106,7 +106,7 @@ export default function TexturaPage() {
                   tag: 'spin + conforto',
                 },
               ].map(({ tipo, descricao, para, tag }) => (
-                <div key={tipo} className="bg-white rounded-2xl p-5 border border-[rgba(14,58,64,0.06)] shadow-sm">
+                <div key={tipo} className="bg-white rounded-2xl p-5 border border-tinta/[0.12] shadow-sm">
                   <div className="flex items-center justify-between mb-2 gap-2">
                     <p className="font-heading font-bold text-tinta text-sm">{tipo}</p>
                     <span className="text-[10px] font-medium text-tinta/40 bg-[#EAF7F6] px-2.5 py-1 rounded-full">{tag}</span>
@@ -129,7 +129,7 @@ export default function TexturaPage() {
               <TermoGlossario entry={entAreado}>areada</TermoGlossario>
               {' '}com trama aberta gera o máximo de spin. Uma face lisa com trama densa entrega o máximo de controle linear. A combinação define o perfil de spin da raquete.
             </p>
-            <p className="text-sm text-tinta/60">
+            <p className="text-sm text-tinta/80">
               Para quem quer efeito mas ainda não domina o golpe com spin: prefira face areada com trama média. Gera efeito nos golpes bons sem punir demais os erros.
             </p>
           </section>
@@ -169,13 +169,13 @@ export default function TexturaPage() {
         </div>
 
         <nav className="mt-10 pt-6 border-t border-tinta/10 flex items-center justify-between text-sm">
-          <Link href="/guia/coracao" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/coracao" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M9 3L4 7l5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             Anterior: Coração
           </Link>
-          <Link href="/guia/sweet-spot" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/sweet-spot" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             Próximo: Sweet spot
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M5 3l5 4-5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

@@ -53,7 +53,7 @@ export default function StickyBuyBar({ price, compra, racketName, racketSlug, li
   return (
     <div
       className="lg:hidden [@media(max-height:600px)]:hidden fixed bottom-0 inset-x-0 z-40 px-5 pb-3 pt-6 pointer-events-none"
-      style={{ background: 'linear-gradient(to top, var(--color-creme) 50%, rgba(250,248,245,0.7) 80%, transparent 100%)' }}
+      style={{ background: 'linear-gradient(to top, var(--color-creme) 50%, rgba(239,236,230,0.7) 80%, transparent 100%)' }}
     >
       <BuyButton
         compra={compra}

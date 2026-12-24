@@ -11,7 +11,7 @@ export default function PrivacidadePage() {
     <div className="min-h-screen sand-texture">
       <div className="max-w-4xl mx-auto px-5 md:px-8 py-12 md:py-16 flex flex-col gap-6">
 
-        <Link href="/" className="text-aqua text-sm font-medium hover:underline">
+        <Link href="/" className="text-tinta text-sm font-medium hover:underline">
           ← Voltar
         </Link>
 
@@ -67,7 +67,7 @@ export default function PrivacidadePage() {
 
         </div>
 
-        <p className="text-center text-tinta/30 text-xs">
+        <p className="text-center text-tinta/80 text-xs">
           Última atualização: junho de 2026 ·{' '}
           <Link href="/termos" className="hover:text-tinta/50 transition-colors">Termos de Uso</Link>
         </p>

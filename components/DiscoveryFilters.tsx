@@ -212,8 +212,8 @@ function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showText
                 </button>
               ))}
             </div>
-            <div className="pointer-events-none absolute left-0 top-0 bottom-1 w-8 bg-gradient-to-r from-[#F7F3EC] to-transparent md:hidden" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-1 w-14 bg-gradient-to-l from-[#F7F3EC] to-transparent md:hidden" />
+            <div className="pointer-events-none absolute left-0 top-0 bottom-1 w-8 bg-gradient-to-r from-creme to-transparent md:hidden" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-1 w-14 bg-gradient-to-l from-creme to-transparent md:hidden" />
           </div>
         )}
 
@@ -222,7 +222,7 @@ function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showText
         <div className="flex gap-2 md:gap-3 items-center">
           {brands.length > 1 && (
             <div className="flex items-center gap-1.5 md:gap-2 min-w-0 flex-1 md:flex-initial">
-              <label className="hidden md:inline text-xs text-tinta/50 shrink-0">Marca</label>
+              <label className="hidden md:inline text-xs text-tinta/80 shrink-0">Marca</label>
               <select
                 value={marca}
                 onChange={e => setMarca(e.target.value)}
@@ -237,7 +237,7 @@ function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showText
           )}
 
           <div className="flex items-center gap-1.5 md:gap-2 min-w-0 flex-1 md:flex-initial">
-            <label className="hidden md:inline text-xs text-tinta/50 shrink-0">Ordenar</label>
+            <label className="hidden md:inline text-xs text-tinta/80 shrink-0">Ordenar</label>
             <select
               value={sort}
               onChange={e => setSort(e.target.value as SortKey)}
@@ -261,7 +261,7 @@ function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showText
       </div>
 
       {/* Counter */}
-      <p className="text-tinta/40 text-xs">
+      <p className="text-tinta/80 text-xs">
         {filtered.length}{' '}
         {filtered.length === 1 ? 'raquete disponível' : 'raquetes disponíveis'}
         {hasActiveFilter && ' com esses filtros'}
@@ -283,18 +283,18 @@ function DiscoveryFiltersInner({ rackets, defaultSort, showPrecoFilter, showText
         <div className="py-12 text-center flex flex-col items-center gap-2">
           {showTextSearch && query.trim() ? (
             <>
-              <p className="text-tinta/50 text-sm">Nenhuma raquete encontrada para &ldquo;{query.trim()}&rdquo;.</p>
-              <p className="text-tinta/40 text-xs">Tente outro nome, marca ou atleta.</p>
+              <p className="text-tinta/80 text-sm">Nenhuma raquete encontrada para &ldquo;{query.trim()}&rdquo;.</p>
+              <p className="text-tinta/80 text-xs">Tente outro nome, marca ou atleta.</p>
             </>
           ) : (
             <>
-              <p className="text-tinta/50 text-sm">Nenhuma raquete com esses filtros.</p>
-              <p className="text-tinta/40 text-xs">Tente outra faixa ou marca.</p>
+              <p className="text-tinta/80 text-sm">Nenhuma raquete com esses filtros.</p>
+              <p className="text-tinta/80 text-xs">Tente outra faixa ou marca.</p>
             </>
           )}
           <button
             onClick={clearFilters}
-            className="mt-1 text-xs text-aqua hover:underline font-medium"
+            className="mt-1 text-xs text-tinta hover:underline font-medium"
           >
             Limpar filtros
           </button>

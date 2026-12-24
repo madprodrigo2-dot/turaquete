@@ -63,20 +63,20 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
       <div className="flex flex-col gap-3">
         <div className="grid grid-cols-2 gap-2 md:flex md:gap-3 md:items-center">
           <div className="col-span-2 flex items-center gap-1.5 md:gap-2 min-w-0 md:flex-initial">
-            <label className="hidden md:inline text-xs text-tinta/50 shrink-0" htmlFor="ach-cat">Categoria</label>
+            <label className="hidden md:inline text-xs text-tinta/80 shrink-0" htmlFor="ach-cat">Categoria</label>
             <select id="ach-cat" value={f.categoria ?? ''} onChange={e => muda({ categoria: (e.target.value || null) as AchadinhoCategoria | null })} className={selectCls} aria-label="Categoria">
               <option value="">Todas ({items.length})</option>
               {CATEGORIAS.filter(c => contagem[c] > 0).map(c => <option key={c} value={c}>{CATEGORIA_LABEL_PLURAL[c]} ({contagem[c]})</option>)}
             </select>
           </div>
           <div className="flex items-center gap-1.5 md:gap-2 min-w-0 flex-1 md:flex-initial">
-            <label className="hidden md:inline text-xs text-tinta/50 shrink-0" htmlFor="ach-ordem">Ordenar</label>
+            <label className="hidden md:inline text-xs text-tinta/80 shrink-0" htmlFor="ach-ordem">Ordenar</label>
             <select id="ach-ordem" value={f.ordem} onChange={e => muda({ ordem: e.target.value as Ordem })} className={selectCls}>
               {ORDENS.map(o => <option key={o} value={o}>{ORDEM_LABEL[o]}</option>)}
             </select>
           </div>
           <div className="flex items-center gap-1.5 md:gap-2 min-w-0 flex-1 md:flex-initial">
-            <label className="hidden md:inline text-xs text-tinta/50 shrink-0" htmlFor="ach-desc">Desconto</label>
+            <label className="hidden md:inline text-xs text-tinta/80 shrink-0" htmlFor="ach-desc">Desconto</label>
             <select id="ach-desc" value={f.descontoMin} onChange={e => muda({ descontoMin: Number(e.target.value) })} className={selectCls}>
               <option value={0}>30% ou mais</option>
               {DESCONTOS_MIN.filter(d => d > 30).map(d => <option key={d} value={d}>{d}% ou mais</option>)}
@@ -92,15 +92,15 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
         </div>
       </div>
 
-      <p className="text-tinta/40 text-xs">
+      <p className="text-tinta/80 text-xs">
         {filtrados.length} {filtrados.length === 1 ? 'achadinho' : 'achadinhos'}
         {temFiltro(f) && ' com esses filtros'}
       </p>
 
       {filtrados.length === 0 ? (
         <div className="py-12 text-center flex flex-col items-center gap-2">
-          <p className="text-tinta/50 text-sm">Nenhum achadinho com esses filtros.</p>
-          <button onClick={() => { setF(FILTROS_PADRAO); setVisiveis(PAGINA) }} className="text-xs text-aqua hover:underline font-medium">
+          <p className="text-tinta/80 text-sm">Nenhum achadinho com esses filtros.</p>
+          <button onClick={() => { setF(FILTROS_PADRAO); setVisiveis(PAGINA) }} className="text-xs text-tinta hover:underline font-medium">
             Limpar filtros
           </button>
         </div>
@@ -114,7 +114,7 @@ function Inner({ items, sp }: { items: AchadinhoCard[]; sp: ParamsLike | null })
           {filtrados.length > mostrados.length && (
             <button
               onClick={() => setVisiveis(v => v + PAGINA)}
-              className="self-center text-sm font-semibold text-aqua border border-aqua/40 rounded-full px-6 py-2.5 hover:bg-aqua/5 active:scale-[0.98] transition-all"
+              className="self-center text-sm font-semibold text-tinta border border-aqua/40 rounded-full px-6 py-2.5 hover:bg-aqua/5 active:scale-[0.98] transition-all"
             >
               Mostrar mais ({filtrados.length - mostrados.length})
             </button>

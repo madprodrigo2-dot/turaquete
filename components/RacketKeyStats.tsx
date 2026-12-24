@@ -46,7 +46,7 @@ export default function RacketKeyStats({ racket }: Props) {
         )}
       </div>
       {saidaDeBola && (
-        <div className="flex items-start gap-2 bg-[#FBF6EF] border border-[rgba(14,58,64,0.06)] rounded-xl px-3 py-2.5">
+        <div className="flex items-start gap-2 bg-[#FBF6EF] border border-tinta/[0.12] rounded-xl px-3 py-2.5">
           <span className="text-aqua shrink-0 mt-0.5 text-sm">ℹ</span>
           <div className="flex flex-col gap-1.5">
             <p className="text-tinta/70 text-xs leading-relaxed">
@@ -66,7 +66,7 @@ export default function RacketKeyStats({ racket }: Props) {
         </div>
       )}
       {sweetSpotCopy && (
-        <div className="flex items-start gap-2 bg-[#FBF6EF] border border-[rgba(14,58,64,0.06)] rounded-xl px-3 py-2.5">
+        <div className="flex items-start gap-2 bg-[#FBF6EF] border border-tinta/[0.12] rounded-xl px-3 py-2.5">
           <span className="text-aqua shrink-0 mt-0.5 text-sm">ℹ</span>
           <p className="text-tinta/70 text-xs leading-relaxed">{sweetSpotCopy.descricao}</p>
         </div>

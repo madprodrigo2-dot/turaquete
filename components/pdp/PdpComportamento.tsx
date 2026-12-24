@@ -107,7 +107,7 @@ export default function PdpComportamento({
           <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">›</span>
           Como ler este gráfico
         </summary>
-        <div className="mt-3 flex flex-col gap-3 rounded-xl bg-[#FBF6EF] border border-[rgba(14,58,64,0.06)] px-4 py-3">
+        <div className="mt-3 flex flex-col gap-3 rounded-xl bg-[#FBF6EF] border border-tinta/[0.12] px-4 py-3">
           <p className="leading-relaxed">
             Cada ponta é uma característica de 0 a 10; quanto mais afastado do centro, maior a nota.
             Notas 9 ou mais ganham ★ dourada.

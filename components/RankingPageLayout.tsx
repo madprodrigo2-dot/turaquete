@@ -61,14 +61,16 @@ export default function RankingPageLayout({ title, subtitle, entries, updatedAtL
     <div className="min-h-screen sand-texture">
       <SiteNav maxWidth="max-w-4xl lg:max-w-5xl" />
 
-      <div className="max-w-4xl lg:max-w-5xl mx-auto px-5 md:px-8 py-8 flex flex-col gap-10">
-
-        {/* Header */}
-        <div className="flex flex-col gap-2">
-          <h1 className="text-2xl md:text-3xl font-bold text-tinta">{title}</h1>
-          <p className="text-tinta/60 text-sm md:text-base">{subtitle}</p>
-          <p className="text-tinta/40 text-xs mt-1">Atualizado em {updatedAtLabel} · dados reais do catálogo Turaquete</p>
+      {/* Faixa petróleo do topo: o primeiro cartão do ranking entra um pouco por cima dela */}
+      <div className="bg-tinta">
+        <div className="max-w-4xl lg:max-w-5xl mx-auto px-5 md:px-8 pt-8 pb-20 flex flex-col gap-2">
+          <h1 className="text-2xl md:text-3xl font-bold text-white">{title}</h1>
+          <p className="text-white/80 text-sm md:text-base">{subtitle}</p>
+          <p className="text-white/70 text-xs mt-1">Atualizado em {updatedAtLabel} · dados reais do catálogo Turaquete</p>
         </div>
+      </div>
+
+      <div className="max-w-4xl lg:max-w-5xl mx-auto px-5 md:px-8 pb-8 -mt-12 flex flex-col gap-10">
 
         {/* Ranking numerado */}
         <div className="flex flex-col gap-4">
@@ -89,7 +91,7 @@ export default function RankingPageLayout({ title, subtitle, entries, updatedAtL
               <div
                 key={r.id}
                 id={`rank-${rank}`}
-                className="rounded-2xl bg-white shadow-card border border-[rgba(14,58,64,0.06)] overflow-hidden flex flex-col sm:flex-row gap-0"
+                className="rounded-2xl bg-white shadow-card border border-tinta/[0.12] overflow-hidden flex flex-col sm:flex-row gap-0"
               >
                 {/* Número + imagem */}
                 <div className="relative sm:w-48 shrink-0 h-48 sm:h-auto bg-white flex items-center justify-center p-4">
@@ -166,7 +168,7 @@ export default function RankingPageLayout({ title, subtitle, entries, updatedAtL
         {entries.length > 0 && (
           <div className="flex flex-col gap-3">
             <h2 className="text-xl font-bold text-tinta">Comparação de especificações</h2>
-            <div className="overflow-x-auto rounded-2xl border border-[rgba(14,58,64,0.06)] bg-white shadow-card">
+            <div className="overflow-x-auto rounded-2xl border border-tinta/[0.12] bg-white shadow-card">
               <table className="min-w-full text-sm">
                 <thead>
                   <tr className="border-b border-aqua/10">
@@ -199,7 +201,7 @@ export default function RankingPageLayout({ title, subtitle, entries, updatedAtL
             <h2 className="text-xl font-bold text-tinta">Perguntas frequentes</h2>
             <div className="flex flex-col gap-2">
               {faqItems.map((item, i) => (
-                <details key={i} className="rounded-xl bg-white border border-[rgba(14,58,64,0.06)] shadow-card p-4 group">
+                <details key={i} className="rounded-xl bg-white border border-tinta/[0.12] shadow-card p-4 group">
                   <summary className="font-semibold text-tinta text-sm cursor-pointer list-none flex items-center justify-between gap-2">
                     {item.question}
                     <span className="text-tinta/40 text-xs shrink-0 group-open:rotate-180 transition-transform">▾</span>

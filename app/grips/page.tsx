@@ -122,7 +122,7 @@ export default async function GripsIndexPage() {
           <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full w-fit">
             Preview de layout — não publicado
           </span>
-          <p className="text-tinta/40 text-xs">
+          <p className="text-tinta/80 text-xs">
             {grips.length} {grips.length === 1 ? 'grip carregado' : 'grips carregados'}
           </p>
         </div>
@@ -134,7 +134,7 @@ export default async function GripsIndexPage() {
             ))}
           </div>
         ) : (
-          <p className="text-tinta/50 text-sm">Nenhum grip carregado ainda.</p>
+          <p className="text-tinta/80 text-sm">Nenhum grip carregado ainda.</p>
         )}
 
       </div>

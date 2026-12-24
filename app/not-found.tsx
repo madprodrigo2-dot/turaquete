@@ -30,7 +30,7 @@ export default function NotFound() {
         <h1 className="font-heading font-extrabold text-tinta text-2xl md:text-3xl leading-tight">
           Opa! Essa página saiu da quadra.
         </h1>
-        <p className="text-tinta/60 text-base md:text-lg leading-relaxed max-w-xs mx-auto">
+        <p className="text-tinta/80 text-base md:text-lg leading-relaxed max-w-xs mx-auto">
           Parece que esse endereço não existe. A bola foi longe demais.
         </p>
       </div>

@@ -282,7 +282,9 @@ export default async function MarcaPage({ params }: { params: Promise<{ slug: st
   ])
 
   return (
-    <div className="min-h-screen sand-texture">
+    <div className="min-h-screen sand-texture relative isolate">
+      {/* Faixa petróleo do topo, atrás do cartão da marca */}
+      <div className="absolute inset-x-0 top-0 h-[116px] bg-tinta -z-10" aria-hidden="true" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
@@ -321,11 +323,11 @@ export default async function MarcaPage({ params }: { params: Promise<{ slug: st
             )}
             <div className="flex items-center justify-between gap-x-3 gap-y-1 flex-wrap">
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-tinta/50 text-[11px]">{rackets.length} {rackets.length === 1 ? 'raquete disponível' : 'raquetes disponíveis'}</span>
+                <span className="text-tinta/80 text-[11px]">{rackets.length} {rackets.length === 1 ? 'raquete disponível' : 'raquetes disponíveis'}</span>
               </div>
               <Link
                 href="/#marcas"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-tinta/40 hover:text-aqua transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-tinta/80 hover:text-aqua transition-colors whitespace-nowrap shrink-0"
               >
                 Ver outras marcas
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
@@ -340,7 +342,7 @@ export default async function MarcaPage({ params }: { params: Promise<{ slug: st
         {rackets.length > 0 ? (
           <MarcaGrid rackets={rackets} topPickIds={topPickIds} />
         ) : (
-          <p className="text-tinta/50 text-sm">Nenhuma raquete disponível no momento.</p>
+          <p className="text-tinta/80 text-sm">Nenhuma raquete disponível no momento.</p>
         )}
 
         {/* CTA especialista */}

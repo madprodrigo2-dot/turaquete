@@ -97,7 +97,7 @@ export default function MaterialPage() {
 
       <article className="max-w-4xl mx-auto px-5 md:px-8 py-10 md:py-14">
 
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/40 mb-6 flex-wrap">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/80 mb-6 flex-wrap">
           <Link href="/" className="hover:text-aqua transition-colors">Início</Link>
           <span>/</span>
           <Link href="/guia" className="hover:text-aqua transition-colors">Guia da raquete</Link>
@@ -106,7 +106,7 @@ export default function MaterialPage() {
         </nav>
 
         <header className="mb-10">
-          <div className="inline-flex items-center bg-aqua/10 text-aqua text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <div className="inline-flex items-center bg-aqua/10 text-tinta text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Fator 3 de 10
           </div>
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-tinta leading-tight mb-4">
@@ -130,7 +130,7 @@ export default function MaterialPage() {
             <p className="mb-4">
               O número seguido de "K" indica a quantidade de filamentos por feixe de fibra de carbono. Quanto maior o número, mais finos e numerosos são os filamentos, o que resulta em uma trama mais densa e em geral mais rígida.
             </p>
-            <p className="text-sm text-tinta/60">
+            <p className="text-sm text-tinta/80">
               Nota: rigidez e{' '}
               <TermoGlossario entry={entPotencia}>potência</TermoGlossario>
               {' '}andam juntas, mas a relação não é linear. Outros fatores, como a espessura da moldura e o EVA do núcleo, também influenciam muito o resultado final.
@@ -141,7 +141,7 @@ export default function MaterialPage() {
             <h2 className="font-heading text-xl font-bold text-tinta mb-5 pl-4 border-l-4 border-l-aqua/40">Os materiais mais comuns</h2>
             <div className="flex flex-col gap-3">
               {MATERIAIS.map(({ nome, subtitulo, descricao, perfil, tag }) => (
-                <div key={nome} className="bg-white rounded-2xl p-5 border border-[rgba(14,58,64,0.06)] shadow-sm">
+                <div key={nome} className="bg-white rounded-2xl p-5 border border-tinta/[0.12] shadow-sm">
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div>
                       <p className="font-heading font-bold text-tinta text-sm">{nome}</p>
@@ -171,7 +171,7 @@ export default function MaterialPage() {
               <TermoGlossario entry={entConforto}>conforto</TermoGlossario>
               {' '}na superfície de contato.
             </p>
-            <p className="text-sm text-tinta/60">
+            <p className="text-sm text-tinta/80">
               Quando a ficha técnica mencionar dois materiais, o mais relevante para a sensação no golpe é o da face.
             </p>
           </section>
@@ -198,13 +198,13 @@ export default function MaterialPage() {
         </div>
 
         <nav className="mt-10 pt-6 border-t border-tinta/10 flex items-center justify-between text-sm">
-          <Link href="/guia/balance" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/balance" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M9 3L4 7l5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             Anterior: Balance
           </Link>
-          <Link href="/guia/eva" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/eva" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             Próximo: EVA
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M5 3l5 4-5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

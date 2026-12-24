@@ -195,7 +195,7 @@ function AutoFitName({
 
 function Landing({ onStart }: { onStart: () => void }) {
   return (
-    <div className="relative" style={{ background: '#FBF6EF', minHeight: '100dvh' }}>
+    <div className="relative" style={{ background: 'var(--color-creme)', minHeight: '100dvh' }}>
       {/* Image hero — height explícito necessário para next/image fill */}
       <style>{`
         .landing-hero-img { object-position: center 20%; }
@@ -213,7 +213,7 @@ function Landing({ onStart }: { onStart: () => void }) {
         />
         {/* Soft fade only on the bottom band — transition into the light background below */}
         <div className="absolute inset-0 pointer-events-none" style={{
-          background: 'linear-gradient(to bottom, transparent 55%, #FBF6EF 100%)',
+          background: 'linear-gradient(to bottom, transparent 55%, var(--color-creme) 100%)',
         }} />
 
         {/* Overlay — apenas "Voltar" sobre a imagem */}
@@ -276,7 +276,7 @@ function Question({
   const pct = Math.round((qIdx / total) * 100)
 
   return (
-    <div className="min-h-dvh flex flex-col" style={{ background: '#FBF6EF' }}>
+    <div className="min-h-dvh flex flex-col bg-creme">
       {/* Progress header */}
       <div className="pt-5 px-6 pb-4 flex flex-col gap-3">
         <div className="flex items-center justify-between">
@@ -574,7 +574,7 @@ function Result({ winner, scores, onReset }: { winner: ArquetipoSlug; scores: Sc
   return (
     <div className="quiz-result">
       {/* ── HEADER — max 420px desktop / 48vh mobile, fit-content ──────── */}
-      <div className="relative overflow-hidden" style={{ background: '#FBF6EF', maxHeight: 'min(420px, 48vh)' }}>
+      <div className="relative overflow-hidden" style={{ background: 'var(--color-creme)', maxHeight: 'min(420px, 48vh)' }}>
         {/* Jersey number — max 60% do alto do header, canto direito */}
         <div className="absolute right-0 pointer-events-none select-none" style={{
           bottom: 0, maxHeight: '60%', overflow: 'hidden',
@@ -638,7 +638,7 @@ function Result({ winner, scores, onReset }: { winner: ArquetipoSlug; scores: Sc
       </div>
 
       {/* ── CORPO — sem card em descrição, 2-col desktop ─────────────────── */}
-      <div style={{ background: '#FBF6EF' }}>
+      <div style={{ background: 'var(--color-creme)' }}>
         <div className="px-6 md:px-10 py-8 md:py-10 flex flex-col gap-8">
           {/* Descrição — parágrafo direto, sem card */}
           <p className="text-sm leading-relaxed" style={{ color: 'rgba(14,58,64,0.68)', maxWidth: '640px' }}>

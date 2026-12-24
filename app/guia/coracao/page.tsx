@@ -60,7 +60,7 @@ export default function CoracaoPage() {
 
       <article className="max-w-4xl mx-auto px-5 md:px-8 py-10 md:py-14">
 
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/40 mb-6 flex-wrap">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/80 mb-6 flex-wrap">
           <Link href="/" className="hover:text-aqua transition-colors">Início</Link>
           <span>/</span>
           <Link href="/guia" className="hover:text-aqua transition-colors">Guia da raquete</Link>
@@ -69,7 +69,7 @@ export default function CoracaoPage() {
         </nav>
 
         <header className="mb-10">
-          <div className="inline-flex items-center bg-aqua/10 text-aqua text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <div className="inline-flex items-center bg-aqua/10 text-tinta text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Fator 7 de 10
           </div>
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-tinta leading-tight mb-4">
@@ -128,7 +128,7 @@ export default function CoracaoPage() {
                   para: 'Avançados ofensivos com técnica consistente.',
                 },
               ].map(({ formato, coracao, detalhe, para }) => (
-                <div key={formato} className="bg-white rounded-xl px-5 py-4 border border-[rgba(14,58,64,0.06)] shadow-sm">
+                <div key={formato} className="bg-white rounded-xl px-5 py-4 border border-tinta/[0.12] shadow-sm">
                   <div className="flex items-center justify-between mb-1 gap-2">
                     <p className="font-heading font-bold text-tinta text-sm">{formato}</p>
                     <span className="text-[10px] text-tinta/40 bg-[#EAF7F6] px-2.5 py-1 rounded-full font-medium">{coracao}</span>
@@ -167,13 +167,13 @@ export default function CoracaoPage() {
         </div>
 
         <nav className="mt-10 pt-6 border-t border-tinta/10 flex items-center justify-between text-sm">
-          <Link href="/guia/furos" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/furos" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M9 3L4 7l5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             Anterior: Furos
           </Link>
-          <Link href="/guia/textura" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/textura" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             Próximo: Textura
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M5 3l5 4-5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

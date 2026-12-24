@@ -80,7 +80,7 @@ const FORMATOS = [
       'Formato mais versátil do catálogo',
     ],
     para: 'Intermediários e avançados que não querem abrir mão de nenhum aspecto.',
-    cor: 'border-[rgba(14,58,64,0.06)] bg-white',
+    cor: 'border-tinta/[0.12] bg-white',
   },
   {
     nome: 'Diamante',
@@ -105,7 +105,7 @@ export default function FormatoPage() {
 
       <article className="max-w-4xl mx-auto px-5 md:px-8 py-10 md:py-14">
 
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/40 mb-6 flex-wrap">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/80 mb-6 flex-wrap">
           <Link href="/" className="hover:text-aqua transition-colors">Início</Link>
           <span>/</span>
           <Link href="/guia" className="hover:text-aqua transition-colors">Guia da raquete</Link>
@@ -114,7 +114,7 @@ export default function FormatoPage() {
         </nav>
 
         <header className="mb-10">
-          <div className="inline-flex items-center bg-aqua/10 text-aqua text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <div className="inline-flex items-center bg-aqua/10 text-tinta text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Fator 10 de 10
           </div>
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-tinta leading-tight mb-4">
@@ -135,7 +135,7 @@ export default function FormatoPage() {
 
           <section>
             <h2 className="font-heading text-xl font-bold text-tinta mb-5 pl-4 border-l-4 border-l-aqua/40">Os três formatos</h2>
-            <p className="text-sm text-tinta/60 mb-5">
+            <p className="text-sm text-tinta/80 mb-5">
               Em beach tennis, a redonda é de longe o formato dominante — cerca de 95% das raquetes do mercado. A oval (gota) e o diamante existem, mas são raros. Entender os três ainda é útil para interpretar as diferenças que existem.
             </p>
             <div className="flex flex-col gap-4">
@@ -217,13 +217,13 @@ export default function FormatoPage() {
         </div>
 
         <nav className="mt-10 pt-6 border-t border-tinta/10 flex items-center justify-between text-sm">
-          <Link href="/guia/sweet-spot" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia/sweet-spot" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M9 3L4 7l5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             Anterior: Sweet spot
           </Link>
-          <Link href="/guia" className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors">
+          <Link href="/guia" className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors">
             Ver guia completo
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M5 3l5 4-5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

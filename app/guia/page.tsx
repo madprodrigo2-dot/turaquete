@@ -151,14 +151,14 @@ export default function GuiaPage() {
 
         {/* Hero */}
         <header className="flex flex-col gap-5">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-tinta/40 flex-wrap">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-tinta/80 flex-wrap">
             <Link href="/" className="hover:text-aqua transition-colors">Início</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-tinta/60 font-medium">Guia da raquete</span>
+            <span className="text-tinta/80 font-medium">Guia da raquete</span>
           </nav>
 
           <div className="flex flex-col gap-3">
-            <div className="inline-flex items-center gap-2 bg-aqua/10 text-aqua text-xs font-semibold px-3 py-1.5 rounded-full w-fit">
+            <div className="inline-flex items-center gap-2 bg-aqua/10 text-tinta text-xs font-semibold px-3 py-1.5 rounded-full w-fit">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.4"/>
                 <path d="M6 4v3M6 8.5v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
@@ -173,7 +173,7 @@ export default function GuiaPage() {
           <p className="text-tinta/75 text-base md:text-lg leading-relaxed max-w-2xl">
             Escolher uma raquete por preço ou por marca é o erro mais comum. Os 10 fatores abaixo explicam o que de fato define como uma raquete se comporta no seu jogo.
           </p>
-          <p className="text-tinta/50 text-sm leading-relaxed max-w-xl">
+          <p className="text-tinta/80 text-sm leading-relaxed max-w-xl">
             Cada página vai direto ao ponto: o que é, como afeta o jogo, e como identificar o que serve para o seu nível e estilo.
           </p>
         </header>
@@ -181,7 +181,7 @@ export default function GuiaPage() {
         {/* Fatores grid */}
         <section>
           <div className="flex items-center gap-3 mb-6">
-            <h2 className="font-heading text-xs font-bold text-tinta/40 uppercase tracking-widest">
+            <h2 className="font-heading text-xs font-bold text-tinta/80 uppercase tracking-widest">
               Os 10 fatores
             </h2>
             <div className="flex-1 h-px bg-tinta/8" />
@@ -192,7 +192,7 @@ export default function GuiaPage() {
               <Link
                 key={f.slug}
                 href={`/guia/${f.slug}`}
-                className="group bg-white rounded-2xl p-5 border border-[rgba(14,58,64,0.07)] shadow-sm hover:border-aqua/35 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 flex gap-4"
+                className="group bg-white rounded-2xl p-5 border border-tinta/[0.12] shadow-sm hover:border-aqua/35 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 flex gap-4"
               >
                 {/* Número */}
                 <div className="shrink-0 w-9 h-9 rounded-xl bg-aqua/10 flex items-center justify-center group-hover:bg-aqua/18 transition-colors">

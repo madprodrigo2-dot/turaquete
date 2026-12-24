@@ -103,7 +103,7 @@ function alignedSpecs(rackets: RacketWithInsights[]) {
 }
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-[10px] font-bold text-tinta/40 uppercase tracking-widest mb-4">{children}</h2>
+  <h2 className="text-[10px] font-bold text-tinta/70 uppercase tracking-widest mb-4">{children}</h2>
 )
 
 function StarIcon({ color }: { color: string }) {
@@ -287,7 +287,7 @@ export default function CompareView({ rackets, topPickIds }: Props) {
           const nivel = derivarNivel(r)
           const ins = r.racket_insights
           return (
-            <div key={r.id} className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4 lg:bg-white lg:rounded-2xl lg:p-4 lg:shadow-card lg:border lg:border-[rgba(14,58,64,0.06)]">
+            <div key={r.id} className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4 lg:bg-white lg:rounded-2xl lg:p-4 lg:shadow-card lg:border lg:border-tinta/[0.12]">
               <div
                 className="group rounded-xl overflow-hidden lg:w-28 lg:shrink-0"
                 style={{ boxShadow: `0 0 0 2px ${color}30`, outline: `3px solid transparent` }}
@@ -349,7 +349,7 @@ export default function CompareView({ rackets, topPickIds }: Props) {
 
       {/* Insight rápido — plantilla sobre specs reais, sem IA em tempo real */}
       {compareInsight && (
-        <section className="bg-white rounded-2xl shadow-card border border-[rgba(14,58,64,0.06)] overflow-hidden">
+        <section className="bg-white rounded-2xl shadow-card border border-tinta/[0.12] overflow-hidden">
           <div className="flex items-center gap-1.5 px-3.5 pt-3.5 pb-2">
             <Sparkle size={13} weight="fill" className="text-aqua" aria-hidden="true" />
             <span className="text-[10px] font-bold text-tinta/40 uppercase tracking-widest">Insight rápido</span>
@@ -366,7 +366,7 @@ export default function CompareView({ rackets, topPickIds }: Props) {
 
       {/* Hexagon radar — collapsed by default, both breakpoints */}
       {hasTwoRackets && (
-        <details className="group bg-white rounded-2xl shadow-card border border-[rgba(14,58,64,0.06)] p-5 lg:p-4">
+        <details className="group bg-white rounded-2xl shadow-card border border-tinta/[0.12] p-5 lg:p-4">
           <summary className="flex items-center justify-between gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <span className="text-[10px] font-bold text-tinta/40 uppercase tracking-widest">Perfil</span>
             <span className="text-xs font-semibold text-aqua shrink-0">
@@ -386,7 +386,7 @@ export default function CompareView({ rackets, topPickIds }: Props) {
         const scored = placar.winsA + placar.winsB
         const pctA = scored > 0 ? (placar.winsA / scored) * 100 : 50
         return (
-          <section className="bg-white rounded-2xl shadow-card border border-[rgba(14,58,64,0.06)] overflow-hidden">
+          <section className="bg-white rounded-2xl shadow-card border border-tinta/[0.12] overflow-hidden">
             <div className="px-5 pt-5 pb-5 lg:pt-4 lg:pb-4">
               <SectionLabel>Placar</SectionLabel>
               <div className="flex items-center">
@@ -444,7 +444,7 @@ export default function CompareView({ rackets, topPickIds }: Props) {
       })()}
 
       {/* Pontuações — divergent bars */}
-      <section className="bg-white rounded-2xl shadow-card border border-[rgba(14,58,64,0.06)] p-5">
+      <section className="bg-white rounded-2xl shadow-card border border-tinta/[0.12] p-5">
         <SectionLabel>Pontuações</SectionLabel>
 
         {/* Legend: A name left, B name right — mirrors bar direction */}
@@ -586,7 +586,7 @@ export default function CompareView({ rackets, topPickIds }: Props) {
       {/* New comparison */}
       <Link
         href="/comparar"
-        className="text-sm text-tinta/50 hover:text-aqua transition-colors text-center block pb-2"
+        className="text-sm text-tinta/80 hover:text-aqua transition-colors text-center block pb-2"
       >
         ← Nova comparação
       </Link>

@@ -36,32 +36,38 @@ export default function DiscoveryPageLayout({
   topPicksTitle,
   topPicksSubtitle,
 }: Props) {
+  const temTopPicks = !!topPicks && topPicks.length > 0
   return (
     <div className="min-h-screen sand-texture">
       <SiteNav maxWidth="max-w-4xl lg:max-w-7xl" />
 
-      <div className="max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col gap-6">
-
-        {/* Header */}
+      {/* Faixa petróleo do topo: quando há top picks o cartão deles entra um pouco por cima dela */}
+      <div className="bg-tinta">
+        <div className={`max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 pt-8 ${temTopPicks ? 'pb-20 md:pb-28' : 'pb-8'}`}>
         {imageUrl ? (
           <div className="flex items-center gap-4">
             <div className="shrink-0 w-20 h-20 rounded-2xl overflow-hidden bg-[#EAF7F6]">
               <img src={imageUrl} alt="" className="w-full h-full object-cover" />
             </div>
             <div className="flex flex-col gap-1">
-              <h1 className="text-2xl md:text-3xl font-bold text-tinta">{title}</h1>
-              <p className="text-tinta/60 text-sm">{subtitle}</p>
+              <h1 className="text-2xl md:text-3xl font-bold text-white">{title}</h1>
+              <p className="text-white/80 text-sm">{subtitle}</p>
             </div>
           </div>
         ) : (
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2.5 mb-1">
               {icon}
-              <h1 className="text-2xl md:text-3xl font-bold text-tinta">{title}</h1>
+              <h1 className="text-2xl md:text-3xl font-bold text-white">{title}</h1>
             </div>
-            <p className="text-tinta/60 text-sm">{subtitle}</p>
+            <p className="text-white/80 text-sm">{subtitle}</p>
           </div>
         )}
+
+        </div>
+      </div>
+
+      <div className={`max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 pb-8 flex flex-col gap-6 ${temTopPicks ? '-mt-14 md:-mt-20' : 'pt-6'}`}>
 
         {/* Top picks — fixo acima da grade, nunca aparece se não houver dado real */}
         {topPicks && topPicks.length > 0 && (
@@ -74,7 +80,7 @@ export default function DiscoveryPageLayout({
 
         {/* Filters + grid — or empty base message */}
         {rackets.length === 0 ? (
-          <p className="text-tinta/50 text-sm">{emptyMessage ?? 'Nenhuma raquete disponível no momento.'}</p>
+          <p className="text-tinta/80 text-sm">{emptyMessage ?? 'Nenhuma raquete disponível no momento.'}</p>
         ) : (
           <DiscoveryFilters
             rackets={rackets}

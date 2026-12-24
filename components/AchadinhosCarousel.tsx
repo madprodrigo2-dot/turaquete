@@ -69,8 +69,8 @@ export default function AchadinhosCarousel({ items }: { items: AchadinhoCard[] }
               className="h-full min-h-[16rem] rounded-2xl border-2 border-dashed border-aqua/40 bg-aqua/[0.04] flex flex-col items-center justify-center gap-3 text-center p-6 hover:bg-aqua/[0.08] hover:border-aqua/60 transition-colors active:scale-[0.98]"
             >
               <span className="font-heading font-bold text-tinta text-base lg:text-lg leading-snug">Ver todos os achadinhos</span>
-              <span className="text-xs lg:text-sm text-tinta/55 leading-snug">{curada ? 'Raquetes, raqueteiras, grips e bolinhas bem avaliados no Mercado Livre' : 'Filtre por categoria e desconto, ordene por preço'}</span>
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-aqua">
+              <span className="text-xs lg:text-sm text-tinta/80 leading-snug">{curada ? 'Raquetes, raqueteiras, grips e bolinhas bem avaliados no Mercado Livre' : 'Filtre por categoria e desconto, ordene por preço'}</span>
+              <span className="inline-flex items-center gap-1 text-sm font-semibold text-tinta">
                 Ver todos <ArrowRight size={14} weight="regular" aria-hidden="true" />
               </span>
             </Link>
@@ -81,7 +81,7 @@ export default function AchadinhosCarousel({ items }: { items: AchadinhoCard[] }
         <CaretRight size={13} weight="regular" aria-hidden="true" />
       </button>
       {/* Mobile: indicador compacto "3 / 20" (igual ao carrossel de raquetes) */}
-      <p className="md:hidden mt-2 text-center text-[11px] text-tinta/50 tabular-nums" aria-hidden="true">
+      <p className="md:hidden mt-2 text-center text-[11px] text-tinta/80 tabular-nums" aria-hidden="true">
         {Math.min(activeIdx, items.length - 1) + 1} / {items.length}
       </p>
     </div>

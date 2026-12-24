@@ -22,7 +22,7 @@ function Content({
     <>
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl md:text-3xl font-bold text-tinta">Comparar raquetes</h1>
-        <p className="text-tinta/60 text-sm">
+        <p className="text-tinta/80 text-sm">
           {initialSlotA
             ? `${initialSlotA.name} já está no slot A — escolha a segunda raquete.`
             : 'Escolha duas raquetes para comparar pontuações e especificações lado a lado.'}

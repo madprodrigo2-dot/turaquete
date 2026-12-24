@@ -7,7 +7,7 @@
   --color-tinta:      #0E3A40;
   --color-aqua-light: #EAF7F6;
   --color-arena:      #F7EDDC;
-  --color-creme:      #FAF8F5; /* fundo da ficha de raquete */
+  --color-creme:      #EFECE6; /* fundo de todas as páginas (areia suave): separa as tarjetas brancas */
 
   /* Dourado "premium" — tom "Âmbar Coral", a meio caminho entre --color-yellow
      e --color-coral (em vez de um dourado genérico desconectado da paleta).
@@ -63,12 +63,10 @@ body.chat-active [data-site-footer] {
 }
 
 @layer utilities {
-  /* Page background — creme-to-white gradient, harmonizes with warm header (#FBF6EF).
-     Delta: stops reforçados (opacidade 0.45→0.65, chega no tom arena mais cedo —
-     75%→58%) pra ficar perceptível contra as cards brancas, sem virar uma 2ª textura
-     tipo .arena-grain (pedido do Rodrigo: mesma lógica do home, só mais notável). */
+  /* Fundo de página: areia suave e uniforme, um degrau abaixo do branco das tarjetas
+     (antes era um degradê creme tão claro que se fundia com elas). */
   .sand-texture {
-    background: linear-gradient(165deg, #F7F3EC 0%, rgba(247,243,236,0.65) 22%, #F7EDDC 58%);
+    background: var(--color-creme);
   }
 
   .font-heading {
@@ -86,7 +84,7 @@ body.chat-active [data-site-footer] {
 
   /* Teal-tinted card shadow — ambient + contact layers */
   .shadow-card {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-sm);
     transition: box-shadow 0.2s ease, transform 0.2s ease;
   }
   .shadow-card:hover {

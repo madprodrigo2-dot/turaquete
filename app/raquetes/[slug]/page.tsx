@@ -38,6 +38,11 @@ import { destinoCompraRaquete } from '@/lib/compra'
 const PDP_NOVO_TODAS = true
 const PDP_NOVO_MARCAS = new Set(['zeiq'])
 
+// Faixa petróleo no desktop: pseudo-elemento de largura total atrás do bloco título + compra. Quando logo
+// abaixo vem um cartão, ela desce um pouco por trás dele (primeiroEhCartao); senão termina junto do bloco,
+// para nunca passar por trás de um título solto.
+const FAIXA_DESKTOP = "lg:relative lg:before:content-[''] lg:before:absolute lg:before:-inset-x-[100vw] lg:before:-top-40 lg:before:bg-tinta lg:before:-z-10"
+
 export async function generateStaticParams() {
   const rackets = await listarRaquetas().catch(() => [])
   return rackets.map(r => ({ slug: r.slug }))
@@ -91,6 +96,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
 
   const sugestoes = suggestComparisons(racket, allRackets, 6)
   const novoPdp = PDP_NOVO_TODAS || (!!racket.brands?.slug && PDP_NOVO_MARCAS.has(racket.brands.slug)) || process.env.PDP_NOVO_TODAS === '1'
+  const primeiroEhCartao = !!racket.racket_insights
 
   const ins = racket.racket_insights
 
@@ -167,7 +173,10 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      <div className="min-h-screen bg-creme">
+      <div className="min-h-screen sand-texture relative isolate overflow-x-clip">
+        {/* Faixa petróleo do topo. Mobile: altura fixa atrás da foto. Desktop: nasce do bloco
+            título + compra (ver FAIXA_DESKTOP), que muda de altura de uma ficha para outra. */}
+        <div className="lg:hidden absolute inset-x-0 top-0 h-[260px] bg-tinta -z-10" aria-hidden="true" />
         <SiteNav
           useHistory
           fallbackHref={racket.brands?.slug ? `/marcas/${racket.brands.slug}` : '/'}
@@ -207,9 +216,10 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
             {/* ── Coluna direita: todo o conteúdo ── */}
             <div className="flex flex-col gap-5">
 
+              <div className={`flex flex-col gap-5 ${FAIXA_DESKTOP} ${primeiroEhCartao ? 'lg:before:-bottom-20' : 'lg:before:-bottom-2.5'}`}>
               {/* Título + preço + badges */}
               <div className="flex flex-col gap-2">
-                <h1 className="text-2xl md:text-3xl font-bold text-tinta leading-tight">{getDisplayName(racket)}</h1>
+                <h1 className="text-2xl md:text-3xl font-bold text-tinta lg:text-white leading-tight">{getDisplayName(racket)}</h1>
                 {price && (
                   <div>
                     <p className="text-coral text-2xl font-bold">{price}</p>
@@ -217,7 +227,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                       updatedAt={racket.price_updated_at}
                       compra={compra}
                       slug={racket.slug}
-                      className="mt-0.5"
+                      className="mt-0.5 lg:text-white/70"
                     />
                   </div>
                 )}
@@ -228,7 +238,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                     // veredicto; o badge "De iniciante a avançado" sairia contradizendo
                     // um veredicto que soa mais avançado.
                     return nivel && !novoPdp ? (
-                      <span className="bg-aqua/[0.08] text-aqua text-xs font-semibold px-3 py-1 rounded-full border border-aqua/20">
+                      <span className="bg-white text-tinta text-xs font-semibold px-3 py-1 rounded-full border border-aqua/20">
                         {NIVEL_LABEL[nivel] ?? nivel}
                       </span>
                     ) : null
@@ -239,7 +249,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                     </span>
                   )}
                   {racket.weight_g != null && racket.weight_g >= 340 && (
-                    <span className="bg-tinta/5 text-tinta/70 text-xs font-semibold px-3 py-1 rounded-full border border-tinta/15">
+                    <span className="bg-white text-tinta/80 text-xs font-semibold px-3 py-1 rounded-full border border-tinta/15">
                       Peso alto de fábrica
                     </span>
                   )}
@@ -266,7 +276,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                   {price ? `Ver no Mercado Livre → ${price}` : 'Ver preço no Mercado Livre →'}
                 </BuyButton>
                 {linkTipo === 'afiliado' && (
-                  <p className="text-center text-[10px] text-tinta/40 mt-1.5 leading-none">Link de afiliado</p>
+                  <p className="text-center text-[10px] text-tinta/70 lg:text-white/70 mt-1.5 leading-none">Link de afiliado</p>
                 )}
                 </div>
               ) : (
@@ -277,6 +287,7 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                   Falar com a especialista
                 </Link>
               )}
+              </div>
 
               {novoPdp ? (
               <>
@@ -300,14 +311,14 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
               <>
               {/* Perfil resumo */}
               {ins?.perfil_resumo && (
-                <div className="bg-white rounded-2xl p-5 shadow-card border border-[rgba(14,58,64,0.06)]">
+                <div className="bg-white rounded-2xl p-5 shadow-card border border-tinta/[0.12]">
                   <p className="text-tinta leading-relaxed text-sm">{ins.perfil_resumo}</p>
                 </div>
               )}
 
               {/* Pontuações */}
               {ins && (ins.power !== null || ins.control !== null) && (
-                <div className="bg-white rounded-2xl p-5 shadow-card border border-[rgba(14,58,64,0.06)] flex flex-col gap-4">
+                <div className="bg-white rounded-2xl p-5 shadow-card border border-tinta/[0.12] flex flex-col gap-4">
                   <p className="text-tinta font-semibold text-sm">Avaliação</p>
                   <RacketHexagon racket={racket} />
                   <ScoreSection
@@ -334,14 +345,14 @@ export default async function RaquetaPage({ params }: { params: Promise<{ slug: 
                   1.3fr/1fr + items-start, pra Tecnologias não esticar até a altura de
                   Especificações quando tem poucas tags) */}
               <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[1.3fr_1fr] lg:items-start lg:gap-3.5">
-                <div className="bg-white rounded-2xl p-5 shadow-card border border-[rgba(14,58,64,0.06)]">
+                <div className="bg-white rounded-2xl p-5 shadow-card border border-tinta/[0.12]">
                   <p className="text-tinta font-semibold text-sm mb-3">Especificações</p>
                   <SpecsGrid racket={racket} hideTechRows />
                   <MegaSpinLink racketId={racket.id} racketSlug={racket.slug} racketName={racket.name} />
                 </div>
 
                 {tecnologias.length > 0 && (
-                  <div className="bg-white rounded-2xl p-5 shadow-card border border-[rgba(14,58,64,0.06)]">
+                  <div className="bg-white rounded-2xl p-5 shadow-card border border-tinta/[0.12]">
                     <p className="text-tinta font-semibold text-sm mb-3">Tecnologias e acabamentos</p>
                     <div className="flex flex-wrap gap-2">
                       {tecnologias.map((t, i) => (

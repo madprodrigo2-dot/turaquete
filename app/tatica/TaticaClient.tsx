@@ -166,7 +166,7 @@ function PuzzleCard({
           <p className="font-mono text-[10px] font-semibold text-aqua shrink-0">{score} acertos</p>
         </div>
 
-        <div className="flex-1 min-h-0 bg-white rounded-2xl p-2 shadow-card border border-[rgba(14,58,64,0.06)] flex items-center justify-center">
+        <div className="flex-1 min-h-0 bg-white rounded-2xl p-2 shadow-card border border-tinta/[0.12] flex items-center justify-center">
           <CourtDiagram
             players={puzzle.players}
             ball={puzzle.ball}
@@ -237,7 +237,7 @@ function PuzzleCard({
         <p className="font-heading font-bold text-tinta text-lg mt-1">{puzzle.titulo}</p>
       </div>
 
-      <div className="bg-white rounded-2xl p-4 shadow-card border border-[rgba(14,58,64,0.06)]">
+      <div className="bg-white rounded-2xl p-4 shadow-card border border-tinta/[0.12]">
         <div className="max-w-[300px] md:max-w-[400px] mx-auto">
           <CourtDiagram
             players={puzzle.players}
@@ -351,8 +351,8 @@ export default function TaticaClient() {
   return (
     <div className={isSpatial ? 'h-dvh overflow-hidden sand-texture flex flex-col' : 'min-h-screen sand-texture'}>
       <div className={isSpatial
-        ? 'shrink-0 bg-[#FBF6EF]/90 backdrop-blur-sm border-b border-[rgba(14,58,64,0.06)]'
-        : 'sticky top-0 z-30 bg-[#FBF6EF]/90 backdrop-blur-sm border-b border-[rgba(14,58,64,0.06)]'}
+        ? 'shrink-0 bg-[#FBF6EF]/90 backdrop-blur-sm border-b border-tinta/[0.12]'
+        : 'sticky top-0 z-30 bg-[#FBF6EF]/90 backdrop-blur-sm border-b border-tinta/[0.12]'}
       >
         <div className={`max-w-sm md:max-w-4xl mx-auto px-5 md:px-8 flex items-center gap-2 ${isSpatial ? 'py-1.5' : 'py-3'}`}>
           <ArrowLeft size={16} weight="regular" className="text-tinta" aria-hidden="true" />

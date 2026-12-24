@@ -121,7 +121,7 @@ export default function RacketCard({ racket, razao, sessionId, calce, custoBenef
 
   return (
     <>
-      <div className="rounded-2xl bg-white overflow-hidden w-full h-full flex flex-col shadow-card border border-[rgba(14,58,64,0.06)] hover:-translate-y-1 transition-all duration-200">
+      <div className="rounded-2xl bg-white overflow-hidden w-full h-full flex flex-col shadow-card border border-tinta/[0.12] hover:-translate-y-1 transition-all duration-200">
         {/* Imagem + badge de atleta */}
         <div className="relative h-40 bg-white flex items-center justify-center overflow-hidden shrink-0">
           {racket.image_url ? (

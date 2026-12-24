@@ -93,7 +93,7 @@ export default function PesoPage() {
       <article className="max-w-4xl mx-auto px-5 md:px-8 py-10 md:py-14">
 
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/40 mb-6 flex-wrap">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-tinta/80 mb-6 flex-wrap">
           <Link href="/" className="hover:text-aqua transition-colors">Início</Link>
           <span>/</span>
           <Link href="/guia" className="hover:text-aqua transition-colors">Guia da raquete</Link>
@@ -103,7 +103,7 @@ export default function PesoPage() {
 
         {/* Hero */}
         <header className="mb-10">
-          <div className="inline-flex items-center gap-1.5 bg-aqua/10 text-aqua text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          <div className="inline-flex items-center gap-1.5 bg-aqua/10 text-tinta text-xs font-semibold px-3 py-1 rounded-full mb-4">
             <span>Fator 1 de 10</span>
           </div>
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-tinta leading-tight mb-4">
@@ -145,7 +145,7 @@ export default function PesoPage() {
               ].map(({ label, texto }) => (
                 <div
                   key={label}
-                  className="bg-white rounded-2xl p-5 border border-[rgba(14,58,64,0.06)] shadow-sm flex flex-col gap-2"
+                  className="bg-white rounded-2xl p-5 border border-tinta/[0.12] shadow-sm flex flex-col gap-2"
                 >
                   <p className="text-aqua font-heading font-bold text-sm">{label}</p>
                   <p className="text-sm leading-relaxed text-tinta/70">{texto}</p>
@@ -166,7 +166,7 @@ export default function PesoPage() {
               {PROFILES.map(({ label, range, tip }) => (
                 <div
                   key={label}
-                  className="bg-white rounded-xl px-5 py-4 border border-[rgba(14,58,64,0.06)] shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                  className="bg-white rounded-xl px-5 py-4 border border-tinta/[0.12] shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
                 >
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-tinta text-sm leading-snug">{label}</p>
@@ -226,7 +226,7 @@ export default function PesoPage() {
         <nav className="mt-10 pt-6 border-t border-tinta/10 flex items-center justify-between text-sm">
           <Link
             href="/guia"
-            className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors"
+            className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M9 3L4 7l5 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -235,7 +235,7 @@ export default function PesoPage() {
           </Link>
           <Link
             href="/guia/balance"
-            className="flex items-center gap-1.5 text-tinta/50 hover:text-aqua transition-colors"
+            className="flex items-center gap-1.5 text-tinta/80 hover:text-aqua transition-colors"
           >
             Próximo: Balance
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">

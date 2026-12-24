@@ -11,7 +11,7 @@ export default function ParaLojasPage() {
     <div className="min-h-screen sand-texture">
       <div className="max-w-4xl mx-auto px-5 md:px-8 py-12 md:py-16 flex flex-col gap-8">
 
-        <Link href="/" className="text-aqua text-sm font-medium hover:underline">
+        <Link href="/" className="text-tinta text-sm font-medium hover:underline">
           ← Voltar
         </Link>
 
@@ -19,7 +19,7 @@ export default function ParaLojasPage() {
           <h1 className="font-heading font-extrabold text-tinta text-3xl md:text-4xl leading-tight">
             Para lojas e marcas
           </h1>
-          <p className="text-tinta/60 text-sm md:text-base leading-relaxed mt-1">
+          <p className="text-tinta/80 text-sm md:text-base leading-relaxed mt-1">
             Turaquete ajuda jogadores a escolher a raquete certa para o perfil deles: nível de jogo, estilo, histórico de lesões e orçamento. Quem chega até uma loja recomendada já passou por esse processo. Isso significa compradores qualificados, com intenção de compra clara.
           </p>
         </div>
@@ -77,7 +77,7 @@ export default function ParaLojasPage() {
               </a>
               <a
                 href="mailto:contato@turaquete.com.br"
-                className="inline-flex items-center gap-2 border border-aqua/40 text-aqua font-semibold text-sm py-3 px-6 rounded-xl hover:bg-aqua/5 active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2 border border-aqua/40 text-tinta font-semibold text-sm py-3 px-6 rounded-xl hover:bg-aqua/5 active:scale-[0.98] transition-all"
               >
                 contato@turaquete.com.br
               </a>
@@ -86,7 +86,7 @@ export default function ParaLojasPage() {
 
         </div>
 
-        <p className="text-center text-tinta/30 text-xs">
+        <p className="text-center text-tinta/80 text-xs">
           Turaquete &middot; {new Date().getFullYear()}
         </p>
 

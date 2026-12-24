@@ -179,7 +179,7 @@ export default async function GripPage({ params }: { params: Promise<{ slug: str
           <div className="lg:sticky lg:top-20">
             <div className="max-w-[240px] md:max-w-[280px] mx-auto lg:mx-0">
               {grip.image_url ? (
-                <div className="group rounded-2xl overflow-hidden shadow-card border border-[rgba(14,58,64,0.06)]">
+                <div className="group rounded-2xl overflow-hidden shadow-card border border-tinta/[0.12]">
                   <RacketImageTile
                     src={grip.image_url}
                     alt={displayName}
@@ -191,7 +191,7 @@ export default async function GripPage({ params }: { params: Promise<{ slug: str
                   />
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl p-6 flex items-center justify-center shadow-card border border-[rgba(14,58,64,0.06)] aspect-[800/1020]">
+                <div className="bg-white rounded-2xl p-6 flex items-center justify-center shadow-card border border-tinta/[0.12] aspect-[800/1020]">
                   <span className="text-xs text-tinta/30 text-center">{displayName}</span>
                 </div>
               )}
@@ -221,7 +221,7 @@ export default async function GripPage({ params }: { params: Promise<{ slug: str
                 (virava um triângulo). Barras reusam o ScoreBar já usado nos 6 eixos
                 do motor em /raquetes/[slug]. */}
             {radarScores && (
-              <div className="bg-white rounded-2xl p-5 shadow-card border border-[rgba(14,58,64,0.06)] flex flex-col gap-3">
+              <div className="bg-white rounded-2xl p-5 shadow-card border border-tinta/[0.12] flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
                   <p className="text-tinta font-semibold text-sm">Perfil estimado</p>
                   <p className="text-tinta/40 text-xs">
@@ -234,7 +234,7 @@ export default async function GripPage({ params }: { params: Promise<{ slug: str
 
             {/* Recomendado para — coluna recomendado_para, ver lib/gripRecomendacao.ts */}
             {grip.recomendado_para && (
-              <div className="bg-white rounded-2xl p-5 shadow-card border border-[rgba(14,58,64,0.06)]">
+              <div className="bg-white rounded-2xl p-5 shadow-card border border-tinta/[0.12]">
                 <p className="text-tinta font-semibold text-sm mb-1.5">Recomendado pra</p>
                 <p className="text-tinta/70 text-sm leading-relaxed">{grip.recomendado_para}</p>
               </div>
@@ -242,7 +242,7 @@ export default async function GripPage({ params }: { params: Promise<{ slug: str
 
             {/* Especificações */}
             {specRows.length > 0 && (
-              <div className="bg-white rounded-2xl p-5 shadow-card border border-[rgba(14,58,64,0.06)]">
+              <div className="bg-white rounded-2xl p-5 shadow-card border border-tinta/[0.12]">
                 <p className="text-tinta font-semibold text-sm mb-3">Especificações</p>
                 {specRows.map(({ label, value }, i) => {
                   const entry = SPEC_GLOSSARY[label]

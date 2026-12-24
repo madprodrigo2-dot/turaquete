@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState, useMemo, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { CaretLeft, CaretRight, CaretDown, ArrowRight, Check, Hexagon, Play } from '@phosphor-icons/react' // MIT license
+import { CaretLeft, CaretRight, CaretDown, ArrowRight, Check, Hexagon, Play, Users } from '@phosphor-icons/react' // MIT license
 // WARN: always sendGAEvent('event','name',params) — object form sendGAEvent({event}) is silently discarded by GA4 (v16.2.9 pushes arguments, not named args)
 import { sendGAEvent } from '@next/third-parties/google'
 import { Brand, RacketWithInsights } from '@/lib/recommend'
@@ -140,16 +140,16 @@ function SocialProof({ recsCount }: { recsCount: number }) {
   return (
     <div
       ref={ref}
-      className="md:hidden flex items-center justify-center gap-1.5 text-xs text-tinta/55"
+      className="md:hidden flex items-center justify-center gap-1.5 text-xs text-white/80"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? 'translateY(0)' : 'translateY(6px)',
         transition: 'opacity 0.5s ease, transform 0.5s ease',
       }}
     >
-      <span aria-hidden="true">👥</span>
+      <Users size={14} weight="fill" className="text-aqua shrink-0" aria-hidden="true" />
       <span>
-        <strong className="font-heading font-extrabold text-tinta tabular-nums">
+        <strong className="font-heading font-extrabold text-white tabular-nums">
           {count.toLocaleString('pt-BR')}
         </strong>{' '}
         jogadores já encontraram sua raquete
@@ -165,7 +165,7 @@ function HeroMetrics({ racketCount, brandsCount }: { racketCount?: number; brand
   return (
     <div
       ref={ref}
-      className="hidden md:flex items-center gap-5 pt-1.5 border-t border-tinta/10"
+      className="hidden md:flex items-center gap-5 pt-1.5 border-t border-white/15"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? 'translateY(0)' : 'translateY(10px)',
@@ -175,21 +175,21 @@ function HeroMetrics({ racketCount, brandsCount }: { racketCount?: number; brand
       {racketCount != null && racketCount > 0 && (
         <>
           <div className="flex items-baseline gap-2">
-            <span className="font-heading font-extrabold text-tinta text-3xl tabular-nums" style={{ letterSpacing: '-0.02em' }}>
+            <span className="font-heading font-extrabold text-white text-3xl tabular-nums" style={{ letterSpacing: '-0.02em' }}>
               {racketCount.toLocaleString('pt-BR')}
             </span>
-            <span className="text-tinta/55 text-xs leading-tight">raquetes com<br />specs reais</span>
+            <span className="text-white/80 text-xs leading-tight">raquetes com<br />specs reais</span>
           </div>
         </>
       )}
       {brandsCount > 0 && (
         <>
-          {racketCount != null && racketCount > 0 && <div className="w-px h-8 bg-tinta/12 shrink-0" />}
+          {racketCount != null && racketCount > 0 && <div className="w-px h-8 bg-white/20 shrink-0" />}
           <div className="flex items-baseline gap-2">
-            <span className="font-heading font-extrabold text-tinta text-3xl tabular-nums" style={{ letterSpacing: '-0.02em' }}>
+            <span className="font-heading font-extrabold text-white text-3xl tabular-nums" style={{ letterSpacing: '-0.02em' }}>
               {brandsCount}
             </span>
-            <span className="text-tinta/55 text-xs leading-tight">marcas<br />no catálogo</span>
+            <span className="text-white/80 text-xs leading-tight">marcas<br />no catálogo</span>
           </div>
         </>
       )}
@@ -248,7 +248,7 @@ function DiscoveryTile({
   icon?: ReactNode
 }) {
   const cls = `group relative bg-white rounded-xl p-4 flex items-center gap-3.5 shadow-card active:scale-[0.98] transition-all ${
-    highlighted ? 'border-2 border-gold-deep' : `border border-[rgba(14,58,64,0.06)] ${hoverBorderClass}`
+    highlighted ? 'border-2 border-gold-deep' : `border border-tinta/[0.12] ${hoverBorderClass}`
   }`
   const conteudo = (
     <>
@@ -976,10 +976,6 @@ const ARENA_EXTRA_BALLS: Array<{ size: number; rotation: number; opacity: number
   { size: 14, rotation: -55, opacity: 0.32, className: 'hidden md:block left-[70%] bottom-[3%]' },
 ]
 
-// Sky effect — tune this single value to calibrate intensity:
-// 0.07 = whisper (barely there), 0.10 = subtle (default), 0.14 = visible but still discreet
-const SKY_OP = 0.10
-const SKY_RGB = '140, 192, 215'  // desaturated sky blue — doesn't compete with aqua or coral
 
 export default function LandingScreen({ onStart, brands, featuredRackets, athleteRackets, recsCount, racketCount, exampleRacket, compareRacket, novidades, achadinhos }: Props) {
   const [showHeaderCta, setShowHeaderCta] = useState(false)
@@ -1054,24 +1050,8 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
   return (
     <div className="relative min-h-screen sand-texture flex flex-col items-center">
 
-      {/* ── Sky overlay — diffuse cloud suggestions at top of hero, purely decorative ── */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-x-0 top-0"
-        style={{
-          height: 'min(520px, 65vh)',
-          zIndex: 0,
-          background: [
-            `radial-gradient(ellipse 120% 55% at 50% -8%, rgba(${SKY_RGB},${SKY_OP}) 0%, transparent 68%)`,
-            `radial-gradient(ellipse 58% 32% at 18% 18%, rgba(${SKY_RGB},${SKY_OP * 0.62}) 0%, transparent 75%)`,
-            `radial-gradient(ellipse 46% 26% at 80% 22%, rgba(${SKY_RGB},${SKY_OP * 0.52}) 0%, transparent 70%)`,
-            `radial-gradient(ellipse 34% 20% at 60%  6%, rgba(${SKY_RGB},${SKY_OP * 0.42}) 0%, transparent 65%)`,
-          ].join(', '),
-        } as React.CSSProperties}
-      />
-
       {/* Sticky header — full viewport width */}
-      <div className={`sticky top-0 z-30 w-full flex justify-center bg-[#FBF6EF]/95 backdrop-blur-sm transition-shadow duration-200${showHeaderCta ? ' shadow-sm' : ''}`}>
+      <div className={`sticky top-0 z-30 w-full flex justify-center bg-[#FBF6EF] transition-shadow duration-200${showHeaderCta ? ' shadow-sm' : ''}`}>
         <div className="w-full max-w-sm md:max-w-4xl lg:max-w-7xl flex items-center justify-between px-5 md:px-8 py-3 md:py-4">
           <Link href="/" aria-label="Voltar à página inicial" className="cursor-pointer">
             <div className="relative h-10 md:h-[3.25rem] aspect-[322/128]">
@@ -1087,7 +1067,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           </Link>
           <div className="flex items-center gap-4">
             {racketCount != null && racketCount > 0 && (
-              <span className="hidden md:inline font-mono text-[10px] font-semibold uppercase tracking-widest text-tinta/40 whitespace-nowrap">
+              <span className="hidden md:inline font-mono text-[10px] font-semibold uppercase tracking-widest text-tinta/70 whitespace-nowrap">
                 {racketCount.toLocaleString('pt-BR')} raquetes no catálogo
               </span>
             )}
@@ -1099,19 +1079,20 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
         </div>
       </div>
 
-      {/* ── Seção menta: hero ── */}
-      <div className="w-full max-w-sm md:max-w-4xl lg:max-w-7xl px-5 md:px-8 pt-6 md:pt-10 md:pb-10 lg:pb-14">
+      {/* ── Faixa petróleo: hero ── */}
+      <div className="w-full flex justify-center bg-tinta">
+      <div className="w-full max-w-sm md:max-w-4xl lg:max-w-7xl px-5 md:px-8 pt-6 pb-1 md:pt-10 md:pb-10 lg:pb-14">
 
         {/* Headline full-width — desktop only (Delta 26): antes vivia dentro da coluna
             esquerda do grid (Delta 25); agora ocupa a largura inteira da seção numa fila
             própria, acima do grid de duas colunas. Mobile mantém o H1 dentro da coluna
             (cópia abaixo, com md:hidden). */}
         <div className="hidden md:flex md:flex-col md:gap-3 md:mb-8">
-          <span className="inline-flex items-center gap-1.5 w-fit bg-aqua/[0.12] text-tinta text-[11px] font-semibold px-2.5 py-1 rounded-full border border-aqua/20">
+          <span className="inline-flex items-center gap-1.5 w-fit bg-white/10 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full border border-white/20">
             <Hexagon size={12} weight="fill" color="#0CC0BE" aria-hidden="true" />
             Especialista virtual de beach tennis
           </span>
-          <h1 className="font-heading font-extrabold text-tinta text-[4rem] leading-[0.98] whitespace-nowrap" style={{ letterSpacing: '-0.02em' }}>
+          <h1 className="font-heading font-extrabold text-white text-[4rem] leading-[0.98] whitespace-nowrap" style={{ letterSpacing: '-0.02em' }}>
             A raquete certa{' '}
             <span className="relative inline-block text-coral">
               de primeira.
@@ -1149,7 +1130,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
 
             {/* H1 (mobile only, Delta 26 — desktop usa a fila full-width acima) + subtítulo */}
             <div className="flex flex-col gap-3">
-              <h1 className="md:hidden font-heading font-extrabold text-tinta text-[clamp(2.1rem,7vw,3.25rem)] leading-[1.05]" style={{ letterSpacing: '-0.02em' }}>
+              <h1 className="md:hidden font-heading font-extrabold text-white text-[clamp(2.1rem,7vw,3.25rem)] leading-[1.05]" style={{ letterSpacing: '-0.02em' }}>
                 A raquete certa{' '}
                 <span className="relative inline-block text-coral">
                   de primeira.
@@ -1178,7 +1159,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                   style={{ marginLeft: '0.12em' }}
                 />
               </h1>
-              <p className="text-tinta/70 text-base md:text-lg leading-relaxed max-w-prose">
+              <p className="text-white/85 text-base md:text-lg leading-relaxed max-w-prose">
                 Sua raquete é um investimento no seu jogo. Conte como você joga e a Tury indica a que encaixa em você e te ajuda a evoluir, explicando o porquê de cada escolha.
               </p>
             </div>
@@ -1192,7 +1173,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 <span
                   key={badge}
                   style={{ animationDelay: `${i * 80}ms` }}
-                  className="bg-aqua/[0.12] text-tinta text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border border-aqua/20 reveal-up whitespace-nowrap"
+                  className="bg-white/10 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/20 reveal-up whitespace-nowrap"
                 >
                   <span className="w-1 h-1 rounded-full bg-aqua shrink-0" aria-hidden="true" />
                   {badge}
@@ -1248,7 +1229,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 >
                   Começar agora
                 </button>
-                <span className="shrink-0 text-xs text-tinta/50 lg:hidden">
+                <span className="shrink-0 text-xs text-white/80 lg:hidden">
                   grátis, sem cadastro e sem e-mail
                 </span>
               </div>
@@ -1263,7 +1244,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 >
                   ⚡ Encontrar raquete ideal
                 </button>
-                <p className="text-center text-xs text-tinta/50">
+                <p className="text-center text-xs text-white/80">
                   Grátis, sem cadastro e sem e-mail
                 </p>
                 {recsCount >= RECS_THRESHOLD && <SocialProof recsCount={recsCount} />}
@@ -1284,7 +1265,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 bloco inteiro (frame + chips), senão o -bottom negativo dela mediria a
                 partir do fundo dos chips em vez do fundo do vídeo. */}
             <div className="relative">
-            <div className="relative w-full rounded-2xl overflow-hidden md:aspect-[16/9] md:bg-white md:border md:border-aqua/20 md:shadow-sm">
+            <div className="relative w-full rounded-2xl overflow-hidden md:aspect-[16/9] md:border md:border-white/20">
               {/* Desktop: frame em aspect-[16/9] casa com o aspect real do vídeo (960x540),
                   inset-0 preenche de ponta a ponta sem letterbox. object-contain (não cover)
                   mantido por segurança, mas não deve recortar nada com os aspects já iguais. */}
@@ -1328,7 +1309,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 Tury encolhe de 88px pra 64px pra ficar proporcional ao frame 16:9. h-16 lg:h-20
                 (64→80px) — o frame cresceu ~25% (1024→1280px) com max-w-7xl; 80px mantém a
                 mesma proporção de antes em vez de ficar cada vez mais pequena por comparação. */}
-            <div className="hidden md:flex absolute left-4 -bottom-6 z-10 items-end gap-2.5 pointer-events-none max-w-[90%]">
+            <div className="hidden md:flex absolute left-4 bottom-3 z-10 items-end gap-2.5 pointer-events-none max-w-[90%]">
               <Image
                 src="/tury-transparente-explicando.png"
                 alt="Tury"
@@ -1364,16 +1345,17 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           </div>
 
         </div>
-      </div>{/* end seção menta */}
+      </div>
+      </div>{/* end faixa petróleo do hero */}
 
       {/* Marquee de marcas — loop horizontal sob o hero. Delta 26: no desktop vira banda
           full-bleed (md:max-w-none preenche os 100vw do wrapper) com fundo branco sólido —
           antes ficava confinada aos ~960px do container do hero, com sobra vazia nas
           laterais em telas largas. Mobile mantém a largura/fundo translúcido de sempre. */}
       {brandLogos.length > 0 && (
-        <div className="w-full flex justify-center border-t border-tinta/8 bg-white/60 md:bg-white">
+        <div className="w-full flex justify-center border-t border-tinta/8 bg-white">
           <div className="w-full max-w-sm md:max-w-none flex items-center gap-6 px-5 md:px-8 py-4">
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-widest text-tinta/40">
+            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-widest text-tinta/80">
               {brands.length} marcas no catálogo
             </span>
             <div className="flex-1 min-w-0 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
@@ -1410,7 +1392,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           <div id="explorar" className="flex flex-col gap-3 scroll-mt-20 md:scroll-mt-28">
             <div className="flex flex-col gap-0.5">
               <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Explorar por perfil</p>
-              <p className="text-tinta/50 text-xs lg:text-base">encontre pelo que você precisa</p>
+              <p className="text-tinta/80 text-xs lg:text-base">encontre pelo que você precisa</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               <DiscoveryTile
@@ -1485,7 +1467,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">
                   Achadinhos de beach tennis <AchadinhosInfo curada={achadinhos.some(a => a.secao)} />
                 </p>
-                <p className="text-tinta/50 text-xs lg:text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>
+                <p className="text-tinta/80 text-xs lg:text-base">Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa</p>
               </div>
               <AchadinhosCarousel items={achadinhos} />
             </div>
@@ -1496,7 +1478,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-0.5">
                 <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Novidades 2026</p>
-                <p className="text-tinta/50 text-xs lg:text-base">As raquetes recém-chegadas ao catálogo</p>
+                <p className="text-tinta/80 text-xs lg:text-base">As raquetes recém-chegadas ao catálogo</p>
               </div>
               <FeaturedCarousel rackets={novidades} />
             </div>
@@ -1506,7 +1488,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           {/* O hidden fica no wrapper (não no filho): um wrapper vazio no mobile ainda conta como item do
               flex e somava mais um gap-8 (64px em vez de 32px) entre o carrossel e a tarjeta da Tury. */}
           <RevealDiv className="hidden md:block">
-            <div className="bg-white rounded-2xl p-6 shadow-card border border-[rgba(14,58,64,0.06)]">
+            <div className="bg-white rounded-2xl p-6 shadow-card border border-tinta/[0.12]">
               <div className="mb-5">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-tinta/40">Como funciona</p>
                 <p className="font-heading font-bold text-tinta text-lg lg:text-3xl mt-1">Perguntas rápidas, sem enrolação</p>
@@ -1542,7 +1524,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
 
           {/* Por que a Tury existe — transparência */}
           <RevealDiv delay={100}>
-          <div className="bg-white rounded-2xl p-4 md:p-5 shadow-card border border-[rgba(14,58,64,0.06)]">
+          <div className="bg-white rounded-2xl p-4 md:p-5 shadow-card border border-tinta/[0.12]">
             <div className="grid grid-cols-[auto_1fr] gap-x-4 md:gap-x-6 gap-y-2 md:gap-y-3">
               <Image
                 src="/tury-explicando.png"
@@ -1576,7 +1558,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
 
           {/* Veja como funciona na prática — preview com raquete real */}
           {exampleRacket && (
-            <div className="bg-white rounded-2xl p-5 md:p-6 shadow-card border border-[rgba(14,58,64,0.06)]">
+            <div className="bg-white rounded-2xl p-5 md:p-6 shadow-card border border-tinta/[0.12]">
               <p className="font-heading font-bold text-tinta text-base md:text-lg mb-1">
                 Veja como funciona na prática
               </p>
@@ -1624,7 +1606,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
                 <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">
                   As mais recomendadas pela Tury
                 </p>
-                <p className="text-tinta/70 text-xs lg:text-base">com base nas indicações recentes</p>
+                <p className="text-tinta/80 text-xs lg:text-base">com base nas indicações recentes</p>
               </div>
               <FeaturedCarousel rackets={featuredRackets} />
             </div>
@@ -1635,11 +1617,11 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             {/* lg+: título e subtítulo vão para dentro do cartão (bloco esquerdo abaixo) */}
             <div className="flex flex-col gap-0.5 lg:hidden">
               <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Compare lado a lado</p>
-              <p className="text-tinta/50 text-xs lg:text-base">veja qual raquete ganha em cada quesito</p>
+              <p className="text-tinta/80 text-xs lg:text-base">veja qual raquete ganha em cada quesito</p>
             </div>
             <Link
               href={compareRacket ? `/comparar?a=${compareRacket.slug}` : '/comparar'}
-              className="group bg-white rounded-2xl overflow-hidden shadow-card border border-[rgba(14,58,64,0.06)] hover:-translate-y-1 transition-all duration-200 active:scale-[0.99] md:grid md:grid-cols-[1fr_auto] md:items-stretch lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-8"
+              className="group bg-white rounded-2xl overflow-hidden shadow-card border border-tinta/[0.12] hover:-translate-y-1 transition-all duration-200 active:scale-[0.99] md:grid md:grid-cols-[1fr_auto] md:items-stretch lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-8"
             >
               <div className="grid grid-cols-[1fr_auto_1fr] items-center p-4 gap-3 md:flex md:gap-4 lg:order-2 lg:col-span-6 lg:p-0 lg:items-start lg:justify-center lg:gap-4">
                 <div className="flex flex-col gap-2 self-start md:w-32 md:shrink-0 lg:w-[138px]">
@@ -1682,7 +1664,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
               {/* lg+: bloco esquerdo do cartão horizontal (título, subtítulo, descrição e ações) */}
               <div className="hidden lg:flex lg:flex-col lg:gap-3 lg:order-1 lg:col-span-6">
                 <p className="font-heading font-bold text-tinta text-3xl">Compare lado a lado</p>
-                <p className="text-tinta/50 text-base">veja qual raquete ganha em cada quesito</p>
+                <p className="text-tinta/80 text-base">veja qual raquete ganha em cada quesito</p>
                 <p className="text-tinta/60 text-[15px] leading-relaxed max-w-md">
                   Potência, controle, conforto, peso e preço na mesma tabela — sem precisar abrir duas abas.
                 </p>
@@ -1698,7 +1680,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
 
           {/* Bloco de credibilidade científica — ISEA 2026 */}
           <RevealDiv delay={100}>
-          <div className="bg-white rounded-2xl p-5 md:p-6 shadow-card border border-[rgba(14,58,64,0.06)]">
+          <div className="bg-white rounded-2xl p-5 md:p-6 shadow-card border border-tinta/[0.12]">
             {/* Desktop: texto esquerda, reel direita. Mobile: empilhado */}
             <div className="md:grid md:grid-cols-[1fr_320px] md:gap-6 md:items-start">
               <div>
@@ -1759,9 +1741,9 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
         {brands.length > 0 && (
           <div id="marcas" className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-tinta/40">Marcas disponíveis</p>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-tinta/80">Marcas disponíveis</p>
               <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">O catálogo inteiro, sem patrocínio</p>
-              <p className="text-tinta/50 text-xs lg:text-base">Toque numa marca para ver só as raquetes dela</p>
+              <p className="text-tinta/80 text-xs lg:text-base">Toque numa marca para ver só as raquetes dela</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {brands.map(brand => (
@@ -1776,7 +1758,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-0.5">
               <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">As raquetes dos atletas que jogam de verdade</p>
-              <p className="text-tinta/50 text-xs lg:text-base">modelos assinados por atletas do circuito</p>
+              <p className="text-tinta/80 text-xs lg:text-base">modelos assinados por atletas do circuito</p>
             </div>
             <AthleteCarousel rackets={shuffledAthleteRackets} />
           </div>
@@ -1787,7 +1769,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
         <RevealDiv delay={50}>
         <div ref={mainCtaRef} className="flex flex-col gap-3">
           <p className="font-heading font-bold text-tinta text-base md:text-lg lg:text-3xl">Perguntas frequentes</p>
-          <div className="bg-white rounded-2xl overflow-hidden shadow-card border border-[rgba(14,58,64,0.06)] divide-y divide-tinta/5">
+          <div className="bg-white rounded-2xl overflow-hidden shadow-card border border-tinta/[0.12] divide-y divide-tinta/5">
             {FAQS.map(({ q, a }, i) => (
               <details key={i} className="group" open={i === 0}>
                 <summary className="flex items-center justify-between cursor-pointer px-5 py-4 text-tinta font-heading font-semibold text-sm md:text-base [list-style:none] select-none [&::-webkit-details-marker]:hidden">
@@ -1814,13 +1796,13 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
         <div className="w-full max-w-sm md:max-w-4xl lg:max-w-7xl mx-auto flex flex-col gap-6 md:gap-8 px-5 md:px-8 pt-8 md:pt-12">
 
         {/* Linha de confiança */}
-        <p className="text-center text-tinta/50 text-xs md:text-sm leading-relaxed">
+        <p className="text-center text-tinta/80 text-xs md:text-sm leading-relaxed">
           Recomendações baseadas nas especificações reais de cada raquete. Sem achismo.
         </p>
 
         {/* Footer */}
         <footer className="pt-3 pb-2 flex flex-col items-center gap-3 border-t border-tinta/10">
-          <p className="text-[10px] text-tinta/40 select-none">
+          <p className="text-[10px] text-tinta/80 select-none">
             {process.env.NEXT_PUBLIC_BUILD_LABEL ?? 'v0.3.dev'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
@@ -1828,7 +1810,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
               href="https://wa.me/5547997649011?text=Oi!%20Vim%20pelo%20Turaquete%20e%20queria%20tirar%20uma%20d%C3%BAvida."
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-tinta/40 text-xs hover:text-tinta/70 transition-colors"
+              className="flex items-center gap-1.5 text-tinta/80 text-xs hover:text-tinta transition-colors"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -1841,7 +1823,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram do Turaquete"
-              className="flex items-center gap-1.5 text-tinta/40 text-xs hover:text-tinta/70 transition-colors"
+              className="flex items-center gap-1.5 text-tinta/80 text-xs hover:text-tinta transition-colors"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
@@ -1853,35 +1835,35 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
             <span className="text-tinta/20 text-xs">·</span>
             <a
               href="mailto:contato@turaquete.com.br"
-              className="text-tinta/40 text-xs hover:text-tinta/70 transition-colors"
+              className="text-tinta/80 text-xs hover:text-tinta transition-colors"
             >
               E-mail
             </a>
             <span className="text-tinta/20 text-xs">·</span>
             <Link
               href="/privacidade"
-              className="text-tinta/40 text-xs hover:text-tinta/70 transition-colors"
+              className="text-tinta/80 text-xs hover:text-tinta transition-colors"
             >
               Privacidade
             </Link>
             <span className="text-tinta/20 text-xs">·</span>
             <Link
               href="/termos"
-              className="text-tinta/40 text-xs hover:text-tinta/70 transition-colors"
+              className="text-tinta/80 text-xs hover:text-tinta transition-colors"
             >
               Termos de Uso
             </Link>
             <span className="text-tinta/20 text-xs">·</span>
             <Link
               href="/para-lojas"
-              className="text-tinta/40 text-xs hover:text-tinta/70 transition-colors"
+              className="text-tinta/80 text-xs hover:text-tinta transition-colors"
             >
               Para lojas
             </Link>
             <span className="text-tinta/20 text-xs">·</span>
             <Link
               href="/perfil"
-              className="text-tinta/40 text-xs hover:text-tinta/70 transition-colors"
+              className="text-tinta/80 text-xs hover:text-tinta transition-colors"
             >
               Qual é o seu perfil?
             </Link>
@@ -1895,7 +1877,7 @@ export default function LandingScreen({ onStart, brands, featuredRackets, athlet
       {showBottomCta && (
         <div
           className="md:hidden [@media(max-height:600px)]:hidden fixed bottom-0 inset-x-0 z-40 px-5 pb-3 pt-6 pointer-events-none"
-          style={{ background: 'linear-gradient(to top, #F7EDDC 50%, rgba(247,237,220,0.7) 80%, transparent 100%)' }}
+          style={{ background: 'linear-gradient(to top, #F0E8D9 50%, rgba(240,232,217,0.7) 80%, transparent 100%)' }}
         >
           <button
             onClick={onStart}

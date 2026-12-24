@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 
 // Aviso legal dos achadinhos num ⓘ ao lado do título: hover (desktop) ou toque/clique (mobile) abre o popover.
-export default function AchadinhosInfo({ incluiCatalogo = false, curada = false }: { incluiCatalogo?: boolean; curada?: boolean }) {
+export default function AchadinhosInfo({ incluiCatalogo = false, curada = false, claro = false }: { incluiCatalogo?: boolean; curada?: boolean; claro?: boolean }) {
   const [aberto, setAberto] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
   const botao = useRef<HTMLButtonElement>(null)
@@ -41,7 +41,7 @@ export default function AchadinhosInfo({ incluiCatalogo = false, curada = false 
         aria-label="Sobre os percentuais e preços dos achadinhos"
         aria-expanded={aberto}
         onClick={() => setAberto(v => (mouse.current ? true : !v))}
-        className="inline-flex items-center justify-center w-6 h-6 lg:w-6 lg:h-6 rounded-full border border-tinta/30 text-tinta/50 hover:text-tinta hover:border-tinta/60 text-[11px] lg:text-xs font-semibold leading-none italic font-serif transition-colors"
+        className={`inline-flex items-center justify-center w-6 h-6 lg:w-6 lg:h-6 rounded-full border ${claro ? 'border-white/40 text-white/80 hover:text-white hover:border-white/70' : 'border-tinta/30 text-tinta/80 hover:text-tinta hover:border-tinta/60'} text-[11px] lg:text-xs font-semibold leading-none italic font-serif transition-colors`}
       >
         i
       </button>

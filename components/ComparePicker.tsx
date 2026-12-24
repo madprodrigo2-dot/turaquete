@@ -103,7 +103,7 @@ export default function ComparePicker({ rackets, initialSlotA, initialSlotB, pop
               <Fragment key={slot}>
                 {idx === 1 && (
                   <div className="flex items-center justify-center w-7 shrink-0">
-                    <span className="font-heading font-black text-base text-tinta/20 select-none leading-none">VS</span>
+                    <span className="font-heading font-black text-base text-tinta/60 select-none leading-none">VS</span>
                   </div>
                 )}
                 <button
@@ -204,7 +204,7 @@ export default function ComparePicker({ rackets, initialSlotA, initialSlotB, pop
       {/* Comparações populares — só no estado vazio */}
       {isEmpty && (
         <div className="flex flex-col gap-3">
-          <p className="text-sm font-semibold text-tinta/60">Ou comece por uma comparação popular</p>
+          <p className="text-sm font-semibold text-tinta/80">Ou comece por uma comparação popular</p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
             {POPULAR_PAIRS.map((pair) => (
               <Link
@@ -246,7 +246,7 @@ export default function ComparePicker({ rackets, initialSlotA, initialSlotB, pop
 
       {/* Search */}
       <div ref={searchRef} className="flex flex-col gap-3">
-        <p className="text-sm text-tinta/50">
+        <p className="text-sm text-tinta/80">
           Selecionando para:{' '}
           <span className="font-semibold" style={{ color: COLORS[focusedSlot] }}>
             Raquete {focusedSlot}
@@ -313,7 +313,7 @@ export default function ComparePicker({ rackets, initialSlotA, initialSlotB, pop
         {/* Popular pairs — dynamic from server, shown inside search area */}
         {popularPairs && popularPairs.length > 0 && (
           <div className="pt-4 border-t border-aqua/10">
-            <p className="text-xs text-tinta/40 font-medium mb-2">Comparações populares</p>
+            <p className="text-xs text-tinta/80 font-medium mb-2">Comparações populares</p>
             <div className="flex flex-col gap-1.5">
               {popularPairs.map((pair, i) => {
                 const a = pair[0], b = pair[1]

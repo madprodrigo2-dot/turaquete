@@ -16,7 +16,7 @@ export default function PriceNote({ updatedAt, compra, slug, className = '' }: P
     : null
 
   return (
-    <p className={`text-[10px] text-tinta/40 leading-snug ${className}`}>
+    <p className={`text-[10px] text-tinta/70 leading-snug ${className}`}>
       Preço de referência.{' '}
       {compra && slug ? (
         <BuyLink
@@ -33,7 +33,7 @@ export default function PriceNote({ updatedAt, compra, slug, className = '' }: P
       )}
       .
       {updatedLabel && (
-        <span className="text-tinta/30"> Atualizado em {updatedLabel}.</span>
+        <span> Atualizado em {updatedLabel}.</span>
       )}
     </p>
   )

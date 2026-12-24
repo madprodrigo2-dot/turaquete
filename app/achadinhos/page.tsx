@@ -27,17 +27,19 @@ export default async function AchadinhosPage() {
   return (
     <div className="min-h-screen sand-texture">
       <SiteNav maxWidth="max-w-4xl lg:max-w-7xl" />
-      <div className="max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col gap-6">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="font-heading font-bold text-tinta text-2xl md:text-3xl">
-            Achadinhos de beach tennis <AchadinhosInfo incluiCatalogo curada={curada} />
+      <div className="bg-tinta">
+        <div className="max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col gap-1.5">
+          <h1 className="font-heading font-bold text-white text-2xl md:text-3xl">
+            Achadinhos de beach tennis <AchadinhosInfo incluiCatalogo curada={curada} claro />
           </h1>
-          <p className="text-tinta/60 text-sm md:text-base">
+          <p className="text-white/80 text-sm md:text-base">
             {curada
               ? 'Raquetes e acessórios com boa nota no Mercado Livre. Preço atual do anúncio; confira no Mercado Livre antes de comprar.'
               : 'Preço atual no Mercado Livre, comparado ao preço de referência que o próprio anúncio informa.'}
           </p>
         </div>
+      </div>
+      <div className="max-w-4xl lg:max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col gap-6">
         {curada ? (
           <div className="flex flex-col gap-8">
             {SECOES.filter(s => vitrine.secoes[s].length > 0).map(s => (
@@ -51,8 +53,8 @@ export default async function AchadinhosPage() {
           </div>
         ) : items.length === 0 ? (
           <div className="py-12 text-center flex flex-col items-center gap-2">
-            <p className="text-tinta/50 text-sm">Sem achadinhos no momento. Volte daqui a pouco.</p>
-            <Link href="/" className="text-xs text-aqua hover:underline font-medium">Voltar para o início</Link>
+            <p className="text-tinta/80 text-sm">Sem achadinhos no momento. Volte daqui a pouco.</p>
+            <Link href="/" className="text-xs text-tinta hover:underline font-medium">Voltar para o início</Link>
           </div>
         ) : (
           <AchadinhosLista items={items} />
